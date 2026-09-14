@@ -1,0 +1,62 @@
+import { useState } from 'react'
+import { X } from 'lucide-react'
+import { CHANNELS, type Channel, type TicketInput } from '../types/ticket'
+
+interface Props {
+  onClose: () => void
+  onCreate: (input: TicketInput) => void
+}
+
+const demoInput: TicketInput = {
+  customerName: '王先生',
+  customerEmail: 'wang@example.com',
+  subject: '付款一直失敗',
+  message: '今天付款一直失敗，我已經試了三次，非常急，請問該怎麼處理？',
+  channel: 'Web Form',
+}
+
+export function CreateTicketModal({ onClose, onCreate }: Props) {
+  const [form, setForm] = useState<TicketInput>({ customerName: '', customerEmail: '', subject: '', message: '', channel: 'Web Form' })
+  const [error, setError] = useState('')
+
+  const update = (field: keyof TicketInput, value: string) => setForm((current) => ({ ...current, [field]: value }))
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!form.customerName.trim() || !form.subject.trim() || !form.message.trim()) {
+      setError('請填寫客戶姓名、主旨與客戶訊息。')
+      return
+    }
+    onCreate(form)
+  }
+
+  return (
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="create-ticket-title">
+        <div className="modal-header">
+          <div>
+            <p className="eyebrow">NEW INTAKE</p>
+            <h2 id="create-ticket-title">建立新工單</h2>
+            <p>所有來源都會轉成相同的 Ticket 格式。</p>
+          </div>
+          <button className="icon-button" onClick={onClose} aria-label="關閉"><X size={20} /></button>
+        </div>
+
+        <form onSubmit={submit}>
+          <div className="form-grid">
+            <label>客戶姓名<span>*</span><input value={form.customerName} onChange={(e) => update('customerName', e.target.value)} placeholder="例如：王先生" autoFocus /></label>
+            <label>客戶 Email<input type="email" value={form.customerEmail} onChange={(e) => update('customerEmail', e.target.value)} placeholder="name@company.com" /></label>
+            <label className="full">來源 Channel<span>*</span><select value={form.channel} onChange={(e) => update('channel', e.target.value as Channel)}>{CHANNELS.map((channel) => <option key={channel}>{channel}</option>)}</select></label>
+            <label className="full">主旨<span>*</span><input value={form.subject} onChange={(e) => update('subject', e.target.value)} placeholder="簡短描述客戶問題" /></label>
+            <label className="full">客戶訊息<span>*</span><textarea rows={5} value={form.message} onChange={(e) => update('message', e.target.value)} placeholder="貼上或輸入客戶的原始訊息…" /></label>
+          </div>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <div className="modal-actions">
+            <button type="button" className="text-button" onClick={() => { setForm(demoInput); setError('') }}>填入示範案例</button>
+            <div><button type="button" className="button secondary" onClick={onClose}>取消</button><button className="button primary" type="submit">建立並分析</button></div>
+          </div>
+        </form>
+      </section>
+    </div>
+  )
+}
