@@ -2,9 +2,9 @@ import type { Ticket } from '../types/ticket'
 
 export const initialTickets: Ticket[] = [
   {
-    id: 'TK-1048', customerName: '林小姐', customerEmail: 'lin@example.com', subject: '帳號無法登入', message: '更換手機後一直無法登入，重設密碼也沒有收到信。', channel: 'Email', createdAt: '2026-09-14T09:20:00+08:00', category: 'Account', priority: 'High', status: 'Open',
-    aiSummary: '客戶更換手機後無法登入，且未收到密碼重設信。', relevantKnowledge: [{ id: 'KB-ACC-001', title: '帳號登入與密碼重設', category: 'Account', content: '確認客戶使用正確的登入信箱，並引導使用忘記密碼流程。若未收到重設信，請檢查垃圾郵件匣。' }],
-    aiSuggestedReply: '您好，請先確認登入信箱是否正確，並查看垃圾郵件匣是否有重設密碼信件。若仍未收到，我們會協助進一步確認。', finalResponse: '', wasHumanEdited: false, usedAiSuggestion: false,
+    id: 'TK-1048', customerName: '林小姐', customerEmail: 'lin@example.com', subject: '帳號無法登入', message: '您好，\n\n我今天早上重設密碼，但現在還是無法登入。\n我已經試了好幾次，今天下午有一場重要的客戶簡報，需要使用系統。\n\n可以請你們盡快協助我嗎？\n\n謝謝。', channel: 'Email', createdAt: '2026-09-14T09:20:00+08:00', category: 'Account', priority: 'High', status: 'Open',
+    aiSummary: '密碼重設後仍無法登入，且客戶今日有重要簡報，需要優先恢復帳號存取。', relevantKnowledge: [{ id: 'KB-ACC-001', title: '帳號登入與密碼重設', category: 'Account', content: '確認客戶使用正確的登入信箱，並引導使用忘記密碼流程。若未收到重設信，請檢查垃圾郵件匣。' }, { id: 'KB-ACC-002', title: 'Enterprise Login Troubleshooting', category: 'Account', content: '涵蓋帳號狀態檢查、驗證方式及企業 SSO 設定後的常見登入問題與升級處理原則。' }],
+    aiSuggestedReply: '林小姐您好，\n\n您的帳號可能因多次登入失敗而暫時被系統鎖定。\n\n建議先等待數分鐘後，再使用新密碼重新登入。若仍無法登入，我們會立即協助升級處理，以確保您能在今日簡報前恢復存取權限。\n\n客服團隊', finalResponse: '', wasHumanEdited: false, usedAiSuggestion: false,
   },
   {
     id: 'TK-1047', customerName: '陳先生', customerEmail: 'chen@example.com', subject: '訂單還沒收到', message: '訂單已經超過預計到貨日兩天，想確認目前物流進度。', channel: 'Live Chat', createdAt: '2026-09-14T08:05:00+08:00', category: 'Order & Delivery', priority: 'Medium', status: 'Open',

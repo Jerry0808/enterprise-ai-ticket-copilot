@@ -87,7 +87,7 @@ try {
   assert((await page.locator('.analysis-card').innerText()).includes('Payment'), 'Payment category is missing')
   assert((await page.locator('.analysis-card').innerText()).includes('High'), 'High priority is missing')
   assert((await page.locator('.knowledge-section').innerText()).includes('KB-PAY-001'), 'Relevant payment knowledge is missing')
-  assert(await page.getByText('需要人工確認後送出', { exact: true }).isVisible(), 'Human Review notice is missing')
+  assert(await page.getByText('需人工確認後送出', { exact: true }).isVisible(), 'Human Review notice is missing')
 
   const reply = page.getByLabel('AI 建議回覆')
   const originalReply = await reply.inputValue()
@@ -98,9 +98,9 @@ try {
   await page.getByText('已偵測到人工修改', { exact: true }).waitFor()
   await page.getByRole('button', { name: '儲存草稿' }).click()
   await page.getByRole('button', { name: '草稿已儲存' }).waitFor()
-  await page.getByRole('button', { name: '核准並解決' }).click()
+  await page.getByRole('button', { name: '確認並送出' }).click()
 
-  await page.getByText('已由人工核准', { exact: true }).waitFor()
+  await page.getByText('已由人工確認並送出', { exact: true }).waitFor()
   await page.getByText('已解決', { exact: true }).first().waitFor()
   assert(await reply.isEditable() === false, 'Resolved final response must not remain editable')
   await page.screenshot({ path: resolve(outputDirectory, 'resolved-ticket-state.png'), fullPage: true })
@@ -116,7 +116,7 @@ try {
   assert(reloadedMetrics.includes('已結案\n3'), 'Resolved metric did not persist after reload')
   await ticketButton().click()
   await page.getByRole('heading', { name: '付款一直失敗' }).waitFor()
-  assert(await page.getByText('已由人工核准', { exact: true }).isVisible(), 'Resolved ticket state did not persist after reload')
+  assert(await page.getByText('已由人工確認並送出', { exact: true }).isVisible(), 'Resolved ticket state did not persist after reload')
   assert((await page.getByLabel('AI 建議回覆').inputValue()).includes('我們會優先協助您確認'), 'Edited final response did not persist after reload')
 
   await page.setViewportSize({ width: 1440, height: 900 })
