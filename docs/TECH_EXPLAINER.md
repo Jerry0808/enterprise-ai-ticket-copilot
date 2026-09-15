@@ -59,7 +59,7 @@ CSS 為專案自寫，不依賴大型 UI framework，降低依賴與解釋成本
 |---|---|
 | `src/App.tsx` | 導覽、Ticket state、建立／結案流程、Dashboard 指標與列表 |
 | `src/components/CreateTicketModal.tsx` | 建立工單表單、必填驗證與 Demo 資料 |
-| `src/components/TicketWorkspace.tsx` | 原文、AI 分析、知識、可編輯回覆與人工核准 |
+| `src/components/TicketWorkspace.tsx` | 三欄 Agent Workspace：工單佇列、人工回覆區、AI Copilot 與人工核准 |
 | `src/types/ticket.ts` | Ticket、TicketInput、Knowledge 與固定業務值 |
 | `src/services/channelAdapterService.ts` | 將不同 Channel 輸入正規化 |
 | `src/services/mockAiService.ts` | 可替換的 AI 邊界與 deterministic mock 規則 |
@@ -167,6 +167,7 @@ AI Suggested Reply 永遠只是 draft。建立工單不會產生 Final Response�
 ### Implemented now
 
 - 專業 Dashboard、Ticket List、搜尋與狀態篩選。
+- Tickets 使用三欄 Agent Workspace，將工單佇列、人工處理與 AI 輔助清楚分區。
 - Ticket 建立、六種 Channel 選擇、必填驗證。
 - Primary payment demo 的指定結果。
 - deterministic mock AI 與 mock Knowledge Service。

@@ -26,7 +26,7 @@ function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [showCreate, setShowCreate] = useState(false)
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status']>('All')
+  const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status'] | 'High'>('All')
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   useEffect(() => { saveTickets(tickets) }, [tickets])
@@ -34,7 +34,8 @@ function App() {
   const selectedTicket = tickets.find((ticket) => ticket.id === selectedId)
   const filteredTickets = useMemo(() => tickets.filter((ticket) => {
     const matchesSearch = `${ticket.id} ${ticket.customerName} ${ticket.subject}`.toLowerCase().includes(search.toLowerCase())
-    return matchesSearch && (statusFilter === 'All' || ticket.status === statusFilter)
+    const matchesFilter = statusFilter === 'All' || (statusFilter === 'High' ? ticket.priority === 'High' && ticket.status === 'Open' : ticket.status === statusFilter)
+    return matchesSearch && matchesFilter
   }), [tickets, search, statusFilter])
 
   const metrics = useMemo(() => {
@@ -55,6 +56,7 @@ function App() {
     const ticket: Ticket = { ...input, id: nextTicketId(tickets), createdAt: new Date().toISOString(), category: analysis.category, priority: analysis.priority, status: 'Open', aiSummary: analysis.summary, relevantKnowledge, aiSuggestedReply: analysis.suggestedReply, finalResponse: '', wasHumanEdited: false, usedAiSuggestion: false }
     setTickets((current) => [ticket, ...current])
     setSelectedId(ticket.id)
+    setView('tickets')
     setShowCreate(false)
   }
 
@@ -62,20 +64,34 @@ function App() {
     setTickets((current) => current.map((ticket) => ticket.id === ticketId ? { ...ticket, status: 'Resolved', finalResponse, wasHumanEdited: finalResponse.trim() !== ticket.aiSuggestedReply.trim(), usedAiSuggestion: true } : ticket))
   }
 
-  const navigate = (nextView: View) => { setView(nextView); setSelectedId(null); setSidebarOpen(false) }
-
-  if (selectedTicket) return <AppShell view={view} navigate={navigate} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}><TicketWorkspace ticket={selectedTicket} onBack={() => { setSelectedId(null); setView('tickets') }} onResolve={resolveTicket} /></AppShell>
+  const navigate = (nextView: View) => {
+    setView(nextView)
+    setSelectedId(nextView === 'tickets' ? tickets[0]?.id || null : null)
+    setSidebarOpen(false)
+  }
 
   return (
     <AppShell view={view} navigate={navigate} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
-      {view === 'dashboard' || view === 'tickets' ? (
+      {view === 'tickets' ? (
+        <TicketWorkspace
+          tickets={tickets}
+          selectedTicket={selectedTicket || filteredTickets[0] || tickets[0]}
+          search={search}
+          statusFilter={statusFilter}
+          onSearchChange={setSearch}
+          onFilterChange={setStatusFilter}
+          onSelectTicket={setSelectedId}
+          onCreate={() => setShowCreate(true)}
+          onResolve={resolveTicket}
+        />
+      ) : view === 'dashboard' ? (
         <main className="main-page">
           <header className="page-header">
-            <div><p className="eyebrow">SERVICE OPERATIONS</p><h1>{view === 'dashboard' ? '客服營運總覽' : '工單中心'}</h1><p>{view === 'dashboard' ? '掌握待處理案件，讓 AI 輔助每一次客服決策。' : '集中管理所有來源的客戶問題。'}</p></div>
+            <div><p className="eyebrow">SERVICE OPERATIONS</p><h1>客服營運總覽</h1><p>掌握待處理案件，讓 AI 輔助每一次客服決策。</p></div>
             <button className="button primary create-button" onClick={() => setShowCreate(true)}><Plus size={18} />建立工單</button>
           </header>
 
-          {view === 'dashboard' && <>
+          <>
             <section className="metrics-grid">
               <MetricCard label="待處理工單" value={metrics.open} note="需要客服回覆" icon={<Inbox size={20} />} tone="blue" />
               <MetricCard label="高優先案件" value={metrics.high} note="待處理且為 High" icon={<Clock3 size={20} />} tone="red" />
@@ -83,14 +99,14 @@ function App() {
               <MetricCard label="AI 採用率" value={`${metrics.adoption}%`} note="使用 AI 草稿的已結案件" icon={<Bot size={20} />} tone="purple" />
             </section>
             <section className="workflow-strip"><div className="workflow-copy"><span className="pulse-dot" /><div><strong>AI Copilot 工作流程已就緒</strong><p>Channel → 統一 Ticket → AI 分析 → 人工核准</p></div></div><div className="workflow-tags"><span>6 Channels</span><ChevronRight size={15} /><span>1 Workflow</span></div></section>
-          </>}
+          </>
 
           <section className="tickets-panel">
-            <div className="tickets-header"><div><h2>{view === 'dashboard' ? '最近工單' : '所有工單'}</h2><p>{tickets.length} 筆工單 · 依建立時間排序</p></div>{view === 'dashboard' && <button className="text-button" onClick={() => navigate('tickets')}>查看全部 <ChevronRight size={16} /></button>}</div>
+            <div className="tickets-header"><div><h2>最近工單</h2><p>{tickets.length} 筆工單 · 依建立時間排序</p></div><button className="text-button" onClick={() => navigate('tickets')}>查看全部 <ChevronRight size={16} /></button></div>
             <div className="ticket-tools"><div className="search-box"><Search size={17} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜尋編號、客戶或主旨" /></div><div className="filter-tabs">{(['All', 'Open', 'Resolved'] as const).map((status) => <button key={status} className={statusFilter === status ? 'active' : ''} onClick={() => setStatusFilter(status)}>{status === 'All' ? '全部' : status}</button>)}</div></div>
             <div className="table-wrap">
               <table><thead><tr><th>工單</th><th>客戶</th><th>來源</th><th>分類</th><th>優先級</th><th>狀態</th><th>建立時間</th><th /></tr></thead>
-                <tbody>{filteredTickets.slice(0, view === 'dashboard' ? 6 : undefined).map((ticket) => <tr key={ticket.id} onClick={() => setSelectedId(ticket.id)}><td><strong>{ticket.id}</strong><span className="subject-cell">{ticket.subject}</span></td><td>{ticket.customerName}</td><td><span className="channel-chip">{channelLabels[ticket.channel]}</span></td><td>{ticket.category}</td><td><span className={`priority-dot ${ticket.priority.toLowerCase()}`} />{ticket.priority}</td><td><span className={`status-pill ${ticket.status.toLowerCase()}`}>{ticket.status}</span></td><td>{new Intl.DateTimeFormat('zh-TW', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ticket.createdAt))}</td><td><ChevronRight size={18} /></td></tr>)}</tbody>
+                <tbody>{filteredTickets.slice(0, 6).map((ticket) => <tr key={ticket.id} onClick={() => { setSelectedId(ticket.id); setView('tickets') }}><td><strong>{ticket.id}</strong><span className="subject-cell">{ticket.subject}</span></td><td>{ticket.customerName}</td><td><span className="channel-chip">{channelLabels[ticket.channel]}</span></td><td>{ticket.category}</td><td><span className={`priority-dot ${ticket.priority.toLowerCase()}`} />{ticket.priority}</td><td><span className={`status-pill ${ticket.status.toLowerCase()}`}>{ticket.status}</span></td><td>{new Intl.DateTimeFormat('zh-TW', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ticket.createdAt))}</td><td><ChevronRight size={18} /></td></tr>)}</tbody>
               </table>
               {!filteredTickets.length && <div className="empty-list"><Search size={26} /><strong>找不到符合的工單</strong><span>請調整搜尋文字或狀態篩選。</span></div>}
             </div>
