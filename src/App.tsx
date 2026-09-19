@@ -4,8 +4,13 @@ import { CreateTicketModal } from './components/CreateTicketModal'
 import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
 import { analyzeTicket } from './services/mockAiService'
-import { retrieveKnowledge } from './services/knowledgeService'
-import { loadTickets, nextTicketId, saveTickets } from './services/ticketService'
+import { fetchKnowledge } from './services/knowledgeService'
+import {
+  createTicketApi,
+  loadTickets,
+  updateTicketApi,
+  linkTicketKnowledgeApi
+} from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
 
 type View = 'dashboard' | 'tickets' | 'customers' | 'knowledge' | 'analytics'
@@ -21,15 +26,36 @@ const navItems = [
 const channelLabels: Record<Ticket['channel'], string> = { Phone: 'Phone', Email: 'Email', 'Web Form': 'Web Form', 'Live Chat': 'Live Chat', Social: 'Social', 'App Message': 'App' }
 
 function App() {
-  const [tickets, setTickets] = useState<Ticket[]>(loadTickets)
+  const [tickets, setTickets] = useState<Ticket[]>([])
   const [view, setView] = useState<View>('dashboard')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [showCreate, setShowCreate] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status'] | 'High'>('All')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  useEffect(() => {
+  let cancelled = false
 
-  useEffect(() => { saveTickets(tickets) }, [tickets])
+  const fetchTickets = async () => {
+    try {
+      const loadedTickets = await loadTickets()
+
+      console.log('React loadedTickets:', loadedTickets)
+
+      if (!cancelled) {
+        setTickets(loadedTickets)
+      }
+    } catch (error) {
+      console.error('Failed to load tickets:', error)
+    }
+  }
+
+  void fetchTickets()
+
+  return () => {
+    cancelled = true
+  }
+}, [])
 
   const selectedTicket = tickets.find((ticket) => ticket.id === selectedId)
   const filteredTickets = useMemo(() => tickets.filter((ticket) => {
@@ -46,23 +72,85 @@ function App() {
     return { open, high, resolved: resolvedTickets.length, adoption }
   }, [tickets])
 
-  const createTicket = (rawInput: TicketInput) => {
+  const createTicket = async (rawInput: TicketInput) => {
     const input = normalizeChannelInput(rawInput.channel, rawInput)
     let analysis
     try { analysis = analyzeTicket(input) } catch { analysis = { summary: 'AI 分析暫時無法取得，請人工閱讀原始訊息。', category: 'Other' as const, priority: 'Medium' as const, suggestedReply: '您好，我們已收到您的訊息，客服人員將進一步確認並回覆。' } }
-    const relevantKnowledge: Ticket['relevantKnowledge'] = (() => {
-      try { return retrieveKnowledge(analysis.category) } catch { return [] }
-    })()
-    const ticket: Ticket = { ...input, id: nextTicketId(tickets), createdAt: new Date().toISOString(), category: analysis.category, priority: analysis.priority, status: 'Open', aiSummary: analysis.summary, relevantKnowledge, aiSuggestedReply: analysis.suggestedReply, finalResponse: '', wasHumanEdited: false, usedAiSuggestion: false }
+    let relevantKnowledge: Ticket['relevantKnowledge'] = []
+
+    try {
+     relevantKnowledge = await fetchKnowledge(analysis.category)
+    } catch (error) {
+     console.error('Failed to retrieve knowledge:', error)
+    }
+    const savedTicket = await createTicketApi({
+  customer_name: input.customerName,
+  customer_email: input.customerEmail,
+
+  subject: input.subject,
+  description: input.message,
+  channel: input.channel.toLowerCase(),
+
+  category: analysis.category,
+  priority: analysis.priority.toLowerCase(),
+  status: 'open',
+
+  ai_summary: analysis.summary,
+  ai_suggested_reply: analysis.suggestedReply,
+
+  final_response: '',
+  was_human_edited: false,
+  used_ai_suggestion: false,
+})
+  if (relevantKnowledge.length > 0) {
+  await linkTicketKnowledgeApi(
+    savedTicket.id,
+    relevantKnowledge.map((entry) => entry.id)
+  )
+}
+    const ticket: Ticket = {
+  ...savedTicket,
+  relevantKnowledge,
+}
     setTickets((current) => [ticket, ...current])
     setSelectedId(ticket.id)
     setView('tickets')
     setShowCreate(false)
   }
+const resolveTicket = async (
+  ticketId: string,
+  finalResponse: string
+) => {
+  const ticket = tickets.find(
+    (ticket) => ticket.id === ticketId
+  )
 
-  const resolveTicket = (ticketId: string, finalResponse: string) => {
-    setTickets((current) => current.map((ticket) => ticket.id === ticketId ? { ...ticket, status: 'Resolved', finalResponse, wasHumanEdited: finalResponse.trim() !== ticket.aiSuggestedReply.trim(), usedAiSuggestion: true } : ticket))
-  }
+  if (!ticket) return
+
+  const wasHumanEdited =
+    finalResponse.trim() !== ticket.aiSuggestedReply.trim()
+
+  await updateTicketApi(ticketId, {
+    status: 'resolved',
+    final_response: finalResponse,
+    was_human_edited: wasHumanEdited,
+    used_ai_suggestion: true,
+  })
+
+  setTickets((current) =>
+    current.map((ticket) =>
+      ticket.id === ticketId
+        ? {
+            ...ticket,
+            status: 'Resolved',
+            finalResponse,
+            wasHumanEdited,
+            usedAiSuggestion: true,
+          }
+        : ticket
+    )
+  )
+}
 
   const navigate = (nextView: View) => {
     setView(nextView)

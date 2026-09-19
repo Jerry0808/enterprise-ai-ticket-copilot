@@ -8,3 +8,11 @@ dist/
 coverage/
 work/npm-cache/
 work/pw-browsers/
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*.db
+backend/**/*.pyc
+# Secrets
+.env
+backend/.env

@@ -5,7 +5,6 @@ import {
   Plus, RotateCcw, Save, Search, Send, ShieldCheck, Sparkles, Underline, UserRound,
 } from 'lucide-react'
 import type { Ticket } from '../types/ticket'
-import { retrieveKnowledge } from '../services/knowledgeService'
 
 type TicketFilter = 'All' | 'Open' | 'Resolved' | 'High'
 
@@ -92,14 +91,8 @@ export function TicketWorkspace({
   const hasChanged = draft.trim() !== selectedTicket.aiSuggestedReply.trim()
   const isSaved = savedTicketId === selectedTicket.id
   const handlingSteps = getHandlingSteps(selectedTicket)
-  const displayKnowledge = (() => {
-    try {
-      const merged = [...selectedTicket.relevantKnowledge, ...retrieveKnowledge(selectedTicket.category)]
-      return merged.filter((entry, index) => merged.findIndex((candidate) => candidate.id === entry.id) === index).slice(0, 2)
-    } catch {
-      return selectedTicket.relevantKnowledge
-    }
-  })()
+  const displayKnowledge =
+  selectedTicket.relevantKnowledge.slice(0, 2)
   const counts = {
     All: tickets.length,
     Open: tickets.filter((ticket) => ticket.status === 'Open').length,
