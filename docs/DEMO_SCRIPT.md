@@ -1,48 +1,129 @@
-# 3–5 分鐘 Demo Script
+# Relay — AI Ticket Copilot 3–5 分鐘 Demo Script
 
-## 0:00–0:35｜問題與定位
+本腳本以目前實作為準：React frontend、FastAPI backend、SQLModel + SQLite persistence、deterministic mock AI 與 database-backed Knowledge Retrieval。
 
-「企業客服問題可能從電話、Email、網站表單、即時聊天、社群與 App 訊息進來，容易形成分散流程。這個產品先把不同來源標準化為同一種 Ticket，再用 AI 協助摘要、分類、判斷優先級、找知識與起草回覆；最後決定權仍在客服人員。」
+## Demo Prerequisites
 
-## 0:35–1:05｜Dashboard
+1. 啟動 FastAPI：
 
-開啟儀表板，指出四個指標都來自目前 Ticket 資料：
+   ```powershell
+   cd backend
+   .\.venv\Scripts\Activate.ps1
+   python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+   ```
 
-- 待處理工單：Status = Open。
-- 高優先案件：Open 且 Priority = High。
-- 已結案：Status = Resolved。
-- AI 採用率：使用 AI 草稿的已結案件 ÷ 所有已結案件。
+2. 啟動 React：
 
-## 1:05–1:45｜建立付款失敗工單
+   ```powershell
+   npm run dev
+   ```
+
+3. FastAPI 啟動時會自動建立資料表並執行 idempotent Knowledge seeding；不需要另外手動執行 seed script。
+
+4. Ticket database 會保留先前 Demo 結果，因此 Dashboard 數字不一定固定。簡報時應說明指標來自目前 SQLite Ticket 資料，不要宣稱固定筆數。
+
+## 0:00–0:35｜商業問題與產品原則
+
+「企業客服訊息可能從電話、Email、網站表單、Live Chat、社群與 App 進來，客服需要重複理解問題、分類、判斷優先級、查 SOP 與撰寫回覆。Relay 把這些步驟整合為一個 Ticket 工作流程。」
+
+接著說明：
+
+> AI assists. Human decides.
+
+「目前 AI 只提供分析與草稿；Final Response 和 Resolved 狀態一定要由客服人員確認。」
+
+## 0:35–1:00｜Dashboard
+
+開啟 Dashboard，說明四個指標都從 backend 載入的 Ticket array 即時計算：
+
+- 待處理工單：`status = Open`
+- 高優先案件：`status = Open` 且 `priority = High`
+- 已結案：`status = Resolved`
+- AI 採用率：使用 AI suggestion 的已結案件 ÷ 所有已結案件
+
+補充：「Ticket 實際保存在 SQLite，不是 localStorage。」
+
+## 1:00–1:40｜建立付款失敗 Ticket
 
 1. 按「建立工單」。
-2. 按「填入示範案例」，或輸入王先生案例。
-3. 特別指出 Channel 是 `Web Form`，代表來源，不是問題分類。
-4. 按「建立並分析」。
+2. 按「填入示範案例」。
+3. 指出：
+   - Customer：王先生
+   - Subject：付款一直失敗
+   - Channel：Web Form
+4. 說明 Channel 表示來源；Payment 才是 AI 判斷的 Category。
+5. 按「建立並分析」。
 
-## 1:45–2:35｜AI 與 Knowledge
+此時實際資料流：
 
-在 Ticket Workspace 說明：
+```text
+Form
+→ Channel normalization
+→ browser-side mock AI
+→ FastAPI Knowledge query
+→ POST Ticket
+→ POST Ticket-Knowledge links
+→ SQLite
+```
 
-- 左上保留原始客戶訊息。
-- Mock AI 產生摘要、`Payment` Category 與 `High` Priority。
-- Knowledge Service 取得 `KB-PAY-001 付款失敗排查 SOP`。
-- 這是可重現的規則式 mock，不是假裝已連接真正 LLM。
+## 1:40–2:30｜Agent Workspace 與 AI Copilot
 
-## 2:35–3:25｜Human-in-the-loop
+進入 Tickets 後，用版面回答三個問題：
 
-1. 在右側 AI 建議回覆把「可以進一步協助」改為「可以優先協助」。
-2. 指出畫面顯示「已偵測到人工修改」。
-3. 說明 AI 草稿不會自動傳送，必須由客服按「核准並結案」。
-4. 按下按鈕，確認畫面改為「最終回覆」與 `Resolved`。
+- 左側 Ticket Queue：「我有哪些工單？」
+- 中央 Human Work Area：「客戶發生什麼事？我要如何回覆？」
+- 右側 AI Copilot：「系統判斷什麼、找到什麼知識、建議怎麼處理？」
 
-## 3:25–4:05｜回到列表與結果
+展示付款案例結果：
 
-1. 按「返回工單列表」。
-2. 指出新 Ticket 保留在最上方，狀態為 `Resolved`。
-3. 回到儀表板，已結案數會增加。
-4. 重新整理頁面，資料仍存在，說明目前使用 localStorage。
+- Category：`Payment`
+- Priority：`High`
+- Summary：客戶已重複嘗試付款但失敗
+- Knowledge：`KB-PAY-001` 與其他 Payment Category 結果
+- Suggested handling steps：deterministic、可解釋的 UI 建議
 
-## 4:05–4:40｜架構收尾
+說明目前不是 real LLM，也不是 RAG：
 
-「現在真正完成的是網站表單輸入、六種 Channel 選擇、統一 Ticket、mock AI、mock Knowledge、人工審核、瀏覽器持久化與衍生指標。Email API、電話 Speech-to-Text、真正 LLM、RAG 與後端資料庫是未來整合，不在本次原型中。」
+- AI classification 是前端 keyword rules。
+- Knowledge 是 FastAPI 從 SQLite 依 Category exact match 查詢。
+- 「高度相關／相關」是 UI 定性標示，不是 embedding similarity score。
+
+## 2:30–3:20｜Human Review
+
+1. 在中央 AI draft editor 修改一句回覆。
+2. 指出「已偵測到人工修改」。
+3. 說明「儲存草稿」目前只保存當次 React 工作階段，尚未寫入 backend。
+4. 指出 Human Review notice：系統不會自動聯絡客戶。
+5. 按「確認並送出」。
+
+說明實際結果：
+
+- Frontend 呼叫 `PATCH /tickets/{id}`。
+- Backend 保存 `final_response`。
+- Backend 保存 `was_human_edited` 與 `used_ai_suggestion`。
+- Ticket status 改為 `resolved`。
+- 目前不會真的寄出 Email 或外部訊息。
+
+## 3:20–4:00｜Persistence Verification
+
+1. 在左側 Queue 確認 Ticket 顯示為已解決。
+2. 回 Dashboard，觀察已結案數與 AI 採用率更新。
+3. 重新整理頁面。
+4. 再次開啟該 Ticket，確認 Final Response 與 Resolved 狀態仍存在。
+
+說明：「重新整理後資料由 FastAPI 從 SQLite 載入，Human Review 結果不是只存在瀏覽器記憶體。」
+
+## 4:00–4:40｜Architecture and Scope
+
+「目前 IMPLEMENTED 的 foundation 包含 React、FastAPI、SQLModel、SQLite、Ticket create/read/update、Knowledge database、Ticket-Knowledge relationships、自動 idempotent Knowledge seeding，以及 Human Review／Final Response／Resolved persistence。」
+
+「仍是 PLANNED、尚未實作的項目包括 real LLM、real RAG、embedding semantic retrieval、外部 Channel integrations 與 production deployment。」
+
+收尾再次強調：
+
+> AI assists. Human decides.
+
+## Project Milestones
+
+- **2026/10/08：個人專題規劃簡報**
+- **2026/10/15：個人專題成果簡報**

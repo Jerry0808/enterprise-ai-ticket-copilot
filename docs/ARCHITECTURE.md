@@ -1,73 +1,253 @@
 # Enterprise AI Ticket Copilot — Architecture
 
-## 系統原則
+本文件只描述目前 repository 的實際實作，並將未來規劃獨立標示為 **PLANNED**。
 
-目前版本以「單一前端應用程式 + 瀏覽器 localStorage」完成可展示流程。Channel Adapter、AI、Knowledge 與儲存邏輯都有獨立邊界，因此未來可逐步替換，不需要重寫畫面。
+## 1. Architecture Status
+
+### IMPLEMENTED
+
+- React + TypeScript + Vite frontend。
+- FastAPI backend。
+- SQLModel + SQLite persistence。
+- Ticket create/read/update API。
+- Knowledge database 與 Category filter API。
+- Ticket-Knowledge association table 與關聯 API。
+- Backend startup table creation。
+- Automatic idempotent Knowledge seeding。
+- Browser-side deterministic mock AI。
+- Human Review、Final Response 與 Resolved persistence。
+
+### PLANNED / NOT IMPLEMENTED
+
+- Real LLM。
+- RAG generation、embedding、vector database、semantic retrieval。
+- External Email／Phone／Chat／Social／App integrations。
+- Authentication、authorization 與 audit log。
+- Production database、migration pipeline 與 production deployment。
+
+## 2. System Diagram
 
 ```mermaid
 flowchart LR
-    subgraph Future[未來整合 FUTURE INTEGRATION]
-      P[Phone Audio → Speech-to-Text]
-      E[Email API]
-      C[Live Chat API]
-      S[Social Webhook]
-      A[App Webhook]
+    subgraph Frontend[IMPLEMENTED — React Frontend]
+      UI[Dashboard / Agent Workspace]
+      AD[Channel normalization]
+      AI[Deterministic mock AI]
+      TS[Ticket API client]
+      KS[Knowledge API client]
+      HR[Human Review / Edit / Confirm]
     end
 
-    subgraph Current[目前已實作 CURRENTLY IMPLEMENTED]
-      W[Web Form UI]
-      CS[可選擇 6 種 Channel]
-      AD[Channel Adapter<br/>normalizeChannelInput]
-      NT[Normalized TicketInput]
-      TS[Ticket Service<br/>localStorage]
-      AI[Mock AI Analysis<br/>規則式、可重現]
-      KB[Mock Knowledge Retrieval<br/>依 Category 比對]
-      SR[AI Suggested Reply]
-      HR[Human Review / Edit / Approve]
-      RE[Resolved Ticket<br/>Final Response]
-      DB[Dashboard<br/>衍生指標]
+    subgraph Backend[IMPLEMENTED — FastAPI Backend]
+      API[FastAPI REST API]
+      BOOT[Startup bootstrap]
+      ORM[SQLModel / SQLAlchemy]
+      SEED[Idempotent Knowledge seed]
     end
 
-    P -.-> AD
-    E -.-> AD
-    C -.-> AD
-    S -.-> AD
-    A -.-> AD
-    W --> AD
-    CS --> AD
-    AD --> NT --> AI
-    AI --> KB --> SR --> HR --> RE
-    NT --> TS
-    RE --> TS --> DB
+    subgraph Storage[IMPLEMENTED — SQLite]
+      T[(Ticket)]
+      K[(KnowledgeEntry)]
+      TK[(TicketKnowledge)]
+    end
+
+    subgraph Future[PLANNED — NOT IMPLEMENTED]
+      CH[External Channel APIs]
+      LLM[Real LLM]
+      RAG[RAG / Embeddings / Vector DB]
+      PROD[Production deployment]
+    end
+
+    UI --> AD --> AI
+    AI --> KS --> API
+    AI --> TS --> API
+    HR --> TS
+    API --> ORM
+    BOOT --> ORM
+    BOOT --> SEED --> K
+    ORM --> T
+    ORM --> K
+    ORM --> TK
+    TK --> T
+    TK --> K
+
+    CH -. planned .-> AD
+    LLM -. planned .-> AI
+    RAG -. planned .-> KS
+    PROD -. planned .-> API
 ```
 
-## 目前資料流
+## 3. Runtime Components
 
-1. 使用者在 UI 輸入客戶資料、Channel、主旨與訊息。
-2. `normalizeChannelInput` 清理輸入並產生統一的 `TicketInput`。
-3. `analyzeTicket` 以固定規則回傳 Summary、Category、Priority 與 Suggested Reply。
-4. `retrieveKnowledge` 依 Category 取得相關知識。
-5. App 組合完整 Ticket，Ticket Service 產生編號並寫入 localStorage。
-6. 客服在 Workspace 閱讀原文與 AI 建議，必要時修改草稿。
-7. 只有按下「核准並結案」後，系統才產生 `finalResponse` 並將狀態改為 `Resolved`。
-8. Dashboard 直接從 Ticket 陣列重算指標。
+### Frontend
 
-## 邊界與替換方式
+`src/App.tsx` 是 application coordinator：
 
-| 邊界 | 現在 | 未來可替換為 |
+- 啟動時呼叫 backend 載入 Tickets。
+- 由 Ticket 資料衍生 Dashboard metrics。
+- 協調建立 Ticket、Knowledge linking 與 Ticket resolution。
+- 保存目前 view、selected Ticket、search 與 filter state。
+
+`src/components/TicketWorkspace.tsx` 負責：
+
+- Ticket queue、搜尋與篩選。
+- 原始客戶訊息。
+- AI draft editor 與 Human Review。
+- AI Analysis、相關 Knowledge 與 deterministic handling steps。
+- 尚未持久化的 draft／internal note component state。
+
+Frontend service boundaries：
+
+- `channelAdapterService.ts`：把 UI input 正規化成共同 `TicketInput`。
+- `mockAiService.ts`：在瀏覽器端執行 deterministic keyword rules。
+- `knowledgeService.ts`：向 FastAPI 查詢 Knowledge。
+- `ticketService.ts`：呼叫 Ticket 與 Ticket-Knowledge API，並轉換 snake_case backend model 與 camelCase frontend model。
+
+### Backend
+
+`backend/main.py` 提供 FastAPI application 與 REST endpoints。
+
+`backend/models.py` 定義：
+
+- `Ticket`
+- `KnowledgeEntry`
+- `TicketKnowledge`
+- `TicketCreate`
+- `TicketUpdate`
+- `TicketPublic`
+- `TicketKnowledgeLinkRequest`
+
+`backend/database.py` 建立 SQLite engine、database session dependency 與資料表。
+
+`backend/seed_knowledge.py` 定義固定 Knowledge seed。FastAPI lifespan 在建立資料表後自動執行 `seed_knowledge()`；每筆資料先依主鍵 ID 查詢，存在則 skip，不存在才 insert，因此是 idempotent bootstrap。
+
+## 4. Persistence Model
+
+```mermaid
+erDiagram
+    TICKET ||--o{ TICKET_KNOWLEDGE : links
+    KNOWLEDGE_ENTRY ||--o{ TICKET_KNOWLEDGE : links
+
+    TICKET {
+      int id PK
+      string customer_name
+      string customer_email
+      string subject
+      string description
+      string channel
+      string category
+      string priority
+      string status
+      string ai_summary
+      string ai_suggested_reply
+      string final_response
+      bool was_human_edited
+      bool used_ai_suggestion
+      datetime created_at
+    }
+
+    KNOWLEDGE_ENTRY {
+      string id PK
+      string title
+      string category
+      string content
+    }
+
+    TICKET_KNOWLEDGE {
+      int ticket_id PK,FK
+      string knowledge_id PK,FK
+    }
+```
+
+`TicketKnowledge` 使用 `(ticket_id, knowledge_id)` composite primary key，因此同一 Ticket-Knowledge pair 不會重複。
+
+## 5. Startup Flow
+
+1. Uvicorn 啟動 FastAPI。
+2. FastAPI lifespan 呼叫 `create_db_and_tables()`。
+3. SQLModel 對 `backend/relay.db` 建立缺少的資料表。
+4. Lifespan 呼叫 `seed_knowledge()`。
+5. Seed 逐筆依 Knowledge ID 查詢；既有資料 skip，新資料 insert。
+6. API 開始接受 request。
+
+自動 seed 只建立 Knowledge；目前沒有自動 Ticket seed。
+
+## 6. Ticket Load Flow
+
+1. React 啟動後呼叫 `GET /tickets`。
+2. Frontend 把 backend numeric ID 轉為 `TK-0001` 顯示格式。
+3. Frontend 對每個 Ticket 呼叫 `GET /tickets/{id}/knowledge`。
+4. Ticket 與其相關 Knowledge 組合成 frontend `Ticket`。
+5. Dashboard metrics 從目前 Ticket array 即時計算。
+
+目前這是 `1 + N` request pattern；尚未實作 batch endpoint。
+
+## 7. Ticket Creation Flow
+
+1. 客服輸入 customer、subject、message 與 Channel。
+2. `normalizeChannelInput()` 清理欄位。
+3. Browser-side `analyzeTicket()` 產生 Summary、Category、Priority、Suggested Reply。
+4. Frontend 呼叫 `GET /knowledge?category=...`。
+5. Frontend 呼叫 `POST /tickets`，將 Ticket 與 mock AI output 寫入 SQLite。
+6. Frontend 呼叫 `POST /tickets/{id}/knowledge` 保存 Knowledge links。
+7. React state 加入新 Ticket，並切換到 Ticket Workspace。
+
+Ticket creation 與 Knowledge linking 目前是兩個 request，不是單一 database transaction。
+
+## 8. Human Review / Resolution Flow
+
+1. 客服閱讀原始訊息與 AI draft。
+2. 客服可編輯 Suggested Reply。
+3. UI 比較 Final Response 與原始 AI Suggested Reply，計算 `wasHumanEdited`。
+4. 客服按「確認並送出」。
+5. Frontend 呼叫 `PATCH /tickets/{id}`，保存：
+   - `status = resolved`
+   - `final_response`
+   - `was_human_edited`
+   - `used_ai_suggestion = true`
+6. Reload 時由 backend 重新載入 Resolved Ticket。
+
+「確認並送出」目前不會呼叫任何外部 Email、Chat 或 Social API。
+
+## 9. Implemented API
+
+| Method | Endpoint | Behavior |
 |---|---|---|
-| Channel Adapter | 單一 `normalizeChannelInput` | Email、Phone、Chat 等獨立 Adapter |
-| AI Service | 關鍵字規則 | OpenAI、Azure OpenAI、Gemini |
-| Knowledge Service | 記憶體陣列、分類比對 | API、資料庫、RAG |
-| Ticket Service | localStorage | 後端 API + PostgreSQL |
-| 身分與權限 | 未實作 | SSO、RBAC |
+| GET | `/health` | 回傳 backend health |
+| GET | `/tickets` | 回傳所有 Tickets |
+| POST | `/tickets` | 建立 Ticket |
+| PATCH | `/tickets/{ticket_id}` | 更新允許的 resolution fields |
+| GET | `/knowledge` | 可用 Category exact match 篩選 Knowledge |
+| POST | `/tickets/{ticket_id}/knowledge` | 驗證 Ticket／Knowledge 並建立缺少的 links |
+| GET | `/tickets/{ticket_id}/knowledge` | 透過 join table 取得相關 Knowledge |
 
-## 未來 Phone 流程
+## 10. Current Boundaries and Limitations
 
-`Audio → Speech-to-Text → Transcript → Phone Adapter → Normalized Ticket → Common AI Pipeline`
+- AI analysis 在 frontend 執行，並非 server-side LLM。
+- Knowledge retrieval 是 Category exact match，不是 semantic retrieval。
+- Frontend API base URL 固定為 `http://127.0.0.1:8000`。
+- SQLite file 位於 `backend/relay.db`，並被 Git ignore。
+- Backend 使用 `create_all()`，目前沒有 migrations。
+- API 沒有 authentication 或 authorization。
+- Draft 與 internal note 尚未 backend-persisted。
+- Ticket 列表 API 目前沒有 explicit ordering 或 pagination。
+- 尚未提供 production deployment configuration。
 
-Speech-to-Text 只負責把聲音轉成文字；Phone Adapter 再把來電者、主旨與逐字稿整理為共同 TicketInput。後續 AI 不需要知道資料來自電話。
+## 11. Planned Production Direction
 
-## 部署觀念
+以下皆為 **PLANNED，尚未實作**：
 
-目前可將 Vite 的 `dist/` 靜態檔部署到一般靜態網站服務。正式版加入後端時，可採「瀏覽器前端 → HTTPS API → 應用服務 → PostgreSQL / AI Provider / Channel APIs」；密鑰必須放在伺服器，不可放在前端。
+```text
+External Channels
+→ Channel-specific Adapters / Webhooks
+→ Backend Ticket API
+→ Real LLM with validated structured output
+→ RAG / Embedding / Vector Search
+→ Human Review
+→ External Send API
+→ Production Database / Audit / Monitoring
+```
+
+未來 Phone flow：
+
+`Audio → Speech-to-Text → Transcript → Phone Adapter → Ticket API → Common AI Pipeline`

@@ -1,228 +1,420 @@
-# Enterprise AI Ticket Copilot — 技術解說
+# Relay — Enterprise AI Ticket Copilot 技術解說
+
+本文件以目前 source code 為準。所有未完成能力都明確標示為 **PLANNED / NOT IMPLEMENTED**。
 
 ## 1. Product Overview
 
-Enterprise AI Ticket Copilot（企業客服工單智慧整合與 AI 回覆輔助系統）是一個客服人員工作台。它把不同客服來源的內容整理成統一工單，再協助客服理解問題、找出相關知識並產生回覆草稿。AI 是副駕駛；客服人員仍要閱讀、修改與核准最終回覆。
+Relay — AI Ticket Copilot 是企業客服工單工作台。它讓客服人員建立與讀取 Ticket，查看規則式 AI 分析、查詢 Knowledge database、編輯 Suggested Reply，最後由人員確認 Final Response 並將 Ticket 標示為 Resolved。
+
+核心原則：
+
+> **AI assists. Human decides.**
+
+AI 不會自動聯絡客戶，也不會自行完成最終結案決策。
 
 ## 2. Business Problem
 
-企業的電話、Email、網站表單、聊天與社群訊息常分散在不同工具。客服需要重複讀訊息、分類、判斷急迫性、查 SOP 與寫回覆。本產品用統一 Ticket 串起這些步驟，讓工作可追蹤、可衡量，也避免 AI 未經人員確認就對外回覆。
+企業客服問題分散在 Email、電話、網站表單、Live Chat、社群與 App。客服通常需要重複完成：
+
+1. 閱讀原始訊息。
+2. 建立 Ticket。
+3. 分類與判斷急迫性。
+4. 查找 SOP／FAQ。
+5. 撰寫回覆。
+6. 人工確認並記錄結果。
+
+本專案以統一 Ticket 串起這些步驟，建立可逐步擴充的產品 foundation。
 
 ## 3. End-to-End Flow
 
-`Channel → Normalized Ticket → AI Analysis → Knowledge Retrieval → Suggested Reply → Human Review → Resolved`
+目前已實作：
 
-目前真正可操作的流程：建立工單、選來源、執行 deterministic mock 分析、取得 mock 知識、編輯草稿、人工核准、結案、更新 Dashboard，以及重新整理後保留資料。
+```text
+Web Form / selected Channel
+→ Normalized TicketInput
+→ deterministic mock AI in browser
+→ FastAPI Knowledge query
+→ Ticket + Ticket-Knowledge persistence
+→ Editable Suggested Reply
+→ Human Review
+→ Final Response + Resolved in SQLite
+```
+
+重新整理頁面後，React 會從 FastAPI 重新載入 Ticket 與其 Knowledge relationships。
 
 ## 4. Architecture
 
 ```mermaid
 flowchart TD
-  UI[React UI] --> AD[Channel Adapter]
-  AD --> T[Normalized TicketInput]
-  T --> AI[Mock AI Service]
-  AI --> K[Knowledge Service]
-  K --> W[Ticket Workspace]
-  W --> H{Human approves?}
-  H -- 尚未 --> W
-  H -- 是 --> R[Final Response + Resolved]
-  T --> S[Ticket Service / localStorage]
-  R --> S
-  S --> D[Dashboard Metrics]
+  FORM[Create Ticket UI] --> AD[Channel Adapter]
+  AD --> INPUT[TicketInput]
+  INPUT --> AI[Deterministic Mock AI]
+  AI --> KAPI[Knowledge API Client]
+  AI --> TAPI[Ticket API Client]
+
+  KAPI --> FASTAPI[FastAPI]
+  TAPI --> FASTAPI
+  FASTAPI --> ORM[SQLModel / SQLAlchemy]
+  ORM --> DB[(SQLite)]
+
+  DB --> T[Ticket]
+  DB --> K[KnowledgeEntry]
+  DB --> TK[TicketKnowledge]
+
+  TAPI --> WORKSPACE[Agent Workspace]
+  WORKSPACE --> HUMAN{Human confirms?}
+  HUMAN -- no --> WORKSPACE
+  HUMAN -- yes --> PATCH[PATCH Final Response / Resolved]
+  PATCH --> FASTAPI
 ```
 
-主要模組：
+### Frontend responsibilities
 
-- UI components：顯示資料並接收使用者操作。
-- Channel Adapter：把來源格式轉成共同 `TicketInput`。
-- Mock AI Service：封裝目前的規則式分析。
-- Knowledge Service：依分類取得 SOP。
-- Ticket Service：集中處理編號、讀取與保存。
-- App：協調整體流程與應用程式狀態。
+- 顯示 Dashboard、Ticket Queue 與 Agent Workspace。
+- 管理 view、selection、search、filter、draft 等 UI state。
+- 正規化 Channel input。
+- 執行 deterministic mock AI。
+- 呼叫 FastAPI Ticket 與 Knowledge endpoints。
+- 把 backend snake_case model 轉為 frontend camelCase model。
+
+### Backend responsibilities
+
+- 建立與管理 SQLite connection。
+- 建立資料表。
+- 自動 seed Knowledge。
+- 提供 Ticket create/read/update。
+- 提供 Knowledge Category query。
+- 保存並查詢 Ticket-Knowledge relationships。
+- 保存 Final Response 與 Human Review flags。
 
 ## 5. Technology Map
 
-| 技術 | 是什麼 | 為何使用／解決什麼 | 沒有它會怎樣 |
+| Technology | What it is | Why it exists | Without it |
 |---|---|---|---|
-| React | 元件式 UI 函式庫 | 讓列表、Modal、Workspace 隨 state 更新 | 必須手動操作 DOM，流程較難維護 |
-| TypeScript | 有型別的 JavaScript | 固定 Ticket 欄位與業務值，提早發現錯誤 | 欄位拼錯通常要到執行時才發現 |
-| Vite | 前端開發與建置工具 | 快速啟動開發伺服器並輸出最佳化靜態檔 | 需要自行配置繁瑣的編譯與打包流程 |
-| localStorage | 瀏覽器內建鍵值儲存 | 不需後端即可在重新整理後保留 Demo 資料 | 重新整理頁面會失去新增與結案結果 |
-| lucide-react | 輕量圖示元件 | 提高導覽與狀態的可讀性 | 功能仍可用，但視覺辨識較弱 |
-| ESLint | 靜態程式碼檢查 | 找出常見錯誤並維持基本一致性 | 部分問題只能靠人工 review 發現 |
+| React | Component-based frontend library | 管理互動式工作台與 state-driven rendering | 需要手動同步 DOM 與狀態 |
+| TypeScript | Typed JavaScript | 定義 Ticket、Knowledge、Channel 等 frontend contracts | 欄位錯誤較晚才被發現 |
+| Vite | Frontend dev/build tool | 啟動開發伺服器並建立前端 production assets | 需要自行配置打包流程 |
+| FastAPI | Python API framework | 提供 REST endpoints、validation 與 OpenAPI | Frontend 無集中式 persistence API |
+| Pydantic / SQLModel | Validation + ORM models | 以 Python model 連接 API contract 與 database tables | API 與資料庫欄位需手動轉換 |
+| SQLAlchemy | Database engine layer | SQLModel 底層 database 操作 | 需自行管理 SQL connection 與 mapping |
+| SQLite | File-based relational database | 不需外部 DB server 即可持久化 prototype | Ticket reload 後無可靠 server-side資料來源 |
+| Uvicorn | ASGI server | 執行 FastAPI application | Backend 無 HTTP runtime |
+| lucide-react | Icon component library | 提供一致 UI icons | 導覽與動作辨識度下降 |
+| ESLint | Static analysis | 檢查 frontend 常見錯誤與規則 | 需完全依賴人工 review |
 
-CSS 為專案自寫，不依賴大型 UI framework，降低依賴與解釋成本。
+CSS 為專案自寫；目前沒有大型 UI framework。
 
 ## 6. File Map
 
-| 檔案 | 責任 |
+### Frontend
+
+| File | Responsibility |
 |---|---|
-| `src/App.tsx` | 導覽、Ticket state、建立／結案流程、Dashboard 指標與列表 |
-| `src/components/CreateTicketModal.tsx` | 建立工單表單、必填驗證與 Demo 資料 |
-| `src/components/TicketWorkspace.tsx` | 三欄 Agent Workspace：工單佇列、人工回覆區、AI Copilot 與人工核准 |
-| `src/types/ticket.ts` | Ticket、TicketInput、Knowledge 與固定業務值 |
-| `src/services/channelAdapterService.ts` | 將不同 Channel 輸入正規化 |
-| `src/services/mockAiService.ts` | 可替換的 AI 邊界與 deterministic mock 規則 |
-| `src/services/knowledgeService.ts` | 小型 mock 知識庫與分類檢索 |
-| `src/services/ticketService.ts` | localStorage 讀寫、錯誤 fallback 與 Ticket ID |
-| `src/data/initialTickets.ts` | 初始展示資料 |
-| `src/styles.css` | Dashboard、Workspace、Modal 與響應式視覺 |
+| `src/App.tsx` | Application state、navigation、Ticket create／load／resolve orchestration、Dashboard metrics |
+| `src/components/CreateTicketModal.tsx` | Ticket intake form、validation、primary demo input |
+| `src/components/TicketWorkspace.tsx` | Queue、customer message、draft editor、Human Review、AI Copilot |
+| `src/types/ticket.ts` | Frontend Ticket／Knowledge types 與固定 business values |
+| `src/services/channelAdapterService.ts` | 正規化 Channel input |
+| `src/services/mockAiService.ts` | Deterministic keyword analysis boundary |
+| `src/services/knowledgeService.ts` | 呼叫 backend Knowledge API |
+| `src/services/ticketService.ts` | Ticket API、Knowledge-link API、backend/frontend model conversion |
+| `src/styles.css` | Dashboard、Workspace、Modal、responsive styles |
+
+### Backend
+
+| File | Responsibility |
+|---|---|
+| `backend/main.py` | FastAPI app、lifespan、CORS、REST endpoints |
+| `backend/database.py` | SQLite URL、engine、table creation、session dependency |
+| `backend/models.py` | SQLModel database tables 與 request／response models |
+| `backend/seed_knowledge.py` | Seed content 與 idempotent seed function |
+| `backend/check_db.py` | 開發用 Knowledge database inspection helper |
+| `backend/check_ticket_knowledge.py` | 開發用 Ticket-Knowledge inspection helper |
+| `backend/requirements.txt` | Python dependency versions |
 
 ## 7. Core Data Model
 
-`TicketInput` 是所有 Adapter 必須產生的共同輸入：客戶姓名、Email、主旨、訊息與 Channel。
+### Frontend Ticket
 
-完整 `Ticket` 再加入：
+Frontend 使用 camelCase：
 
-- `id`, `createdAt`：識別與建立時間。
-- `category`, `priority`, `status`：營運分類。
-- `aiSummary`, `aiSuggestedReply`：AI 輸出。
-- `relevantKnowledge`：相關 SOP 陣列。
-- `finalResponse`：人工核准後才存在的最終回覆。
-- `wasHumanEdited`：最終回覆是否不同於 AI 草稿。
-- `usedAiSuggestion`：此結案是否採用了 AI 回覆流程，用於 AI 採用率。
+- `id`
+- `customerName`, `customerEmail`
+- `subject`, `message`, `channel`, `createdAt`
+- `category`, `priority`, `status`
+- `aiSummary`, `aiSuggestedReply`
+- `relevantKnowledge`
+- `finalResponse`
+- `wasHumanEdited`, `usedAiSuggestion`
 
-Channel 是「從哪裡來」；Category 是「發生什麼問題」。兩者不可混用。
+### Backend Ticket
 
-## 8. Core Functions
+Backend 與 SQLite 使用 snake_case：
+
+- `id`：integer primary key
+- `customer_name`, `customer_email`
+- `subject`, `description`, `channel`
+- `category`, `priority`, `status`
+- `ai_summary`, `ai_suggested_reply`
+- `final_response`
+- `was_human_edited`, `used_ai_suggestion`
+- `created_at`
+
+### KnowledgeEntry
+
+- `id`：string primary key，例如 `KB-PAY-001`
+- `title`
+- `category`
+- `content`
+
+### TicketKnowledge
+
+- `ticket_id`：foreign key + composite primary key
+- `knowledge_id`：foreign key + composite primary key
+
+這個 join table 讓一個 Ticket 可以連結多筆 Knowledge，也讓同一筆 Knowledge 可被多個 Tickets 使用。
+
+## 8. Core Functions and Endpoints
 
 ### `normalizeChannelInput(channel, input)`
 
-- Input：來源 Channel 與可能不完整的來源欄位。
-- Processing：去除前後空白，補上易懂的預設值。
+- Input：UI fields 與 Channel。
+- Processing：trim 文字並補合理 fallback。
 - Output：統一 `TicketInput`。
-- Reason：後續 AI 與儲存不應知道外部平台的不同格式。
+- Purpose：隔離外部來源格式與共同 Ticket flow。
 
 ### `analyzeTicket(ticket)`
 
 - Input：`TicketInput`。
-- Processing：以關鍵字判斷分類與優先級；付款案例回傳指定內容。
+- Processing：以 subject + message keyword 判斷 Category 與 Priority。
 - Output：Summary、Category、Priority、Suggested Reply。
-- Reason：建立可被真實 LLM 替換的服務邊界。
+- Purpose：建立未來可替換的 AI boundary。
+- Current reality：deterministic mock，不是真正 LLM。
 
-### `retrieveKnowledge(category)`
+### `fetchKnowledge(category)`
 
 - Input：Category。
-- Processing：在 mock knowledge base 找相同分類。
-- Output：最多兩筆 `KnowledgeEntry`。
-- Reason：示範分析結果如何連接內部 SOP。
+- Processing：呼叫 `GET /knowledge?category=...`。
+- Output：SQLite 中相同 Category 的 Knowledge entries。
+- Current reality：exact Category match，不是 semantic retrieval。
 
-### `loadTickets()` / `saveTickets(tickets)`
+### `loadTickets()`
 
-- Input：localStorage 字串或 Ticket 陣列。
-- Processing：JSON 轉換與最小格式驗證；壞資料時使用初始資料。
-- Output：可用 Ticket 陣列／保存結果。
-- Reason：隔離持久化，避免 UI 到處直接存取 localStorage。
+- 呼叫 `GET /tickets`。
+- 將 backend Ticket 轉成 frontend Ticket。
+- 對每個 Ticket 呼叫 `GET /tickets/{id}/knowledge`。
+- 回傳包含 relationships 的 Ticket array。
 
-### `resolveTicket(ticketId, finalResponse)`
+### `seed_knowledge()`
 
-- Input：Ticket ID 與人工確認的文字。
-- Processing：保存 finalResponse、計算是否人工修改、記錄 AI 使用、改為 Resolved。
-- Output：更新後 Ticket state，接著自動持久化。
-- Reason：集中 Human-in-the-loop 的核心商業規則。
+- FastAPI startup 自動呼叫。
+- 對每個 seed item 依 ID 查詢。
+- Existing ID：skip。
+- Missing ID：insert。
+- 最後 commit 一次。
+- 結果：可安全重複執行，不會建立相同 ID 的重複資料。
+
+### Implemented API
+
+| Endpoint | Input | Output / Effect |
+|---|---|---|
+| `GET /health` | none | Backend status |
+| `GET /tickets` | none | `TicketPublic[]` |
+| `POST /tickets` | `TicketCreate` | 建立並回傳 Ticket |
+| `PATCH /tickets/{id}` | `TicketUpdate` | 保存 resolution fields |
+| `GET /knowledge` | optional Category query | `KnowledgeEntry[]` |
+| `POST /tickets/{id}/knowledge` | Knowledge IDs | 建立缺少的 relationships |
+| `GET /tickets/{id}/knowledge` | Ticket ID | 已關聯 Knowledge entries |
 
 ## 9. Important Code Walkthrough
 
-### 建立 Ticket
+### Backend bootstrap
 
-`App.tsx` 的 `createTicket` 依序 normalize、analyze、retrieve knowledge，最後才組成完整 Ticket。AI 或 Knowledge 發生例外時使用安全 fallback，畫面仍可讓客服人工處理。
+FastAPI lifespan 先呼叫 `create_db_and_tables()`，再呼叫 `seed_knowledge()`。順序很重要：Knowledge table 必須先存在，seed 才能查詢或新增資料。
 
-### 人工修改判定
+### Create Ticket orchestration
 
-Workspace 以 `draft.trim() !== ticket.aiSuggestedReply.trim()` 即時顯示修改狀態；核准時再把結果寫入 `wasHumanEdited`。這避免把單純檢視草稿誤算成人工編輯。
+`App.tsx` 目前依序：
 
-### 衍生指標
+1. normalize input；
+2. run mock AI；
+3. fetch Knowledge；
+4. POST Ticket；
+5. POST Ticket-Knowledge links；
+6. update React state。
 
-Dashboard 不另外保存統計數字，而是每次從 tickets 計算。避免 Ticket 已更新、指標卻忘記同步。AI 採用率公式為：
+這已建立清楚 service boundaries，但 Ticket create 與 Knowledge linking 尚未包在單一 backend transaction。
 
-`resolved tickets with usedAiSuggestion = true / all resolved tickets × 100%`
+### Backend/frontend model mapping
+
+Backend 使用 numeric ID 與 snake_case；frontend 顯示 `TK-0001` 並使用 camelCase。`ticketService.ts` 集中處理這個 mapping，UI 不需要知道 database naming conventions。
+
+### Human edit detection
+
+送出前比較：
+
+`finalResponse.trim() !== aiSuggestedReply.trim()`
+
+結果寫入 `was_human_edited`。同時把 `used_ai_suggestion` 設為 true，供 Dashboard AI Adoption metric 使用。
 
 ## 10. Multi-Channel Architecture
 
-未來每個來源有自己的 Adapter：Phone、Email、Web Form、Live Chat、Social、App Message。Adapter 只負責把外部格式轉成相同 `TicketInput`。正規化後，AI、Knowledge、Workspace 與儲存流程只處理一種資料結構，因此新增來源不需要重寫核心流程。
+### IMPLEMENTED
 
-目前 Web Form 是真正可輸入的 UI；建立表單也可選其他五種 Channel，代表架構與資料模型已支援來源標記，但尚未連接外部平台 API。
+- Ticket model 支援 Phone、Email、Web Form、Live Chat、Social、App Message 值。
+- Create Ticket UI 可選擇以上 Channel。
+- `normalizeChannelInput()` 建立共同 `TicketInput`。
 
-Phone 未來流程：`Audio → Speech-to-Text → Transcript → Phone Adapter → Normalized Ticket → Common AI Pipeline`。
+### PLANNED / NOT IMPLEMENTED
+
+- Gmail／Microsoft Email API。
+- Telephony platform。
+- Live Chat provider integration。
+- Social media webhook。
+- App messaging webhook。
+
+未來 Phone flow：
+
+`Audio → Speech-to-Text → Transcript → Phone Adapter → Ticket API → Common AI Pipeline`
+
+目前 Audio、Speech-to-Text 與 Phone Adapter 都尚未實作。
 
 ## 11. AI Boundary
 
-AI 邏輯放在 `mockAiService.ts`，不寫在畫面元件中。現在可穩定 Demo 固定規則；未來可把函式內部換成後端 API，由後端呼叫 LLM。好處是 UI 不需知道使用哪家模型，也不會在前端暴露 API key。
+AI 邏輯位於 `mockAiService.ts`，不在 UI component 內。這個分離讓未來可以改成 backend LLM API，而不必重寫 Ticket Workspace。
 
-## 12. Human-in-the-loop
+目前狀態：
 
-AI Suggested Reply 永遠只是 draft。建立工單不會產生 Final Response；只有客服按下「核准並結案」後才保存。客服可先修改內容，系統也記錄是否修改。這降低幻覺、錯誤承諾、個資或語氣不當直接送給客戶的風險。
+- Keyword rules：IMPLEMENTED。
+- Real LLM：NOT IMPLEMENTED。
+- Validated model structured output：NOT IMPLEMENTED。
+- Prompt management：NOT IMPLEMENTED。
+- Provider timeout／rate-limit handling：NOT IMPLEMENTED。
 
-## 13. Error Handling
+## 12. Knowledge Retrieval Boundary
 
-- 空白姓名、主旨或客戶訊息：表單顯示明確錯誤，不建立 Ticket。
-- 找不到 selected ticket：App 回到目前列表畫面，不會崩潰。
-- localStorage JSON 損壞或格式不符：載入初始 mock tickets。
-- AI 函式例外：使用「請人工閱讀」摘要、Other、Medium 與基本回覆。
-- Knowledge 函式例外或無結果：顯示沒有相符知識，允許人工處理。
-- 空白最終回覆：核准按鈕停用。
+目前 Knowledge 是真正保存於 SQLite 的 database records，也能與 Tickets 建立 persisted relationships。
 
-## 14. Current Prototype vs Future Production
+但是 retrieval algorithm 只是：
 
-### Implemented now
+```text
+KnowledgeEntry.category == requested category
+```
 
-- 專業 Dashboard、Ticket List、搜尋與狀態篩選。
-- Tickets 使用三欄 Agent Workspace，將工單佇列、人工處理與 AI 輔助清楚分區。
-- Ticket 建立、六種 Channel 選擇、必填驗證。
-- Primary payment demo 的指定結果。
-- deterministic mock AI 與 mock Knowledge Service。
-- 可編輯回覆、人工修改偵測、核准結案、Final Response。
-- localStorage persistence 與資料衍生 metrics。
-- Customers、Knowledge Base、Analytics 導覽 placeholder。
+因此必須正確描述為 **database-backed Category retrieval**，不能描述為 real RAG 或 semantic search。
 
-### Future integration（尚未實作）
+以下皆未實作：
 
-- 真正 Email、Live Chat、Social、App Webhook。
-- Phone、Speech-to-Text、通話錄音處理。
-- 真實 LLM、RAG、embeddings、vector database。
-- 後端 API、多人共用資料庫、Authentication、SSO、RBAC。
-- 真正對外寄送／回覆、稽核紀錄、監控與生產部署。
+- Embeddings。
+- Vector database。
+- Semantic similarity。
+- Chunking。
+- Reranking。
+- LLM answer generation grounded by retrieved documents。
 
-## 15. Instructor / Interview Questions
+## 13. Human-in-the-loop
 
-**這解決什麼商業問題？** 讓分散來源進入統一、可追蹤的客服流程，減少重複理解、分類、找 SOP 與寫回覆的工作。
+Suggested Reply 永遠只是 draft。只有客服按「確認並送出」後，frontend 才呼叫 PATCH API 保存：
 
-**為什麼使用 Ticket？** Ticket 是每個客戶問題的標準工作單位，可保存來源、內容、狀態、AI 建議與最終決策。
+- Final Response。
+- Resolved status。
+- Human edit flag。
+- AI suggestion usage flag。
 
-**Channel 是什麼？Category 又是什麼？** Channel 是來源，例如 Email；Category 是問題類型，例如 Payment。
+這是產品最重要的 trust boundary。Prototype 不會把內容真正送到外部 Channel。
 
-**為什麼要正規化？** 外部來源格式不同，正規化後核心流程只處理一種 TicketInput，降低耦合。
+## 14. Error Handling — Current Reality
 
-**Adapter 是什麼？** 是轉換層，把某平台資料轉為系統共同格式，不負責 AI 或客服流程。
+### IMPLEMENTED
 
-**JSON 是什麼？** 是以鍵和值表示結構化資料的文字格式；localStorage 中用 JSON 保存 Ticket 陣列。
+- Create form 阻止空白 customer name、subject、message。
+- FastAPI 對不存在的 Ticket／Knowledge 回傳 404。
+- Frontend API functions 對非 2xx response 拋出 Error。
+- 載入單一 Ticket Knowledge 失敗時，保留 Ticket 並記錄 console error。
+- Knowledge query 失敗時，建立流程可使用空 Knowledge array 繼續到下一步。
+- 空白 reply 時，確認按鈕停用。
 
-**API 是什麼？** 是軟體之間約定的溝通介面。正式版前端會透過 API 與後端及外部平台交換資料。
+### NOT IMPLEMENTED
 
-**Webhook 是什麼？** 是事件發生時由外部平台主動呼叫我方網址，例如收到新社群訊息時通知系統。
+- 完整 user-facing API error UI。
+- Retry／timeout／cancellation strategy。
+- Idempotent Ticket creation request。
+- Ticket create + Knowledge linking transaction。
+- Global observability 與 structured logging。
 
-**為什麼分開 UI 與 AI Service？** 讓畫面不依賴特定模型，未來換供應商或 fallback 時不必重寫 UI。
+## 15. IMPLEMENTED vs PLANNED
 
-**為什麼使用 LLM？** 未來 LLM 能理解比關鍵字更複雜的語意與上下文，改善摘要、分類與草稿品質；目前尚未連接。
+### IMPLEMENTED NOW
 
-**Knowledge Retrieval 是什麼？** 根據問題找出相關 FAQ 或 SOP，提供可依據的內容。目前依 Category 比對。
+- React frontend。
+- FastAPI backend。
+- SQLModel + SQLite persistence。
+- Ticket create/read/update。
+- Knowledge database。
+- Ticket-Knowledge persisted relationships。
+- Automatic idempotent Knowledge seeding。
+- Browser-side deterministic mock AI。
+- Category-based Knowledge retrieval。
+- Editable Suggested Reply。
+- Human Review。
+- Final Response and Resolved persistence。
+- Data-derived Dashboard metrics。
 
-**為什麼不讓 AI 直接回答？** AI 可能誤解、幻覺或做出不當承諾，客服必須保有最後決定權。
+### PLANNED / NOT IMPLEMENTED
 
-**Priority 如何決定？** 目前以「非常急、無法、一直失敗」等關鍵字判為 High，其餘基準為 Medium；這是 mock 規則。
+- Real LLM。
+- Real RAG generation。
+- Embedding semantic retrieval。
+- Vector database／reranking。
+- Real external Channel integrations。
+- Real outbound customer messaging。
+- Authentication／SSO／RBAC。
+- PostgreSQL／schema migrations。
+- Production deployment、monitoring、secrets management。
 
-**資料存在哪裡？** 目前存在使用者瀏覽器的 localStorage，不會跨裝置或多人共享。
+## 16. Instructor / Interview Questions
 
-**AI 失敗怎麼辦？** 顯示人工閱讀 fallback，使用 Other／Medium，仍可讓客服處理和結案。
+**目前資料存在哪裡？**
 
-**為什麼現在用 localStorage？** 不需後端即可穩定展示完整流程與重新整理後保存，符合本階段範圍。
+Ticket、Knowledge 與 Ticket-Knowledge relationships 存在 `backend/relay.db` SQLite database。
 
-**以後可用什麼資料庫？** 可使用 PostgreSQL，並由後端 API 控制驗證、權限與交易。
+**localStorage 還是主要 persistence 嗎？**
 
-**Phone 如何變成 Ticket？** 語音先經 Speech-to-Text 變成逐字稿，再由 Phone Adapter 正規化。
+不是。現在主要 persistence 是 FastAPI + SQLModel + SQLite。Draft 與 internal note 仍只在目前 React 工作階段中。
 
-**Speech-to-Text 是什麼？** 把聲音訊號轉換成文字逐字稿的技術。
+**Knowledge 會自動建立嗎？**
 
-**真實 Email 整合需要什麼？** Email provider API、OAuth 授權、訊息同步、Email Adapter、重複事件處理與安全的伺服器端 token 儲存。
+會。FastAPI startup 在建表後呼叫 idempotent `seed_knowledge()`。既有 ID 會 skip。
 
-**如何部署？** 現在可部署 `dist/` 靜態網站；正式版會加 HTTPS API、資料庫、秘密管理、監控與身分驗證。
+**目前是真正 AI 嗎？**
+
+不是。現在是 deterministic keyword rules，用來驗證 workflow 與 AI service boundary。
+
+**目前是 RAG 嗎？**
+
+不是。Knowledge 存在 database，但 retrieval 是 Category exact match，沒有 embeddings、vector search 或 LLM grounded generation。
+
+**為什麼需要 TicketKnowledge table？**
+
+它保存 Ticket 與 Knowledge 的關聯，讓重新整理後仍知道某 Ticket 使用哪些 Knowledge entries。
+
+**為什麼不用 AI 自動送出？**
+
+模型可能誤解或產生不當承諾。Human Review 確保責任與最終決策仍由客服人員掌握。
+
+**重新整理後什麼會保留？**
+
+Backend 已保存的 Ticket、Knowledge links、Final Response 與 Resolved 狀態會保留。尚未確認送出的 local draft 與 internal note 不會保留。
+
+**如何啟動系統？**
+
+分別啟動 Uvicorn FastAPI backend 與 Vite frontend。Frontend 目前固定呼叫 `127.0.0.1:8000`。
+
+**目前可以 production deployment 嗎？**
+
+尚未完成。缺少 production database、migration、authentication、environment configuration、deployment manifest、monitoring 與 secrets management。
+
+## 17. Project Milestones
+
+- **2026/10/08：個人專題規劃簡報**
+- **2026/10/15：個人專題成果簡報**
