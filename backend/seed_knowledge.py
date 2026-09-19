@@ -54,25 +54,28 @@ knowledge_items = [
         content="先確認客戶需求，提供明確下一步與預計處理方式；避免承諾尚未確認的完成時間。",
     ),
 ]
+def seed_knowledge():
+    with Session(engine) as session:
+        created = 0
+        skipped = 0
+
+        for knowledge in knowledge_items:
+            existing = session.get(KnowledgeEntry, knowledge.id)
+
+            if existing:
+                skipped += 1
+                print("Skipped:", knowledge.id)
+            else:
+                session.add(knowledge)
+                created += 1
+                print("Created:", knowledge.id)
+
+        session.commit()
+
+        print()
+        print(f"Created: {created}")
+        print(f"Skipped: {skipped}")
 
 
-with Session(engine) as session:
-    created = 0
-    skipped = 0
-
-    for knowledge in knowledge_items:
-        existing = session.get(KnowledgeEntry, knowledge.id)
-
-        if existing:
-            skipped += 1
-            print("Skipped:", knowledge.id)
-        else:
-            session.add(knowledge)
-            created += 1
-            print("Created:", knowledge.id)
-
-    session.commit()
-
-    print()
-    print(f"Created: {created}")
-    print(f"Skipped: {skipped}")
+if __name__ == "__main__":
+    seed_knowledge()

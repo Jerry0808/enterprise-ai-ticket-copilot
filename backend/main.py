@@ -1,12 +1,10 @@
 from contextlib import asynccontextmanager
 from typing import Annotated
-
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
-
 from database import create_db_and_tables, get_session
-
+from seed_knowledge import seed_knowledge
 from models import (
     KnowledgeEntry,
     Ticket,
@@ -20,6 +18,7 @@ from models import (
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_db_and_tables()
+    seed_knowledge()
     yield
 
 
