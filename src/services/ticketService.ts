@@ -191,6 +191,50 @@ export async function updateTicketApi(
 
   return apiTicketToTicket(data)
 }
+export async function analyzeTicketApi(
+  ticketId: string
+): Promise<Ticket> {
+  const numericId = Number(ticketId.replace(/\D/g, ''))
+
+  const response = await fetch(
+    `${API_BASE_URL}/tickets/${numericId}/ai-analysis`,
+    {
+      method: 'POST',
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to analyze ticket: ${response.status}`
+    )
+  }
+
+  const data: ApiTicket = await response.json()
+
+  return apiTicketToTicket(data)
+}
+export async function generateSuggestedReplyApi(
+  ticketId: string
+): Promise<Ticket> {
+  const numericId = Number(ticketId.replace(/\D/g, ''))
+
+  const response = await fetch(
+    `${API_BASE_URL}/tickets/${numericId}/ai-reply`,
+    {
+      method: 'POST',
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to generate suggested reply: ${response.status}`
+    )
+  }
+
+  const data: ApiTicket = await response.json()
+
+  return apiTicketToTicket(data)
+}
 export async function linkTicketKnowledgeApi(
   ticketId: string,
   knowledgeIds: string[]

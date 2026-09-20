@@ -4,7 +4,7 @@ import { CHANNELS, type Channel, type TicketInput } from '../types/ticket'
 
 interface Props {
   onClose: () => void
-  onCreate: (input: TicketInput) => void
+  onCreate: (input: TicketInput) => Promise<void>
 }
 
 const demoInput: TicketInput = {
@@ -18,20 +18,48 @@ const demoInput: TicketInput = {
 export function CreateTicketModal({ onClose, onCreate }: Props) {
   const [form, setForm] = useState<TicketInput>({ customerName: '', customerEmail: '', subject: '', message: '', channel: 'Web Form' })
   const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const update = (field: keyof TicketInput, value: string) => setForm((current) => ({ ...current, [field]: value }))
 
-  const submit = (event: React.FormEvent) => {
-    event.preventDefault()
-    if (!form.customerName.trim() || !form.subject.trim() || !form.message.trim()) {
-      setError('請填寫客戶姓名、主旨與客戶訊息。')
-      return
-    }
-    onCreate(form)
+  const submit = async (event: React.FormEvent) => {
+  event.preventDefault()
+
+  if (isSubmitting) {
+    return
   }
 
+  if (
+    !form.customerName.trim() ||
+    !form.subject.trim() ||
+    !form.message.trim()
+  ) {
+    setError('請填寫客戶姓名、主旨與客戶訊息。')
+    return
+  }
+
+  setError('')
+  setIsSubmitting(true)
+
+  try {
+    await onCreate(form)
+  } catch (error) {
+    console.error('Failed to create ticket:', error)
+    setError('建立工單失敗，請稍後再試。')
+  } finally {
+    setIsSubmitting(false)
+  }
+}
+
   return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => {
+  if (
+    !isSubmitting &&
+    event.target === event.currentTarget
+  ) {
+    onClose()
+  }
+}}>
       <section className="modal" role="dialog" aria-modal="true" aria-labelledby="create-ticket-title">
         <div className="modal-header">
           <div>
@@ -39,7 +67,13 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
             <h2 id="create-ticket-title">建立新工單</h2>
             <p>所有來源都會轉成相同的 Ticket 格式。</p>
           </div>
-          <button className="icon-button" onClick={onClose} aria-label="關閉"><X size={20} /></button>
+          <button
+  className="icon-button"
+  onClick={onClose}
+  aria-label="關閉"
+>
+  <X size={20} />
+</button>
         </div>
 
         <form onSubmit={submit}>
@@ -52,8 +86,31 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="modal-actions">
-            <button type="button" className="text-button" onClick={() => { setForm(demoInput); setError('') }}>填入示範案例</button>
-            <div><button type="button" className="button secondary" onClick={onClose}>取消</button><button className="button primary" type="submit">建立並分析</button></div>
+            <button
+  type="button"
+  className="text-button"
+  disabled={isSubmitting}
+  onClick={() => {
+    setForm(demoInput)
+    setError('')
+  }}
+>
+  填入示範案例
+</button>
+            <div><button
+  type="button"
+  className="button secondary"
+  onClick={onClose}
+  disabled={isSubmitting}
+>
+  取消
+</button><button
+  className="button primary"
+  type="submit"
+  disabled={isSubmitting}
+>
+  {isSubmitting ? '建立與 AI 分析中…' : '建立並分析'}
+</button></div>
           </div>
         </form>
       </section>

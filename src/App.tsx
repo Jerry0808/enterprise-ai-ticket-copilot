@@ -3,13 +3,14 @@ import { BarChart3, BookOpen, Bot, CheckCircle2, ChevronDown, ChevronRight, Circ
 import { CreateTicketModal } from './components/CreateTicketModal'
 import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
-import { analyzeTicket } from './services/mockAiService'
 import { fetchKnowledge } from './services/knowledgeService'
 import {
+  analyzeTicketApi,
   createTicketApi,
+  generateSuggestedReplyApi,
+  linkTicketKnowledgeApi,
   loadTickets,
   updateTicketApi,
-  linkTicketKnowledgeApi
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
 
@@ -72,51 +73,116 @@ function App() {
     return { open, high, resolved: resolvedTickets.length, adoption }
   }, [tickets])
 
-  const createTicket = async (rawInput: TicketInput) => {
-    const input = normalizeChannelInput(rawInput.channel, rawInput)
-    let analysis
-    try { analysis = analyzeTicket(input) } catch { analysis = { summary: 'AI 分析暫時無法取得，請人工閱讀原始訊息。', category: 'Other' as const, priority: 'Medium' as const, suggestedReply: '您好，我們已收到您的訊息，客服人員將進一步確認並回覆。' } }
-    let relevantKnowledge: Ticket['relevantKnowledge'] = []
-
-    try {
-     relevantKnowledge = await fetchKnowledge(analysis.category)
-    } catch (error) {
-     console.error('Failed to retrieve knowledge:', error)
-    }
-    const savedTicket = await createTicketApi({
-  customer_name: input.customerName,
-  customer_email: input.customerEmail,
-
-  subject: input.subject,
-  description: input.message,
-  channel: input.channel.toLowerCase(),
-
-  category: analysis.category,
-  priority: analysis.priority.toLowerCase(),
-  status: 'open',
-
-  ai_summary: analysis.summary,
-  ai_suggested_reply: analysis.suggestedReply,
-
-  final_response: '',
-  was_human_edited: false,
-  used_ai_suggestion: false,
-})
-  if (relevantKnowledge.length > 0) {
-  await linkTicketKnowledgeApi(
-    savedTicket.id,
-    relevantKnowledge.map((entry) => entry.id)
+const createTicket = async (rawInput: TicketInput) => {
+  const input = normalizeChannelInput(
+    rawInput.channel,
+    rawInput
   )
-}
-    const ticket: Ticket = {
-  ...savedTicket,
-  relevantKnowledge,
-}
-    setTickets((current) => [ticket, ...current])
-    setSelectedId(ticket.id)
-    setView('tickets')
-    setShowCreate(false)
+
+  // 1. 先建立 Ticket，取得 Backend 正式 ID
+  const savedTicket = await createTicketApi({
+    customer_name: input.customerName,
+    customer_email: input.customerEmail,
+
+    subject: input.subject,
+    description: input.message,
+    channel: input.channel.toLowerCase(),
+
+    category: 'Other',
+    priority: 'medium',
+    status: 'open',
+
+    ai_summary:
+      'AI 分析暫時無法取得，請人工閱讀原始訊息。',
+    ai_suggested_reply: '',
+
+    final_response: '',
+    was_human_edited: false,
+    used_ai_suggestion: false,
+  })
+
+  // 2. Real AI Analysis
+  let analyzedTicket = savedTicket
+
+  try {
+    analyzedTicket =
+      await analyzeTicketApi(savedTicket.id)
+  } catch (error) {
+    console.error(
+      'Failed to analyze ticket:',
+      error
+    )
   }
+
+  // 3. 根據 AI Category Retrieval Knowledge
+  let relevantKnowledge:
+    Ticket['relevantKnowledge'] = []
+
+  try {
+    relevantKnowledge =
+      await fetchKnowledge(analyzedTicket.category)
+  } catch (error) {
+    console.error(
+      'Failed to retrieve knowledge:',
+      error
+    )
+  }
+
+  // 4. 把 Knowledge 與 Ticket 建立 relation
+  let knowledgeLinked = false
+
+  if (relevantKnowledge.length > 0) {
+    try {
+      await linkTicketKnowledgeApi(
+        analyzedTicket.id,
+        relevantKnowledge.map(
+          (entry) => entry.id
+        )
+      )
+
+      knowledgeLinked = true
+    } catch (error) {
+      console.error(
+        'Failed to link ticket knowledge:',
+        error
+      )
+    }
+  }
+
+  // 5. 只有真的有 linked Knowledge，
+  //    才要求 Gemini 產生 Grounded Reply
+  let replyTicket = analyzedTicket
+
+  if (knowledgeLinked) {
+    try {
+      replyTicket =
+        await generateSuggestedReplyApi(
+          analyzedTicket.id
+        )
+    } catch (error) {
+      console.error(
+        'Failed to generate suggested reply:',
+        error
+      )
+    }
+  }
+
+  // 6. 合併 API Ticket + Knowledge
+  const ticket: Ticket = {
+    ...replyTicket,
+    relevantKnowledge,
+  }
+
+  // 7. 更新 React UI
+  setTickets((current) => [
+    ticket,
+    ...current,
+  ])
+
+  setSelectedId(ticket.id)
+  setView('tickets')
+  setShowCreate(false)
+}
 const resolveTicket = async (
   ticketId: string,
   finalResponse: string
@@ -207,7 +273,8 @@ const resolveTicket = async (
 }
 
 function AppShell({ children, view, navigate, sidebarOpen, setSidebarOpen }: { children: React.ReactNode; view: View; navigate: (view: View) => void; sidebarOpen: boolean; setSidebarOpen: (open: boolean) => void }) {
-  return <div className="app-shell"><button className="mobile-menu" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="開啟選單">{sidebarOpen ? <X /> : <Menu />}</button><aside className={sidebarOpen ? 'sidebar open' : 'sidebar'}><div className="brand"><div className="brand-mark"><Headphones size={20} /></div><div><strong>Relay</strong><span>AI Ticket Copilot</span></div></div><nav aria-label="主要導覽">{navItems.map((item) => <button key={item.id} className={view === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={19} /><span>{item.label}</span></button>)}</nav><div className="sidebar-bottom"><div className="sidebar-support"><button><CircleHelp size={18} />說明中心</button><button><Settings size={18} />系統設定</button></div><button className="agent" aria-label="目前客服人員"><span>林</span><div><strong>林佳蓉</strong><small>客服專員</small></div><ChevronDown size={15} /></button></div></aside><div className="content-shell">{children}</div></div>
+  return <div className="app-shell"><button className="mobile-menu" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="開啟選單">{sidebarOpen ? <X /> : <Menu />}</button><aside className={sidebarOpen ? 'sidebar open' : 'sidebar'}><div className="brand"><div className="brand-mark"><Headphones size={20} /></div><div><strong>企業客服 AI 工單 Copilot</strong><span>
+<span>AI Customer Support Ticket Copilot</span></span></div></div><nav aria-label="主要導覽">{navItems.map((item) => <button key={item.id} className={view === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={19} /><span>{item.label}</span></button>)}</nav><div className="sidebar-bottom"><div className="sidebar-support"><button><CircleHelp size={18} />說明中心</button><button><Settings size={18} />系統設定</button></div><button className="agent" aria-label="目前客服人員"><span>林</span><div><strong>林佳蓉</strong><small>客服專員</small></div><ChevronDown size={15} /></button></div></aside><div className="content-shell">{children}</div></div>
 }
 
 function MetricCard({ label, value, note, icon, tone }: { label: string; value: string | number; note: string; icon: React.ReactNode; tone: string }) { return <article className="metric-card"><div className={`metric-icon ${tone}`}>{icon}</div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div></article> }

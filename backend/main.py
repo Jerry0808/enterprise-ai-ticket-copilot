@@ -5,6 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 from database import create_db_and_tables, get_session
 from seed_knowledge import seed_knowledge
+from services.llm_service import (
+    analyze_ticket,
+    generate_suggested_reply,
+)
 from models import (
     KnowledgeEntry,
     Ticket,
@@ -110,6 +114,36 @@ def link_ticket_knowledge(
         "knowledge_ids": request.knowledge_ids,
     }
 
+@app.post("/tickets/{ticket_id}/ai-analysis", response_model=TicketPublic)
+def run_ai_analysis(
+    ticket_id: int,
+    session: Session = Depends(get_session),
+):
+    ticket = session.get(Ticket, ticket_id)
+
+    if not ticket:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found",
+        )
+
+    analysis = analyze_ticket(
+        subject=ticket.subject,
+        description=ticket.description,
+    )
+
+    ticket.ai_summary = analysis.summary
+    ticket.category = analysis.category
+
+    # Backend目前 priority 儲存為 lowercase
+    ticket.priority = analysis.priority.lower()
+
+    session.add(ticket)
+    session.commit()
+    session.refresh(ticket)
+
+    return ticket
+
 @app.get("/tickets", response_model=list[TicketPublic])
 def get_tickets(session: SessionDep):
     tickets = session.exec(select(Ticket)).all()
@@ -179,6 +213,66 @@ def update_ticket(
 
     for field, value in update_data.items():
         setattr(ticket, field, value)
+
+    session.add(ticket)
+    session.commit()
+    session.refresh(ticket)
+
+    return ticket
+@app.post("/tickets/{ticket_id}/ai-reply", response_model=TicketPublic)
+def run_ai_reply(
+    ticket_id: int,
+    session: SessionDep,
+):
+    # 1. 讀取 Ticket
+    ticket = session.get(Ticket, ticket_id)
+
+    if not ticket:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found",
+        )
+
+    # 2. 讀取這張 Ticket 已經連結的 Knowledge
+    statement = (
+        select(KnowledgeEntry)
+        .join(
+            TicketKnowledge,
+            TicketKnowledge.knowledge_id == KnowledgeEntry.id,
+        )
+        .where(
+            TicketKnowledge.ticket_id == ticket_id
+        )
+    )
+
+    knowledge_entries = session.exec(statement).all()
+
+    # 3. Grounded Reply 不應該在沒有 Knowledge 時亂生成
+    if not knowledge_entries:
+        raise HTTPException(
+            status_code=400,
+            detail="No linked knowledge found for this ticket",
+        )
+
+    # 4. Ticket + Analysis + Knowledge → Gemini
+    suggested_reply = generate_suggested_reply(
+        subject=ticket.subject,
+        description=ticket.description,
+        summary=ticket.ai_summary,
+        category=ticket.category,
+        priority=ticket.priority.title(),
+        knowledge_entries=[
+            {
+                "id": knowledge.id,
+                "title": knowledge.title,
+                "content": knowledge.content,
+            }
+            for knowledge in knowledge_entries
+        ],
+    )
+
+    # 5. 寫回 SQLite
+    ticket.ai_suggested_reply = suggested_reply
 
     session.add(ticket)
     session.commit()
