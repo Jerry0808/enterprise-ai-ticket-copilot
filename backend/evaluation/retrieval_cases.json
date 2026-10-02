@@ -1,0 +1,202 @@
+[
+  {
+    "case_id": "EVAL-001",
+    "subject": "信用卡一直刷不過",
+    "description": "我換了兩次卡片還是付款失敗，訂單無法完成。",
+    "expected_category": "Payment",
+    "primary_relevant_kb_ids": ["KB-PAY-001"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "easy",
+    "rationale": "目前要先解決的是信用卡付款反覆失敗，因此付款失敗排查是直接處理依據。"
+  },
+  {
+    "case_id": "EVAL-002",
+    "subject": "被扣了兩次，但訂單還顯示付款處理中",
+    "description": "我重試付款後信用卡出現兩筆扣款，可是訂單頁仍然顯示付款處理中。",
+    "expected_category": "Payment",
+    "primary_relevant_kb_ids": ["KB-PAY-003"],
+    "secondary_relevant_kb_ids": ["KB-PAY-004"],
+    "difficulty": "hard",
+    "rationale": "重複扣款是主要風險，需要先區分實際入帳與授權保留；付款處理中則補充訂單狀態與避免再次付款的處理方式。"
+  },
+  {
+    "case_id": "EVAL-003",
+    "subject": "可以用銀行轉帳付款嗎？",
+    "description": "結帳頁只有信用卡，我想改用銀行轉帳，但找不到選項。",
+    "expected_category": "Payment",
+    "primary_relevant_kb_ids": ["KB-PAY-005"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "medium",
+    "rationale": "問題是結帳頁未提供客戶想使用的付款管道，應依不支援付款方式的規則說明可用選項。"
+  },
+  {
+    "case_id": "EVAL-004",
+    "subject": "付款時一直要求額外驗證",
+    "description": "信用卡本身可以使用，但結帳時一直要求驗證，我不知道需要提供什麼資料。",
+    "expected_category": "Payment",
+    "primary_relevant_kb_ids": ["KB-PAY-002"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "medium",
+    "rationale": "付款工具可用但額外驗證受阻，重點是安全完成驗證並避免客服蒐集卡號、驗證碼等敏感資料。"
+  },
+  {
+    "case_id": "EVAL-005",
+    "subject": "忘記密碼",
+    "description": "我忘記帳號密碼，現在無法登入，要怎麼重設？",
+    "expected_category": "Account",
+    "primary_relevant_kb_ids": ["KB-ACC-001"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "easy",
+    "rationale": "這是直接的忘記密碼情境，帳號登入與密碼重設文章提供正確的自助恢復流程。"
+  },
+  {
+    "case_id": "EVAL-006",
+    "subject": "試太多次後完全不能登入",
+    "description": "密碼輸入錯幾次後現在帳號無法登入，登入頁面一直擋住我。",
+    "expected_category": "Account",
+    "primary_relevant_kb_ids": ["KB-ACC-002"],
+    "secondary_relevant_kb_ids": ["KB-TEC-003"],
+    "difficulty": "medium",
+    "rationale": "多次錯誤後無法登入最符合帳號鎖定；若實際阻擋來自登入頁面錯誤，網站排查文章也能提供補充診斷。"
+  },
+  {
+    "case_id": "EVAL-007",
+    "subject": "收到陌生登入通知，現在驗證碼也收不到",
+    "description": "昨天收到不是我操作的登入通知，我想保護帳號，但登入時又收不到雙因素驗證碼。",
+    "expected_category": "Account",
+    "primary_relevant_kb_ids": ["KB-ACC-005"],
+    "secondary_relevant_kb_ids": ["KB-ACC-004"],
+    "difficulty": "hard",
+    "rationale": "陌生登入代表帳號安全事件，應優先保護帳號；雙因素驗證文章則補充驗證碼無法取得時的安全恢復方式。"
+  },
+  {
+    "case_id": "EVAL-008",
+    "subject": "我要換掉登入信箱",
+    "description": "舊公司的 Email 即將停用，我需要把帳號改成新的 Email。",
+    "expected_category": "Account",
+    "primary_relevant_kb_ids": ["KB-ACC-003"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "medium",
+    "rationale": "客戶明確要求更換登入信箱，需依信箱變更與身分驗證流程處理。"
+  },
+  {
+    "case_id": "EVAL-009",
+    "subject": "App 點了完全打不開",
+    "description": "今天開始 App 一開就立刻關閉，連首頁都進不去。",
+    "expected_category": "Technical",
+    "primary_relevant_kb_ids": ["KB-TEC-002"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "easy",
+    "rationale": "App 在啟動階段立即關閉，應使用應用程式無法開啟或啟動的排查流程。"
+  },
+  {
+    "case_id": "EVAL-010",
+    "subject": "功能偶爾不能用，而且一直顯示連線錯誤",
+    "description": "App 可以開，但上傳功能常常卡住，畫面顯示 connection timeout。",
+    "expected_category": "Technical",
+    "primary_relevant_kb_ids": ["KB-TEC-004"],
+    "secondary_relevant_kb_ids": ["KB-TEC-001"],
+    "difficulty": "hard",
+    "rationale": "connection timeout 指向網路或服務連線問題；特定上傳功能失效的文章可補充重現步驟與功能層級排查。"
+  },
+  {
+    "case_id": "EVAL-011",
+    "subject": "Safari 不能操作，但 Chrome 正常",
+    "description": "同一個帳號在 Chrome 可以使用，iPhone Safari 上某些按鈕完全沒反應。",
+    "expected_category": "Technical",
+    "primary_relevant_kb_ids": ["KB-TEC-005"],
+    "secondary_relevant_kb_ids": ["KB-TEC-001"],
+    "difficulty": "hard",
+    "rationale": "問題只出現在特定瀏覽器與裝置組合，主要需確認相容性；按鈕無反應的功能排查可補充重現資訊。"
+  },
+  {
+    "case_id": "EVAL-012",
+    "subject": "我的訂單現在到哪裡？",
+    "description": "昨天買的商品我想確認目前訂單和配送狀態。",
+    "expected_category": "Order & Delivery",
+    "primary_relevant_kb_ids": ["KB-ORD-001"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "easy",
+    "rationale": "客戶只需要確認訂單與配送進度，訂單配送查詢流程是最直接的處理依據。"
+  },
+  {
+    "case_id": "EVAL-013",
+    "subject": "已經超過預計到貨日",
+    "description": "物流還顯示運送中，但已經比原本預計日期晚三天。",
+    "expected_category": "Order & Delivery",
+    "primary_relevant_kb_ids": ["KB-ORD-002"],
+    "secondary_relevant_kb_ids": ["KB-ORD-001"],
+    "difficulty": "medium",
+    "rationale": "已超過預計日期是配送延遲問題；一般訂單狀態查詢仍有助於確認最新物流節點與訂單紀錄。"
+  },
+  {
+    "case_id": "EVAL-014",
+    "subject": "物流說送到了，但門口根本沒有包裹",
+    "description": "追蹤資訊顯示 delivered，可是家裡、管理室都找不到。",
+    "expected_category": "Order & Delivery",
+    "primary_relevant_kb_ids": ["KB-ORD-004"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "hard",
+    "rationale": "物流顯示送達但實際未收到，需要依送達紀錄、代收確認與物流查件流程處理。"
+  },
+  {
+    "case_id": "EVAL-015",
+    "subject": "填錯地址而且商品已經出貨了",
+    "description": "我剛發現配送地址少了一個樓層，但訂單顯示已經出貨，可以改嗎？",
+    "expected_category": "Order & Delivery",
+    "primary_relevant_kb_ids": ["KB-ORD-003"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "hard",
+    "rationale": "商品已出貨後才發現地址錯誤，需要確認承運商是否仍支援攔截或改址，不能直接承諾可修改。"
+  },
+  {
+    "case_id": "EVAL-016",
+    "subject": "這種情況可以退款嗎？",
+    "description": "我買完後發現不符合需求，但還沒有使用服務，想知道是否可以申請退款。",
+    "expected_category": "Refund",
+    "primary_relevant_kb_ids": ["KB-REF-001"],
+    "secondary_relevant_kb_ids": [],
+    "difficulty": "easy",
+    "rationale": "客戶首先需要確認退款資格與申請條件，因此退款申請處理原則是主要依據。"
+  },
+  {
+    "case_id": "EVAL-017",
+    "subject": "重複扣款那筆說退款了，但錢還沒回來",
+    "description": "客服之前確認有重複扣款，也說已退其中一筆，但過了幾天帳戶還沒看到退款。",
+    "expected_category": "Refund",
+    "primary_relevant_kb_ids": ["KB-REF-002"],
+    "secondary_relevant_kb_ids": ["KB-PAY-003"],
+    "difficulty": "hard",
+    "rationale": "當前問題是已處理退款尚未入帳，因此退款處理時間是主要文章；重複扣款文章保留原始交易問題的必要脈絡。"
+  },
+  {
+    "case_id": "EVAL-018",
+    "subject": "只退了一部分，剩下的退款又被拒絕",
+    "description": "我原本申請整筆退款，目前只收到部分金額，剩餘部分顯示不符合退款條件。",
+    "expected_category": "Refund",
+    "primary_relevant_kb_ids": ["KB-REF-003"],
+    "secondary_relevant_kb_ids": ["KB-REF-004"],
+    "difficulty": "hard",
+    "rationale": "主要需要核對部分退款的計算與範圍；剩餘金額遭拒則需搭配退款未通過的原因與申覆規則。"
+  },
+  {
+    "case_id": "EVAL-019",
+    "subject": "Basic 跟 Pro 差在哪？台灣可以使用嗎？",
+    "description": "我想知道兩個方案的價格與功能差異，而且想確認這項服務目前台灣能不能使用。",
+    "expected_category": "General Inquiry",
+    "primary_relevant_kb_ids": ["KB-GEN-003"],
+    "secondary_relevant_kb_ids": ["KB-GEN-004"],
+    "difficulty": "medium",
+    "rationale": "主要問題是方案價格與功能差異；服務地區文章則補充台灣地區是否可用。"
+  },
+  {
+    "case_id": "EVAL-020",
+    "subject": "收到政府機關要求提供客戶資料的正式文件",
+    "description": "我們收到一份正式資料調閱要求，客服人員不知道能不能直接提供資料，應該交給誰處理？",
+    "expected_category": "Other",
+    "primary_relevant_kb_ids": ["KB-OTH-002"],
+    "secondary_relevant_kb_ids": ["KB-OTH-003"],
+    "difficulty": "hard",
+    "rationale": "政府資料調閱涉及正式法律或監管程序，必須由法務或合規處理；跨團隊轉交指引補充客服應整理與移交的資訊。"
+  }
+]

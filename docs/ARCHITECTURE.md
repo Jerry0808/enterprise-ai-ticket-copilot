@@ -1,6 +1,8 @@
-# Enterprise AI Ticket Copilot — Architecture
+# 企業客服 AI 工單 Copilot — 歷史架構記錄
 
-本文件只描述目前 repository 的實際實作，並將未來規劃獨立標示為 **PLANNED**。
+> 本文件保留早期 MVP 階段內容，尚未全面同步。當前架構與完成狀態以 [README](../README.md) 為準。
+
+本文件記錄早期階段的實作與當時規劃，保留供歷史參考。
 
 ## 1. Architecture Status
 
@@ -113,7 +115,7 @@ Frontend service boundaries：
 - `KnowledgeEntry`
 - `TicketKnowledge`
 - `TicketCreate`
-- `TicketUpdate`
+- `TicketResolveRequest`
 - `TicketPublic`
 - `TicketKnowledgeLinkRequest`
 
@@ -198,16 +200,16 @@ Ticket creation 與 Knowledge linking 目前是兩個 request，不是單一 dat
 
 1. 客服閱讀原始訊息與 AI draft。
 2. 客服可編輯 Suggested Reply。
-3. UI 比較 Final Response 與原始 AI Suggested Reply，計算 `wasHumanEdited`。
-4. 客服按「確認並送出」。
-5. Frontend 呼叫 `PATCH /tickets/{id}`，保存：
+3. 客服按「確認回覆並結案」。
+4. Frontend 呼叫 `POST /tickets/{id}/resolve`，只提交 `final_response`。
+5. Backend 比較 Final Response 與 AI Suggested Reply，推導並保存：
    - `status = resolved`
    - `final_response`
    - `was_human_edited`
-   - `used_ai_suggestion = true`
+   - `used_ai_suggestion`
 6. Reload 時由 backend 重新載入 Resolved Ticket。
 
-「確認並送出」目前不會呼叫任何外部 Email、Chat 或 Social API。
+「確認回覆並結案」目前不會呼叫任何外部 Email、Chat 或 Social API。
 
 ## 9. Implemented API
 
@@ -216,7 +218,7 @@ Ticket creation 與 Knowledge linking 目前是兩個 request，不是單一 dat
 | GET | `/health` | 回傳 backend health |
 | GET | `/tickets` | 回傳所有 Tickets |
 | POST | `/tickets` | 建立 Ticket |
-| PATCH | `/tickets/{ticket_id}` | 更新允許的 resolution fields |
+| POST | `/tickets/{ticket_id}/resolve` | 驗證 Final Response 並由 backend 完成結案狀態 |
 | GET | `/knowledge` | 可用 Category exact match 篩選 Knowledge |
 | POST | `/tickets/{ticket_id}/knowledge` | 驗證 Ticket／Knowledge 並建立缺少的 links |
 | GET | `/tickets/{ticket_id}/knowledge` | 透過 join table 取得相關 Knowledge |

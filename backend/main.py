@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
+import os
 from typing import Annotated
+
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
@@ -9,15 +11,86 @@ from services.llm_service import (
     analyze_ticket,
     generate_suggested_reply,
 )
+from services.semantic_retrieval_service import (
+    EmbeddingServiceError,
+    semantic_retrieval_service,
+)
+from services.pii_redaction_service import PiiRedactionError
+from services.email_inbound_service import (
+    EmailPersistenceError,
+    EmailProviderError,
+    create_email_provider_from_environment,
+    sync_inbound_email,
+)
+from services.email_outbound_service import (
+    DuplicateEmailDeliveryError,
+    EmailOutboundConfigurationError,
+    EmailOutboundProviderError,
+    EmailPostSendPersistenceError,
+    EmailTicketNotFoundError,
+    InboundEmailContextMissingError,
+    NonEmailTicketError,
+    create_email_outbound_provider_from_environment,
+    send_email_reply_and_resolve,
+)
+from services.ticket_resolution_service import (
+    InvalidFinalResponseError,
+    TicketAlreadyResolvedError,
+    TicketNotFoundError as ResolutionTicketNotFoundError,
+    resolve_ticket as resolve_ticket_business,
+)
+from services.ticket_ai_workflow_service import (
+    KnowledgeNotFoundError,
+    KnowledgePersistenceError,
+    NoLinkedKnowledgeError,
+    TicketNotFoundError,
+    analyze_and_persist_ticket,
+    generate_and_persist_reply,
+    get_persisted_ticket_knowledge,
+    link_and_verify_knowledge,
+    retrieve_ranked_knowledge,
+    run_ticket_ai_workflow,
+)
 from models import (
+    EmailInboundSyncResponse,
+    EmailOutboundDelivery,
+    EmailOutboundDeliveryPublic,
+    EmailSendAndResolveResponse,
     KnowledgeEntry,
+    SemanticKnowledgeResult,
     Ticket,
+    TicketAiWorkflowResponse,
     TicketCreate,
+    TicketKnowledgeRetrievalResponse,
     TicketPublic,
-    TicketUpdate,
-    TicketKnowledge,
+    TicketResolveRequest,
     TicketKnowledgeLinkRequest,
 )
+
+
+DEFAULT_CORS_ORIGINS = (
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+)
+
+
+def get_cors_origins(configured_origins: str | None = None) -> list[str]:
+    raw_origins = (
+        os.getenv("CORS_ORIGINS", "")
+        if configured_origins is None
+        else configured_origins
+    )
+    origins = [
+        origin.strip()
+        for origin in raw_origins.split(",")
+        if origin.strip()
+    ]
+    if not origins:
+        return list(DEFAULT_CORS_ORIGINS)
+    if "*" in origins:
+        raise ValueError("CORS_ORIGINS must contain explicit origins, not '*'.")
+    return origins
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,7 +100,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Relay API",
+    title="AI Customer Support Ticket Copilot API",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -35,10 +108,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,11 +122,62 @@ SessionDep = Annotated[Session, Depends(get_session)]
 def health_check():
     return {
         "status": "ok",
-        "service": "Relay API",
+        "service": "AI Customer Support Ticket Copilot API",
     }
 
 
-@app.post("/tickets", response_model=TicketPublic)
+@app.post(
+    "/email/inbound/sync",
+    response_model=EmailInboundSyncResponse,
+    responses={
+        500: {"description": "Inbound Email persistence failed"},
+        503: {"description": "Inbound Email provider is unavailable"},
+    },
+)
+def sync_email_inbox(
+    session: SessionDep,
+    limit: int = Query(default=10, ge=1, le=20),
+):
+    try:
+        provider = create_email_provider_from_environment()
+        result = sync_inbound_email(
+            session=session,
+            provider=provider,
+            limit=limit,
+        )
+    except EmailProviderError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Inbound Email is temporarily unavailable",
+        ) from error
+    except EmailPersistenceError as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Inbound Email could not be persisted",
+        ) from error
+
+    workflow_results = [
+        run_ticket_ai_workflow(
+            session=session,
+            ticket_id=ticket_id,
+            analyze=analyze_ticket,
+            retrieval_service=semantic_retrieval_service,
+            generate_reply=generate_suggested_reply,
+        )
+        for ticket_id in result.ticket_ids
+    ]
+
+    return EmailInboundSyncResponse(
+        fetched=result.fetched,
+        created=result.created,
+        skipped_duplicates=result.skipped_duplicates,
+        skipped_malformed=result.skipped_malformed,
+        ticket_ids=list(result.ticket_ids),
+        ai_workflows=workflow_results,
+    )
+
+
+@app.post("/tickets", response_model=TicketPublic, status_code=201)
 def create_ticket(ticket: TicketCreate, session: SessionDep):
     db_ticket = Ticket.model_validate(ticket)
 
@@ -65,6 +186,7 @@ def create_ticket(ticket: TicketCreate, session: SessionDep):
     session.refresh(db_ticket)
 
     return db_ticket
+
 
 @app.post("/tickets/{ticket_id}/knowledge")
 def link_ticket_knowledge(
@@ -80,34 +202,22 @@ def link_ticket_knowledge(
             detail="Ticket not found",
         )
 
-    for knowledge_id in request.knowledge_ids:
-        knowledge = session.get(
-            KnowledgeEntry,
-            knowledge_id,
+    try:
+        link_and_verify_knowledge(
+            session=session,
+            ticket_id=ticket_id,
+            knowledge_ids=request.knowledge_ids,
         )
-
-        if not knowledge:
-            raise HTTPException(
-                status_code=404,
-                detail=f"Knowledge not found: {knowledge_id}",
-            )
-
-        statement = select(TicketKnowledge).where(
-            TicketKnowledge.ticket_id == ticket_id,
-            TicketKnowledge.knowledge_id == knowledge_id,
-        )
-
-        existing = session.exec(statement).first()
-
-        if not existing:
-            link = TicketKnowledge(
-                ticket_id=ticket_id,
-                knowledge_id=knowledge_id,
-            )
-
-            session.add(link)
-
-    session.commit()
+    except KnowledgeNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Knowledge not found: {error.args[0]}",
+        ) from error
+    except KnowledgePersistenceError as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Knowledge links could not be persisted",
+        ) from error
 
     return {
         "ticket_id": ticket_id,
@@ -127,28 +237,40 @@ def run_ai_analysis(
             detail="Ticket not found",
         )
 
-    analysis = analyze_ticket(
-        subject=ticket.subject,
-        description=ticket.description,
-    )
-
-    ticket.ai_summary = analysis.summary
-    ticket.category = analysis.category
-
-    # Backend目前 priority 儲存為 lowercase
-    ticket.priority = analysis.priority.lower()
-
-    session.add(ticket)
-    session.commit()
-    session.refresh(ticket)
-
-    return ticket
+    try:
+        return analyze_and_persist_ticket(
+            session=session,
+            ticket=ticket,
+            analyze=analyze_ticket,
+        )
+    except PiiRedactionError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Local privacy protection is temporarily unavailable",
+        ) from error
 
 @app.get("/tickets", response_model=list[TicketPublic])
 def get_tickets(session: SessionDep):
     tickets = session.exec(select(Ticket)).all()
+    deliveries = session.exec(select(EmailOutboundDelivery)).all()
+    deliveries_by_ticket = {
+        delivery.ticket_id: delivery for delivery in deliveries
+    }
 
-    return tickets
+    return [
+        TicketPublic.model_validate(
+            ticket,
+            update={
+                "email_delivery_submitted": ticket.id in deliveries_by_ticket,
+                "email_delivery_submitted_at": (
+                    deliveries_by_ticket[ticket.id].submitted_at
+                    if ticket.id in deliveries_by_ticket
+                    else None
+                ),
+            },
+        )
+        for ticket in tickets
+    ]
 
 @app.get("/knowledge", response_model=list[KnowledgeEntry])
 def get_knowledge(
@@ -180,45 +302,216 @@ def get_ticket_knowledge(
             detail="Ticket not found",
         )
 
-    statement = (
-        select(KnowledgeEntry)
-        .join(
-            TicketKnowledge,
-            TicketKnowledge.knowledge_id == KnowledgeEntry.id,
-        )
-        .where(
-            TicketKnowledge.ticket_id == ticket_id
-        )
+    return get_persisted_ticket_knowledge(
+        session=session,
+        ticket_id=ticket_id,
     )
 
-    knowledge = session.exec(statement).all()
 
-    return knowledge
-
-@app.patch("/tickets/{ticket_id}", response_model=TicketPublic)
-def update_ticket(
+@app.post(
+    "/tickets/{ticket_id}/knowledge/retrieve",
+    response_model=TicketKnowledgeRetrievalResponse,
+    responses={
+        404: {"description": "Ticket not found"},
+        503: {"description": "Semantic retrieval is temporarily unavailable"},
+    },
+)
+def retrieve_ticket_knowledge(
     ticket_id: int,
-    ticket_update: TicketUpdate,
     session: SessionDep,
 ):
     ticket = session.get(Ticket, ticket_id)
+    if not ticket:
+        raise HTTPException(status_code=404, detail="Ticket not found")
 
+    knowledge_entries = session.exec(select(KnowledgeEntry)).all()
+    try:
+        ranked_knowledge = retrieve_ranked_knowledge(
+            ticket=ticket,
+            knowledge_entries=knowledge_entries,
+            retrieval_service=semantic_retrieval_service,
+        )
+    except (EmbeddingServiceError, PiiRedactionError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Semantic retrieval is temporarily unavailable",
+        ) from error
+
+    return TicketKnowledgeRetrievalResponse(
+        ticket_id=ticket_id,
+        results=[
+            SemanticKnowledgeResult(
+                rank=rank,
+                kb_id=result.knowledge.id,
+                title=result.knowledge.title,
+                category=result.knowledge.category,
+                similarity=result.similarity,
+            )
+            for rank, result in enumerate(ranked_knowledge, start=1)
+        ],
+    )
+
+
+@app.post(
+    "/tickets/{ticket_id}/ai-workflow",
+    response_model=TicketAiWorkflowResponse,
+    responses={404: {"description": "Ticket not found"}},
+)
+def run_ai_workflow(
+    ticket_id: int,
+    session: SessionDep,
+):
+    try:
+        return run_ticket_ai_workflow(
+            session=session,
+            ticket_id=ticket_id,
+            analyze=analyze_ticket,
+            retrieval_service=semantic_retrieval_service,
+            generate_reply=generate_suggested_reply,
+        )
+    except TicketNotFoundError as error:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found",
+        ) from error
+
+
+@app.post(
+    "/tickets/{ticket_id}/resolve",
+    response_model=TicketPublic,
+    responses={
+        404: {"description": "Ticket not found"},
+        409: {"description": "Ticket is already resolved"},
+    },
+)
+def resolve_ticket(
+    ticket_id: int,
+    request: TicketResolveRequest,
+    session: SessionDep,
+):
+    ticket = session.get(Ticket, ticket_id)
     if not ticket:
         raise HTTPException(
             status_code=404,
             detail="Ticket not found",
         )
+    if ticket.channel.lower() == "email":
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Email Tickets must use the human-approved "
+                "send-and-resolve action"
+            ),
+        )
+    try:
+        return resolve_ticket_business(
+            session=session,
+            ticket_id=ticket_id,
+            final_response=request.final_response,
+        )
+    except ResolutionTicketNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Ticket not found") from error
+    except TicketAlreadyResolvedError as error:
+        raise HTTPException(
+            status_code=409,
+            detail="Ticket is already resolved",
+        ) from error
+    except InvalidFinalResponseError as error:
+        raise HTTPException(
+            status_code=422,
+            detail="Final Response must not be empty",
+        ) from error
 
-    update_data = ticket_update.model_dump(exclude_unset=True)
 
-    for field, value in update_data.items():
-        setattr(ticket, field, value)
+@app.post(
+    "/tickets/{ticket_id}/email/send-and-resolve",
+    response_model=EmailSendAndResolveResponse,
+    responses={
+        404: {"description": "Ticket not found"},
+        409: {"description": "Ticket cannot be sent or was already sent"},
+        500: {"description": "Post-send persistence could not be confirmed"},
+        503: {"description": "Outbound Email provider is unavailable"},
+    },
+)
+def send_email_and_resolve_ticket(
+    ticket_id: int,
+    request: TicketResolveRequest,
+    session: SessionDep,
+):
+    ticket = session.get(Ticket, ticket_id)
+    if not ticket:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+    if ticket.channel.lower() != "email":
+        raise HTTPException(
+            status_code=409,
+            detail="This Ticket is not an Email Ticket",
+        )
+    if ticket.status.lower() == "resolved":
+        raise HTTPException(
+            status_code=409,
+            detail="Ticket is already resolved",
+        )
 
-    session.add(ticket)
-    session.commit()
-    session.refresh(ticket)
+    try:
+        provider = create_email_outbound_provider_from_environment()
+        result = send_email_reply_and_resolve(
+            session=session,
+            ticket_id=ticket_id,
+            final_response=request.final_response,
+            provider=provider,
+        )
+    except EmailTicketNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Ticket not found") from error
+    except (
+        NonEmailTicketError,
+        InboundEmailContextMissingError,
+        DuplicateEmailDeliveryError,
+        TicketAlreadyResolvedError,
+    ) as error:
+        raise HTTPException(
+            status_code=409,
+            detail="This Ticket cannot be sent as an outbound Email",
+        ) from error
+    except InvalidFinalResponseError as error:
+        raise HTTPException(
+            status_code=422,
+            detail="Final Response must not be empty",
+        ) from error
+    except (
+        EmailOutboundConfigurationError,
+        EmailOutboundProviderError,
+    ) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Outbound Email is temporarily unavailable",
+        ) from error
+    except EmailPostSendPersistenceError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Email submission may have succeeded, but persistence could "
+                "not be confirmed. Do not retry automatically."
+            ),
+        ) from error
 
-    return ticket
+    delivery = result.delivery
+    if delivery.id is None:
+        raise HTTPException(
+            status_code=500,
+            detail="Outbound Email persistence could not be confirmed",
+        )
+    return EmailSendAndResolveResponse(
+        ticket=TicketPublic.model_validate(
+            result.ticket,
+            update={
+                "email_delivery_submitted": True,
+                "email_delivery_submitted_at": delivery.submitted_at,
+            },
+        ),
+        delivery=EmailOutboundDeliveryPublic.model_validate(delivery),
+    )
+
+
 @app.post("/tickets/{ticket_id}/ai-reply", response_model=TicketPublic)
 def run_ai_reply(
     ticket_id: int,
@@ -233,49 +526,25 @@ def run_ai_reply(
             detail="Ticket not found",
         )
 
-    # 2. 讀取這張 Ticket 已經連結的 Knowledge
-    statement = (
-        select(KnowledgeEntry)
-        .join(
-            TicketKnowledge,
-            TicketKnowledge.knowledge_id == KnowledgeEntry.id,
-        )
-        .where(
-            TicketKnowledge.ticket_id == ticket_id
-        )
+    knowledge_entries = get_persisted_ticket_knowledge(
+        session=session,
+        ticket_id=ticket_id,
     )
 
-    knowledge_entries = session.exec(statement).all()
-
-    # 3. Grounded Reply 不應該在沒有 Knowledge 時亂生成
-    if not knowledge_entries:
+    try:
+        return generate_and_persist_reply(
+            session=session,
+            ticket=ticket,
+            knowledge_entries=knowledge_entries,
+            generate_reply=generate_suggested_reply,
+        )
+    except NoLinkedKnowledgeError as error:
         raise HTTPException(
             status_code=400,
-            detail="No linked knowledge found for this ticket",
-        )
-
-    # 4. Ticket + Analysis + Knowledge → Gemini
-    suggested_reply = generate_suggested_reply(
-        subject=ticket.subject,
-        description=ticket.description,
-        summary=ticket.ai_summary,
-        category=ticket.category,
-        priority=ticket.priority.title(),
-        knowledge_entries=[
-            {
-                "id": knowledge.id,
-                "title": knowledge.title,
-                "content": knowledge.content,
-            }
-            for knowledge in knowledge_entries
-        ],
-    )
-
-    # 5. 寫回 SQLite
-    ticket.ai_suggested_reply = suggested_reply
-
-    session.add(ticket)
-    session.commit()
-    session.refresh(ticket)
-
-    return ticket
+            detail=str(error),
+        ) from error
+    except PiiRedactionError as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Local privacy protection is temporarily unavailable",
+        ) from error

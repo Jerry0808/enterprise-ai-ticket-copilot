@@ -1,4 +1,6 @@
-# Relay — AI Ticket Copilot 3–5 分鐘 Demo Script
+# 企業客服 AI 工單 Copilot — 歷史展示腳本
+
+> 本文件保留早期 MVP 階段內容，不是當前展示操作指引。當前功能與限制以 [README](../README.md) 為準。
 
 本腳本以目前實作為準：React frontend、FastAPI backend、SQLModel + SQLite persistence、deterministic mock AI 與 database-backed Knowledge Retrieval。
 
@@ -24,7 +26,7 @@
 
 ## 0:00–0:35｜商業問題與產品原則
 
-「企業客服訊息可能從電話、Email、網站表單、Live Chat、社群與 App 進來，客服需要重複理解問題、分類、判斷優先級、查 SOP 與撰寫回覆。Relay 把這些步驟整合為一個 Ticket 工作流程。」
+「企業客服訊息可能從電話、Email、網站表單、Live Chat、社群與 App 進來，客服需要重複理解問題、分類、判斷優先級、查 SOP 與撰寫回覆。企業客服 AI 工單 Copilot 把這些步驟整合為一個 Ticket 工作流程。」
 
 接著說明：
 
@@ -94,13 +96,12 @@ Form
 2. 指出「已偵測到人工修改」。
 3. 說明「儲存草稿」目前只保存當次 React 工作階段，尚未寫入 backend。
 4. 指出 Human Review notice：系統不會自動聯絡客戶。
-5. 按「確認並送出」。
+5. 按「確認回覆並結案」。
 
 說明實際結果：
 
-- Frontend 呼叫 `PATCH /tickets/{id}`。
-- Backend 保存 `final_response`。
-- Backend 保存 `was_human_edited` 與 `used_ai_suggestion`。
+- Frontend 呼叫 `POST /tickets/{id}/resolve`，只提交 `final_response`。
+- Backend 保存 `final_response`，並推導 `was_human_edited` 與 `used_ai_suggestion`。
 - Ticket status 改為 `resolved`。
 - 目前不會真的寄出 Email 或外部訊息。
 

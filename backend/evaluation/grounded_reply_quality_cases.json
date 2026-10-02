@@ -1,0 +1,7 @@
+[
+  {"case_id": "EVAL-002", "knowledge_ids": ["KB-PAY-003", "KB-PAY-004", "KB-PAY-002"]},
+  {"case_id": "EVAL-017", "knowledge_ids": ["KB-REF-002", "KB-PAY-003", "KB-REF-001"]},
+  {"case_id": "EVAL-007", "knowledge_ids": ["KB-ACC-005", "KB-ACC-004", "KB-ACC-001"]},
+  {"case_id": "EVAL-011", "knowledge_ids": ["KB-TEC-005", "KB-TEC-001", "KB-TEC-004"]},
+  {"case_id": "EVAL-013", "knowledge_ids": ["KB-ORD-002", "KB-ORD-001", "KB-ORD-004"]}
+]

@@ -1,77 +1,163 @@
-import { useEffect, useMemo, useState } from 'react'
-import { BarChart3, BookOpen, Bot, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, Clock3, Headphones, Inbox, LayoutDashboard, Menu, Plus, Search, Settings, Ticket as TicketIcon, Users, X } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AlertTriangle, CheckCircle2, ChevronRight, Clock3, Inbox, Plus } from 'lucide-react'
+import { AppShell } from './components/AppShell'
 import { CreateTicketModal } from './components/CreateTicketModal'
 import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
-import { fetchKnowledge } from './services/knowledgeService'
 import {
-  analyzeTicketApi,
   createTicketApi,
-  generateSuggestedReplyApi,
-  linkTicketKnowledgeApi,
+  getTicketApi,
+  getTicketKnowledgeApi,
   loadTickets,
-  updateTicketApi,
+  resolveTicketApi,
+  runTicketAiWorkflowApi,
+  sendEmailReplyAndResolveApi,
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
+import type { AiPipelineState } from './types/ui'
+import { editReply, hasUnsavedReply, type SessionReplies } from './utils/sessionReply'
+import { useGuardedNavigation } from './hooks/useGuardedNavigation'
 
-type View = 'dashboard' | 'tickets' | 'customers' | 'knowledge' | 'analytics'
+type View = 'dashboard' | 'tickets'
 
-const navItems = [
-  { id: 'dashboard', label: '儀表板', icon: LayoutDashboard },
-  { id: 'tickets', label: '工單', icon: TicketIcon },
-  { id: 'customers', label: '客戶', icon: Users },
-  { id: 'knowledge', label: '知識庫', icon: BookOpen },
-  { id: 'analytics', label: '分析', icon: BarChart3 },
-] as const
+type AppRoute =
+  | { page: 'dashboard' }
+  | { page: 'tickets' }
+  | { page: 'ticket'; ticketId: number | null }
 
-const channelLabels: Record<Ticket['channel'], string> = { Phone: 'Phone', Email: 'Email', 'Web Form': 'Web Form', 'Live Chat': 'Live Chat', Social: 'Social', 'App Message': 'App' }
+function readRoute(pathname = window.location.pathname): AppRoute {
+  const normalizedPath = pathname !== '/' ? pathname.replace(/\/+$/, '') : pathname
+
+  if (normalizedPath === '/' || normalizedPath === '/dashboard') {
+    return { page: 'dashboard' }
+  }
+
+  if (normalizedPath === '/tickets') {
+    return { page: 'tickets' }
+  }
+
+  const ticketRouteMatch = normalizedPath.match(/^\/tickets\/([^/]+)$/)
+  if (ticketRouteMatch) {
+    const ticketId = Number(ticketRouteMatch[1])
+    return {
+      page: 'ticket',
+      ticketId: Number.isSafeInteger(ticketId) && ticketId > 0 ? ticketId : null,
+    }
+  }
+
+  return { page: 'dashboard' }
+}
+
+function ticketPath(ticket: Ticket): string {
+  return `/tickets/${ticket.backendId}`
+}
+
+function newestFirst(items: Ticket[]): Ticket[] {
+  return [...items].sort((first, second) =>
+    new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime())
+}
+
+function formatRelativeTime(value: string): string {
+  const elapsedMinutes = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60000))
+  if (elapsedMinutes < 1) return '剛剛'
+  if (elapsedMinutes < 60) return `${elapsedMinutes} 分鐘前`
+  if (elapsedMinutes < 1440) return `${Math.floor(elapsedMinutes / 60)} 小時前`
+  return `${Math.floor(elapsedMinutes / 1440)} 天前`
+}
 
 function App() {
   const [tickets, setTickets] = useState<Ticket[]>([])
-  const [view, setView] = useState<View>('dashboard')
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [route, setRoute] = useState<AppRoute>(() => readRoute())
   const [showCreate, setShowCreate] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status'] | 'High'>('All')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [isLoadingTickets, setIsLoadingTickets] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [reloadCount, setReloadCount] = useState(0)
+  const [aiPipelineStates, setAiPipelineStates] = useState<Record<string, AiPipelineState>>({})
+  // Memory-only drafts survive module navigation, but are never claimed as saved.
+  const [sessionReplies, setSessionReplies] = useState<SessionReplies>({})
+
   useEffect(() => {
-  let cancelled = false
+    let cancelled = false
 
-  const fetchTickets = async () => {
-    try {
-      const loadedTickets = await loadTickets()
+    const fetchTickets = async () => {
+      setIsLoadingTickets(true)
+      try {
+        const loadedTickets = await loadTickets()
 
-      console.log('React loadedTickets:', loadedTickets)
+        if (!cancelled) {
+          setTickets(loadedTickets)
+          setLoadError('')
+        }
+      } catch (error) {
+        console.error('Failed to load tickets:', error)
 
-      if (!cancelled) {
-        setTickets(loadedTickets)
+        if (!cancelled) {
+          setLoadError('目前無法載入工單資料，請確認後端服務後再重新整理。')
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingTickets(false)
+        }
       }
-    } catch (error) {
-      console.error('Failed to load tickets:', error)
     }
-  }
 
-  void fetchTickets()
+    void fetchTickets()
 
-  return () => {
-    cancelled = true
-  }
-}, [])
+    return () => {
+      cancelled = true
+    }
+  }, [reloadCount])
 
-  const selectedTicket = tickets.find((ticket) => ticket.id === selectedId)
-  const filteredTickets = useMemo(() => tickets.filter((ticket) => {
+  const sortedTickets = useMemo(() => newestFirst(tickets), [tickets])
+  const filteredTickets = useMemo(() => sortedTickets.filter((ticket) => {
     const matchesSearch = `${ticket.id} ${ticket.customerName} ${ticket.subject}`.toLowerCase().includes(search.toLowerCase())
     const matchesFilter = statusFilter === 'All' || (statusFilter === 'High' ? ticket.priority === 'High' && ticket.status === 'Open' : ticket.status === statusFilter)
     return matchesSearch && matchesFilter
-  }), [tickets, search, statusFilter])
+  }), [sortedTickets, search, statusFilter])
+  const selectedTicket = route.page === 'ticket' && route.ticketId !== null
+    ? sortedTickets.find((ticket) => ticket.backendId === route.ticketId)
+    : route.page === 'tickets'
+      ? filteredTickets[0] || sortedTickets[0]
+      : undefined
+  const view: View = route.page === 'dashboard' ? 'dashboard' : 'tickets'
+  const changeRoute = useCallback((path: string) => { setRoute(readRoute(path)) }, [])
+  const guardedNavigate = useGuardedNavigation(
+    Boolean(selectedTicket && hasUnsavedReply(selectedTicket, sessionReplies)),
+    tickets.some((ticket) => hasUnsavedReply(ticket, sessionReplies)),
+    changeRoute,
+  )
 
   const metrics = useMemo(() => {
     const open = tickets.filter((ticket) => ticket.status === 'Open').length
     const high = tickets.filter((ticket) => ticket.status === 'Open' && ticket.priority === 'High').length
     const resolvedTickets = tickets.filter((ticket) => ticket.status === 'Resolved')
-    const adoption = resolvedTickets.length ? Math.round((resolvedTickets.filter((ticket) => ticket.usedAiSuggestion).length / resolvedTickets.length) * 100) : 0
-    return { open, high, resolved: resolvedTickets.length, adoption }
+    return { open, high, resolved: resolvedTickets.length }
   }, [tickets])
+
+  const priorityTickets = useMemo(() => sortedTickets
+    .filter((ticket) => ticket.status === 'Open')
+    .sort((first, second) => {
+      const priorityDifference = Number(second.priority === 'High') - Number(first.priority === 'High')
+      return priorityDifference || new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime()
+    })
+    .slice(0, 6), [sortedTickets])
+
+  const navigateToPath = (path: string) => {
+    const accepted = guardedNavigate(path)
+    if (accepted) setSidebarOpen(false)
+    return accepted
+  }
+
+  const navigate = (nextView: View) => {
+    navigateToPath(nextView === 'dashboard' ? '/' : '/tickets')
+  }
+
+  const openTicket = (ticket: Ticket) => {
+    return navigateToPath(ticketPath(ticket))
+  }
 
 const createTicket = async (rawInput: TicketInput) => {
   const input = normalizeChannelInput(
@@ -87,101 +173,81 @@ const createTicket = async (rawInput: TicketInput) => {
     subject: input.subject,
     description: input.message,
     channel: input.channel.toLowerCase(),
-
-    category: 'Other',
-    priority: 'medium',
-    status: 'open',
-
-    ai_summary:
-      'AI 分析暫時無法取得，請人工閱讀原始訊息。',
-    ai_suggested_reply: '',
-
-    final_response: '',
-    was_human_edited: false,
-    used_ai_suggestion: false,
   })
 
-  // 2. Real AI Analysis
-  let analyzedTicket = savedTicket
+  // Ticket persistence is independent from AI availability. Show the saved
+  // ticket immediately, then progressively merge only real AI results.
+  setTickets((current) => [savedTicket, ...current.filter((ticket) => ticket.id !== savedTicket.id)])
+  openTicket(savedTicket)
 
-  try {
-    analyzedTicket =
-      await analyzeTicketApi(savedTicket.id)
-  } catch (error) {
-    console.error(
-      'Failed to analyze ticket:',
-      error
-    )
-  }
-
-  // 3. 根據 AI Category Retrieval Knowledge
-  let relevantKnowledge:
-    Ticket['relevantKnowledge'] = []
-
-  try {
-    relevantKnowledge =
-      await fetchKnowledge(analyzedTicket.category)
-  } catch (error) {
-    console.error(
-      'Failed to retrieve knowledge:',
-      error
-    )
-  }
-
-  // 4. 把 Knowledge 與 Ticket 建立 relation
-  let knowledgeLinked = false
-
-  if (relevantKnowledge.length > 0) {
-    try {
-      await linkTicketKnowledgeApi(
-        analyzedTicket.id,
-        relevantKnowledge.map(
-          (entry) => entry.id
-        )
-      )
-
-      knowledgeLinked = true
-    } catch (error) {
-      console.error(
-        'Failed to link ticket knowledge:',
-        error
-      )
-    }
-  }
-
-  // 5. 只有真的有 linked Knowledge，
-  //    才要求 Gemini 產生 Grounded Reply
-  let replyTicket = analyzedTicket
-
-  if (knowledgeLinked) {
-    try {
-      replyTicket =
-        await generateSuggestedReplyApi(
-          analyzedTicket.id
-        )
-    } catch (error) {
-      console.error(
-        'Failed to generate suggested reply:',
-        error
-      )
-    }
-  }
-
-  // 6. 合併 API Ticket + Knowledge
-  const ticket: Ticket = {
-    ...replyTicket,
-    relevantKnowledge,
-  }
-
-  // 7. 更新 React UI
-  setTickets((current) => [
-    ticket,
+  setAiPipelineStates((current) => ({
     ...current,
-  ])
+    [savedTicket.id]: { stage: 'analysis', status: 'processing', message: '正在分析工單並準備相關知識與建議回覆…' },
+  }))
 
-  setSelectedId(ticket.id)
-  setView('tickets')
-  setShowCreate(false)
+  void continueAiPipeline(savedTicket)
+}
+
+const mergeTicket = (ticketId: string, changes: Partial<Ticket>) => {
+  setTickets((current) => current.map((ticket) =>
+    ticket.id === ticketId ? { ...ticket, ...changes } : ticket))
+}
+
+const setPipelineError = (ticketId: string, stage: AiPipelineState['stage'], message: string) => {
+  setAiPipelineStates((current) => ({
+    ...current,
+    [ticketId]: { stage, status: 'error', message },
+  }))
+}
+
+const continueAiPipeline = async (savedTicket: Ticket) => {
+  let workflow
+  try {
+    workflow = await runTicketAiWorkflowApi(savedTicket.backendId)
+  } catch (error) {
+    console.error('Failed to run Ticket AI workflow:', error)
+    setPipelineError(savedTicket.id, 'analysis', 'AI 輔助流程目前無法完成。工單已保存，你仍可人工處理。')
+    return
+  }
+
+  let persistedResult: [Ticket, Ticket['relevantKnowledge']]
+  try {
+    persistedResult = await Promise.all([
+      getTicketApi(savedTicket.backendId),
+      getTicketKnowledgeApi(savedTicket.backendId),
+    ])
+  } catch (error) {
+    console.error('Failed to refresh persisted AI workflow result:', error)
+    setPipelineError(savedTicket.id, 'knowledge', 'AI 輔助內容已處理，但目前無法重新載入完整結果。請重新整理後確認。')
+    return
+  }
+
+  const [persistedTicket, persistedKnowledge] = persistedResult
+
+  mergeTicket(savedTicket.id, {
+    aiSummary: persistedTicket.aiSummary,
+    category: persistedTicket.category,
+    priority: persistedTicket.priority,
+    aiSuggestedReply: persistedTicket.aiSuggestedReply,
+    relevantKnowledge: persistedKnowledge,
+    knowledgeLoadError: false,
+  })
+
+  if (workflow.retrieval.status === 'failed') {
+    setPipelineError(savedTicket.id, 'knowledge', '知識檢索或保存目前無法完成。工單已保存，你仍可人工處理。')
+  } else if (!workflow.retrieval.knowledge_ids.length) {
+    setPipelineError(savedTicket.id, 'knowledge', '未找到可用的相關知識，請人工確認。')
+  } else if (workflow.reply.status !== 'succeeded') {
+    setPipelineError(savedTicket.id, 'reply', 'AI 建議回覆目前無法產生。你仍可人工撰寫最終回覆。')
+  } else if (workflow.analysis.status === 'failed') {
+    setPipelineError(savedTicket.id, 'analysis', 'AI 分析目前無法取得。工單已保存，你仍可依客戶原始訊息人工處理。')
+  } else {
+    setAiPipelineStates((current) => {
+      const next = { ...current }
+      delete next[savedTicket.id]
+      return next
+    })
+  }
 }
 const resolveTicket = async (
   ticketId: string,
@@ -193,92 +259,123 @@ const resolveTicket = async (
 
   if (!ticket) return
 
-  const wasHumanEdited =
-    finalResponse.trim() !== ticket.aiSuggestedReply.trim()
-
-  await updateTicketApi(ticketId, {
-    status: 'resolved',
-    final_response: finalResponse,
-    was_human_edited: wasHumanEdited,
-    used_ai_suggestion: true,
-  })
+  const resolvedTicket = ticket.channel === 'Email'
+    ? await sendEmailReplyAndResolveApi(ticket.backendId, finalResponse)
+    : await resolveTicketApi(ticket.backendId, finalResponse)
 
   setTickets((current) =>
-    current.map((ticket) =>
-      ticket.id === ticketId
+    current.map((currentTicket) =>
+      currentTicket.backendId === resolvedTicket.backendId
         ? {
-            ...ticket,
-            status: 'Resolved',
-            finalResponse,
-            wasHumanEdited,
-            usedAiSuggestion: true,
+            ...resolvedTicket,
+            relevantKnowledge: currentTicket.relevantKnowledge,
+            knowledgeLoadError: currentTicket.knowledgeLoadError,
           }
-        : ticket
+        : currentTicket
     )
   )
 }
 
-  const navigate = (nextView: View) => {
-    setView(nextView)
-    setSelectedId(nextView === 'tickets' ? tickets[0]?.id || null : null)
-    setSidebarOpen(false)
-  }
-
   return (
     <AppShell view={view} navigate={navigate} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
-      {view === 'tickets' ? (
+      {view === 'tickets' && route.page === 'ticket' && (
+        route.ticketId === null
+        || !selectedTicket
+      ) ? (
+        <TicketRouteState
+          isLoading={route.ticketId !== null && isLoadingTickets}
+          loadError={route.ticketId !== null ? loadError : ''}
+          onBack={() => navigate('tickets')}
+          onRetry={() => setReloadCount((count) => count + 1)}
+        />
+      ) : view === 'tickets' ? (
         <TicketWorkspace
-          tickets={tickets}
-          selectedTicket={selectedTicket || filteredTickets[0] || tickets[0]}
+          tickets={sortedTickets}
+          selectedTicket={selectedTicket}
           search={search}
           statusFilter={statusFilter}
           onSearchChange={setSearch}
           onFilterChange={setStatusFilter}
-          onSelectTicket={setSelectedId}
+          onSelectTicket={openTicket}
           onCreate={() => setShowCreate(true)}
           onResolve={resolveTicket}
+          onRetry={() => setReloadCount((count) => count + 1)}
+          isLoading={isLoadingTickets}
+          loadError={loadError}
+          aiPipelineStates={aiPipelineStates}
+          sessionReplies={sessionReplies}
+          onEditReply={(ticket, text) => setSessionReplies((current) => editReply(ticket, current, text))}
         />
       ) : view === 'dashboard' ? (
         <main className="main-page">
           <header className="page-header">
-            <div><p className="eyebrow">SERVICE OPERATIONS</p><h1>客服營運總覽</h1><p>掌握待處理案件，讓 AI 輔助每一次客服決策。</p></div>
+            <div><p className="eyebrow">客服營運</p><h1>客服營運總覽</h1><p>掌握待處理案件，讓 AI 輔助每一次客服決策。</p></div>
             <button className="button primary create-button" onClick={() => setShowCreate(true)}><Plus size={18} />建立工單</button>
           </header>
 
+          {loadError && <div className="system-notice error" role="alert"><AlertTriangle size={18} /><div><strong>工單資料載入失敗</strong><span>{loadError}</span></div><button className="button secondary" onClick={() => setReloadCount((count) => count + 1)} disabled={isLoadingTickets}>重新載入</button></div>}
+          {isLoadingTickets && <div className="system-notice" role="status"><span className="loading-dot" /><div><strong>正在載入工單資料</strong><span>正在連線至客服工單服務。</span></div></div>}
+
           <>
             <section className="metrics-grid">
-              <MetricCard label="待處理工單" value={metrics.open} note="需要客服回覆" icon={<Inbox size={20} />} tone="blue" />
-              <MetricCard label="高優先案件" value={metrics.high} note="待處理且為 High" icon={<Clock3 size={20} />} tone="red" />
-              <MetricCard label="已結案" value={metrics.resolved} note="所有已核准回覆" icon={<CheckCircle2 size={20} />} tone="green" />
-              <MetricCard label="AI 採用率" value={`${metrics.adoption}%`} note="使用 AI 草稿的已結案件" icon={<Bot size={20} />} tone="purple" />
+              <MetricCard label="待處理工單" value={isLoadingTickets || loadError ? '—' : metrics.open} note="需要客服決策" icon={<Inbox size={20} />} tone="blue" />
+              <MetricCard label="高優先待處理" value={isLoadingTickets || loadError ? '—' : metrics.high} note="優先檢視 High 工單" icon={<Clock3 size={20} />} tone="red" />
+              <MetricCard label="已結案" value={isLoadingTickets || loadError ? '—' : metrics.resolved} note="已儲存最終回覆" icon={<CheckCircle2 size={20} />} tone="green" />
             </section>
-            <section className="workflow-strip"><div className="workflow-copy"><span className="pulse-dot" /><div><strong>AI Copilot 工作流程已就緒</strong><p>Channel → 統一 Ticket → AI 分析 → 人工核准</p></div></div><div className="workflow-tags"><span>6 Channels</span><ChevronRight size={15} /><span>1 Workflow</span></div></section>
           </>
 
-          <section className="tickets-panel">
-            <div className="tickets-header"><div><h2>最近工單</h2><p>{tickets.length} 筆工單 · 依建立時間排序</p></div><button className="text-button" onClick={() => navigate('tickets')}>查看全部 <ChevronRight size={16} /></button></div>
-            <div className="ticket-tools"><div className="search-box"><Search size={17} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜尋編號、客戶或主旨" /></div><div className="filter-tabs">{(['All', 'Open', 'Resolved'] as const).map((status) => <button key={status} className={statusFilter === status ? 'active' : ''} onClick={() => setStatusFilter(status)}>{status === 'All' ? '全部' : status}</button>)}</div></div>
-            <div className="table-wrap">
-              <table><thead><tr><th>工單</th><th>客戶</th><th>來源</th><th>分類</th><th>優先級</th><th>狀態</th><th>建立時間</th><th /></tr></thead>
-                <tbody>{filteredTickets.slice(0, 6).map((ticket) => <tr key={ticket.id} onClick={() => { setSelectedId(ticket.id); setView('tickets') }}><td><strong>{ticket.id}</strong><span className="subject-cell">{ticket.subject}</span></td><td>{ticket.customerName}</td><td><span className="channel-chip">{channelLabels[ticket.channel]}</span></td><td>{ticket.category}</td><td><span className={`priority-dot ${ticket.priority.toLowerCase()}`} />{ticket.priority}</td><td><span className={`status-pill ${ticket.status.toLowerCase()}`}>{ticket.status}</span></td><td>{new Intl.DateTimeFormat('zh-TW', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(ticket.createdAt))}</td><td><ChevronRight size={18} /></td></tr>)}</tbody>
-              </table>
-              {!filteredTickets.length && <div className="empty-list"><Search size={26} /><strong>找不到符合的工單</strong><span>請調整搜尋文字或狀態篩選。</span></div>}
+          <section className="attention-panel">
+            <div className="tickets-header"><div><h2>需要優先處理</h2><p>高優先工單優先，其次依建立時間由新到舊。</p></div><button className="text-button" onClick={() => navigate('tickets')}>查看全部工單 <ChevronRight size={16} /></button></div>
+            <div className="attention-list">
+              {priorityTickets.map((ticket) => <button className="attention-row" key={ticket.id} onClick={() => openTicket(ticket)}>
+                <div className="attention-subject"><strong>{ticket.subject}</strong><span>{ticket.id} · {ticket.customerName}</span></div>
+                <span className="attention-category">{ticket.category}</span>
+                <span className={`queue-priority ${ticket.priority.toLowerCase()}`}><i />{ticket.priority}</span>
+                <time>{formatRelativeTime(ticket.createdAt)}</time>
+                <ChevronRight size={17} />
+              </button>)}
+              {!priorityTickets.length && <div className="empty-list"><Inbox size={26} /><strong>{isLoadingTickets ? '正在載入待處理工單' : loadError ? '工單資料暫時無法取得' : '目前沒有待處理工單'}</strong><span>{isLoadingTickets || loadError ? '尚未顯示完整工單資料。' : '新的待處理工單會顯示在這裡。'}</span></div>}
             </div>
           </section>
         </main>
-      ) : <Placeholder view={view} />}
+      ) : null}
       {showCreate && <CreateTicketModal onClose={() => setShowCreate(false)} onCreate={createTicket} />}
     </AppShell>
   )
 }
 
-function AppShell({ children, view, navigate, sidebarOpen, setSidebarOpen }: { children: React.ReactNode; view: View; navigate: (view: View) => void; sidebarOpen: boolean; setSidebarOpen: (open: boolean) => void }) {
-  return <div className="app-shell"><button className="mobile-menu" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="開啟選單">{sidebarOpen ? <X /> : <Menu />}</button><aside className={sidebarOpen ? 'sidebar open' : 'sidebar'}><div className="brand"><div className="brand-mark"><Headphones size={20} /></div><div><strong>企業客服 AI 工單 Copilot</strong><span>
-<span>AI Customer Support Ticket Copilot</span></span></div></div><nav aria-label="主要導覽">{navItems.map((item) => <button key={item.id} className={view === item.id ? 'active' : ''} onClick={() => navigate(item.id)}><item.icon size={19} /><span>{item.label}</span></button>)}</nav><div className="sidebar-bottom"><div className="sidebar-support"><button><CircleHelp size={18} />說明中心</button><button><Settings size={18} />系統設定</button></div><button className="agent" aria-label="目前客服人員"><span>林</span><div><strong>林佳蓉</strong><small>客服專員</small></div><ChevronDown size={15} /></button></div></aside><div className="content-shell">{children}</div></div>
+function TicketRouteState({
+  isLoading,
+  loadError,
+  onBack,
+  onRetry,
+}: {
+  isLoading: boolean
+  loadError: string
+  onBack: () => void
+  onRetry: () => void
+}) {
+  if (isLoading) {
+    return (
+      <main className="agent-workspace-empty" role="status" aria-live="polite">
+        <span className="loading-dot" />
+        <h1>正在載入工單</h1>
+        <p>正在從客服工單服務取得資料。</p>
+      </main>
+    )
+  }
+
+  return (
+    <main className="agent-workspace-empty">
+      {loadError ? <AlertTriangle size={30} /> : <Inbox size={30} />}
+      <h1>{loadError ? '無法載入工單' : '找不到此工單'}</h1>
+      <p>{loadError || '此工單不存在，或已無法存取。'}</p>
+      <button className="button secondary" onClick={onBack}>返回工單列表</button>
+      {loadError && <button className="button secondary" onClick={onRetry}>重新載入</button>}
+    </main>
+  )
 }
 
 function MetricCard({ label, value, note, icon, tone }: { label: string; value: string | number; note: string; icon: React.ReactNode; tone: string }) { return <article className="metric-card"><div className={`metric-icon ${tone}`}>{icon}</div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div></article> }
-
-function Placeholder({ view }: { view: View }) { const labels = { customers: '客戶', knowledge: '知識庫', analytics: '分析', dashboard: '', tickets: '' }; return <main className="placeholder"><div className="placeholder-icon"><Inbox size={28} /></div><p className="eyebrow">FOUNDATION READY</p><h1>{labels[view]}功能將於下一階段推出</h1><p>目前版本專注於完整、可展示的工單處理流程。</p><button className="button secondary" onClick={() => window.location.reload()}>返回儀表板</button></main> }
 
 export default App

@@ -1,10 +1,12 @@
-# Relay — Enterprise AI Ticket Copilot 技術解說
+# 企業客服 AI 工單 Copilot — 歷史技術解說
+
+> 本文件保留早期 MVP 階段內容，尚未全面同步。當前架構與完成狀態以 [README](../README.md) 為準。
 
 本文件以目前 source code 為準。所有未完成能力都明確標示為 **PLANNED / NOT IMPLEMENTED**。
 
 ## 1. Product Overview
 
-Relay — AI Ticket Copilot 是企業客服工單工作台。它讓客服人員建立與讀取 Ticket，查看規則式 AI 分析、查詢 Knowledge database、編輯 Suggested Reply，最後由人員確認 Final Response 並將 Ticket 標示為 Resolved。
+企業客服 AI 工單 Copilot 在此歷史階段讓客服人員建立與讀取 Ticket，查看規則式 AI 分析、查詢 Knowledge database、編輯 Suggested Reply，最後由人員確認 Final Response 並將 Ticket 標示為 Resolved。
 
 核心原則：
 
@@ -64,8 +66,8 @@ flowchart TD
   TAPI --> WORKSPACE[Agent Workspace]
   WORKSPACE --> HUMAN{Human confirms?}
   HUMAN -- no --> WORKSPACE
-  HUMAN -- yes --> PATCH[PATCH Final Response / Resolved]
-  PATCH --> FASTAPI
+  HUMAN -- yes --> RESOLVE[POST Final Response to Resolve action]
+  RESOLVE --> FASTAPI
 ```
 
 ### Frontend responsibilities
@@ -221,7 +223,7 @@ Backend 與 SQLite 使用 snake_case：
 | `GET /health` | none | Backend status |
 | `GET /tickets` | none | `TicketPublic[]` |
 | `POST /tickets` | `TicketCreate` | 建立並回傳 Ticket |
-| `PATCH /tickets/{id}` | `TicketUpdate` | 保存 resolution fields |
+| `POST /tickets/{id}/resolve` | `TicketResolveRequest` | 驗證 Final Response 並由 backend 推導結案狀態 |
 | `GET /knowledge` | optional Category query | `KnowledgeEntry[]` |
 | `POST /tickets/{id}/knowledge` | Knowledge IDs | 建立缺少的 relationships |
 | `GET /tickets/{id}/knowledge` | Ticket ID | 已關聯 Knowledge entries |
@@ -314,7 +316,7 @@ KnowledgeEntry.category == requested category
 
 ## 13. Human-in-the-loop
 
-Suggested Reply 永遠只是 draft。只有客服按「確認並送出」後，frontend 才呼叫 PATCH API 保存：
+Suggested Reply 永遠只是 draft。只有客服按「確認回覆並結案」後，frontend 才呼叫 Resolve API，並只提交 Final Response。Backend 會推導並保存：
 
 - Final Response。
 - Resolved status。

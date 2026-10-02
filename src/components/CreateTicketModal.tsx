@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { LoaderCircle, X } from 'lucide-react'
 import { CHANNELS, type Channel, type TicketInput } from '../types/ticket'
 
 interface Props {
@@ -19,6 +19,14 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   const [form, setForm] = useState<TicketInput>({ customerName: '', customerEmail: '', subject: '', message: '', channel: 'Web Form' })
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const dialogRef = useRef<HTMLElement>(null)
+  const returnFocus = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null)
+
+  useEffect(() => {
+    dialogRef.current?.querySelector<HTMLInputElement>('input')?.focus()
+    const previousFocus = returnFocus.current
+    return () => previousFocus?.focus()
+  }, [])
 
   const update = (field: keyof TicketInput, value: string) => setForm((current) => ({ ...current, [field]: value }))
 
@@ -43,10 +51,10 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
 
   try {
     await onCreate(form)
+    onClose()
   } catch (error) {
     console.error('Failed to create ticket:', error)
     setError('建立工單失敗，請稍後再試。')
-  } finally {
     setIsSubmitting(false)
   }
 }
@@ -60,10 +68,19 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
     onClose()
   }
 }}>
-      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="create-ticket-title">
+      <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="create-ticket-title" aria-busy={isSubmitting} onKeyDown={(event) => {
+        if (event.key === 'Escape' && !isSubmitting) { event.preventDefault(); onClose() }
+        if (event.key !== 'Tab') return
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled)')
+        if (!focusable?.length) return
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }}>
         <div className="modal-header">
           <div>
-            <p className="eyebrow">NEW INTAKE</p>
+            <p className="eyebrow">建立客服工單</p>
             <h2 id="create-ticket-title">建立新工單</h2>
             <p>所有來源都會轉成相同的 Ticket 格式。</p>
           </div>
@@ -71,6 +88,7 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   className="icon-button"
   onClick={onClose}
   aria-label="關閉"
+  disabled={isSubmitting}
 >
   <X size={20} />
 </button>
@@ -109,7 +127,8 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   type="submit"
   disabled={isSubmitting}
 >
-  {isSubmitting ? '建立與 AI 分析中…' : '建立並分析'}
+  {isSubmitting && <LoaderCircle className="spin" size={16} />}
+  {isSubmitting ? '建立工單中…' : '建立並分析'}
 </button></div>
           </div>
         </form>

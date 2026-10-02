@@ -13,6 +13,14 @@ backend/.venv/
 backend/__pycache__/
 backend/*.db
 backend/**/*.pyc
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
+backend/*.sqlite
+backend/*.sqlite3
 # Secrets
 .env
 backend/.env

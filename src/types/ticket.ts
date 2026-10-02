@@ -14,6 +14,37 @@ export interface KnowledgeEntry {
   content: string
 }
 
+export interface SemanticKnowledgeResult {
+  rank: number
+  kb_id: string
+  title: string
+  category: Category
+  similarity: number
+}
+
+export interface SemanticKnowledgeResponse {
+  ticket_id: number
+  results: SemanticKnowledgeResult[]
+}
+
+export type AiWorkflowStageStatus = 'succeeded' | 'failed' | 'skipped'
+
+export interface AiWorkflowStageResult {
+  status: AiWorkflowStageStatus
+  detail: string | null
+}
+
+export interface AiWorkflowRetrievalResult extends AiWorkflowStageResult {
+  knowledge_ids: string[]
+}
+
+export interface TicketAiWorkflowResponse {
+  ticket_id: number
+  analysis: AiWorkflowStageResult
+  retrieval: AiWorkflowRetrievalResult
+  reply: AiWorkflowStageResult
+}
+
 export interface TicketInput {
   customerName: string
   customerEmail: string
@@ -23,6 +54,8 @@ export interface TicketInput {
 }
 
 export interface Ticket extends TicketInput {
+  knowledgeLoadError?: boolean
+  backendId: number
   id: string
   createdAt: string
   category: Category
@@ -34,4 +67,6 @@ export interface Ticket extends TicketInput {
   finalResponse: string
   wasHumanEdited: boolean
   usedAiSuggestion: boolean
+  emailDeliverySubmitted: boolean
+  emailDeliverySubmittedAt: string | null
 }

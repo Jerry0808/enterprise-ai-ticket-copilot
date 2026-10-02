@@ -1,6 +1,10 @@
-import type { KnowledgeEntry, Ticket } from '../types/ticket'
-
-const API_BASE_URL = 'http://127.0.0.1:8000'
+import type {
+  KnowledgeEntry,
+  SemanticKnowledgeResponse,
+  Ticket,
+  TicketAiWorkflowResponse,
+} from '../types/ticket'
+import { API_BASE_URL } from '../config/api'
 
 interface ApiTicket {
   id: number
@@ -22,6 +26,9 @@ interface ApiTicket {
   final_response: string
   was_human_edited: boolean
   used_ai_suggestion: boolean
+
+  email_delivery_submitted: boolean
+  email_delivery_submitted_at: string | null
 
   created_at: string
 }
@@ -63,6 +70,7 @@ function normalizeStatus(status: string): Ticket['status'] {
 
 function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
   return {
+    backendId: apiTicket.id,
     id: `TK-${String(apiTicket.id).padStart(4, '0')}`,
 
     customerName: apiTicket.customer_name,
@@ -85,6 +93,8 @@ function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
     finalResponse: apiTicket.final_response,
     wasHumanEdited: apiTicket.was_human_edited,
     usedAiSuggestion: apiTicket.used_ai_suggestion,
+    emailDeliverySubmitted: apiTicket.email_delivery_submitted,
+    emailDeliverySubmittedAt: apiTicket.email_delivery_submitted_at,
   }
 }
 
@@ -105,7 +115,7 @@ export async function loadTickets(): Promise<Ticket[]> {
 
       try {
         const relevantKnowledge =
-          await getTicketKnowledgeApi(ticket.id)
+          await getTicketKnowledgeApi(ticket.backendId)
 
         return {
           ...ticket,
@@ -117,12 +127,29 @@ export async function loadTickets(): Promise<Ticket[]> {
           error
         )
 
-        return ticket
+        return { ...ticket, knowledgeLoadError: true }
       }
     })
   )
 
   return tickets
+}
+
+export async function getTicketApi(backendId: number): Promise<Ticket> {
+  const response = await fetch(`${API_BASE_URL}/tickets`)
+
+  if (!response.ok) {
+    throw new Error(`Failed to load ticket: ${response.status}`)
+  }
+
+  const data: ApiTicket[] = await response.json()
+  const apiTicket = data.find((ticket) => ticket.id === backendId)
+
+  if (!apiTicket) {
+    throw new Error(`Ticket not found: ${backendId}`)
+  }
+
+  return apiTicketToTicket(apiTicket)
 }
 export async function createTicketApi(input: {
   customer_name: string
@@ -131,17 +158,6 @@ export async function createTicketApi(input: {
   subject: string
   description: string
   channel: string
-
-  category: string
-  priority: string
-  status: string
-
-  ai_summary: string
-  ai_suggested_reply: string
-
-  final_response: string
-  was_human_edited: boolean
-  used_ai_suggestion: boolean
 }) {
   const response = await fetch(`${API_BASE_URL}/tickets`, {
     method: 'POST',
@@ -159,31 +175,26 @@ export async function createTicketApi(input: {
 
   return apiTicketToTicket(data)
 }
-export async function updateTicketApi(
-  ticketId: string,
-  input: {
-    status?: string
-    final_response?: string
-    was_human_edited?: boolean
-    used_ai_suggestion?: boolean
-  }
+export async function resolveTicketApi(
+  backendId: number,
+  finalResponse: string
 ) {
-  const numericId = Number(ticketId.replace(/\D/g, ''))
-
   const response = await fetch(
-    `${API_BASE_URL}/tickets/${numericId}`,
+    `${API_BASE_URL}/tickets/${backendId}/resolve`,
     {
-      method: 'PATCH',
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(input),
+      body: JSON.stringify({
+        final_response: finalResponse,
+      }),
     }
   )
 
   if (!response.ok) {
     throw new Error(
-      `Failed to update ticket: ${response.status}`
+      `Failed to resolve ticket: ${response.status}`
     )
   }
 
@@ -191,13 +202,38 @@ export async function updateTicketApi(
 
   return apiTicketToTicket(data)
 }
-export async function analyzeTicketApi(
-  ticketId: string
-): Promise<Ticket> {
-  const numericId = Number(ticketId.replace(/\D/g, ''))
 
+export async function sendEmailReplyAndResolveApi(
+  backendId: number,
+  finalResponse: string
+) {
   const response = await fetch(
-    `${API_BASE_URL}/tickets/${numericId}/ai-analysis`,
+    `${API_BASE_URL}/tickets/${backendId}/email/send-and-resolve`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        final_response: finalResponse,
+      }),
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to send Email reply and resolve ticket: ${response.status}`
+    )
+  }
+
+  const data: { ticket: ApiTicket } = await response.json()
+  return apiTicketToTicket(data.ticket)
+}
+export async function analyzeTicketApi(
+  backendId: number
+): Promise<Ticket> {
+  const response = await fetch(
+    `${API_BASE_URL}/tickets/${backendId}/ai-analysis`,
     {
       method: 'POST',
     }
@@ -214,12 +250,10 @@ export async function analyzeTicketApi(
   return apiTicketToTicket(data)
 }
 export async function generateSuggestedReplyApi(
-  ticketId: string
+  backendId: number
 ): Promise<Ticket> {
-  const numericId = Number(ticketId.replace(/\D/g, ''))
-
   const response = await fetch(
-    `${API_BASE_URL}/tickets/${numericId}/ai-reply`,
+    `${API_BASE_URL}/tickets/${backendId}/ai-reply`,
     {
       method: 'POST',
     }
@@ -236,13 +270,11 @@ export async function generateSuggestedReplyApi(
   return apiTicketToTicket(data)
 }
 export async function linkTicketKnowledgeApi(
-  ticketId: string,
+  backendId: number,
   knowledgeIds: string[]
 ) {
-  const numericId = Number(ticketId.replace(/\D/g, ''))
-
   const response = await fetch(
-    `${API_BASE_URL}/tickets/${numericId}/knowledge`,
+    `${API_BASE_URL}/tickets/${backendId}/knowledge`,
     {
       method: 'POST',
       headers: {
@@ -263,12 +295,10 @@ export async function linkTicketKnowledgeApi(
   return response.json()
 }
 export async function getTicketKnowledgeApi(
-  ticketId: string
+  backendId: number
 ): Promise<KnowledgeEntry[]> {
-  const numericId = Number(ticketId.replace(/\D/g, ''))
-
   const response = await fetch(
-    `${API_BASE_URL}/tickets/${numericId}/knowledge`
+    `${API_BASE_URL}/tickets/${backendId}/knowledge`
   )
 
   if (!response.ok) {
@@ -280,4 +310,42 @@ export async function getTicketKnowledgeApi(
   const data: KnowledgeEntry[] = await response.json()
 
   return data
+}
+
+export async function retrieveSemanticKnowledgeApi(
+  backendId: number
+): Promise<SemanticKnowledgeResponse> {
+  const response = await fetch(
+    `${API_BASE_URL}/tickets/${backendId}/knowledge/retrieve`,
+    {
+      method: 'POST',
+    }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to retrieve semantic knowledge: ${response.status}`
+    )
+  }
+
+  const data: SemanticKnowledgeResponse = await response.json()
+
+  return data
+}
+
+export async function runTicketAiWorkflowApi(
+  backendId: number
+): Promise<TicketAiWorkflowResponse> {
+  const response = await fetch(
+    `${API_BASE_URL}/tickets/${backendId}/ai-workflow`,
+    { method: 'POST' }
+  )
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to run Ticket AI workflow: ${response.status}`
+    )
+  }
+
+  return response.json()
 }
