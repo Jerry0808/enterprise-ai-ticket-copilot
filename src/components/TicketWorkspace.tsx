@@ -30,8 +30,6 @@ interface Props {
 }
 
 export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statusFilter, onSearchChange, onFilterChange, onSelectTicket, onCreate, onResolve, onRetry, isLoading, loadError, aiPipelineStates, sessionReplies, onEditReply, onMarkManualReply }: Props) {
-  const [notes, setNotes] = useState<Record<string, string>>({})
-  const [tabs, setTabs] = useState<Record<string, 'reply' | 'note'>>({})
   const [busy, setBusy] = useState<Record<string, boolean>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [uncertain, setUncertain] = useState<Record<string, boolean>>({})
@@ -65,7 +63,6 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
   }
   const review = () => {
     if (!ticket) return
-    setTabs((current) => ({ ...current, [ticket.id]: 'reply' }))
     const container = scrollArea.current
     const target = editorArea.current
     if (container && target) {
@@ -92,7 +89,7 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
           {pipeline && <div className={`pipeline-notice ${pipeline.status}`} role="status" aria-live="polite">{pipeline.status === 'processing' ? <LoaderCircle size={17} className="spin" /> : <AlertTriangle size={17} />}<div><strong>{pipeline.status === 'processing' ? 'AI 工作流程執行中' : 'AI 輔助未完整完成'}</strong><span>{pipeline.message}</span>{pipeline.status === 'processing' && <small>各階段以已儲存的結果顯示；你可直接人工撰寫，不需等待 AI。</small>}</div></div>}
           <div className="verification-grid">
               <CustomerMessage ticket={ticket} />
-            <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} note={notes[ticket.id] || ''} onNoteChange={(value) => setNotes((current) => ({ ...current, [ticket.id]: value }))} tab={tabs[ticket.id] || 'reply'} onTabChange={(value) => setTabs((current) => ({ ...current, [ticket.id]: value }))} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
+            <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
             {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
             <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />
             {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>AI 案件摘要（輔助資訊）</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>}

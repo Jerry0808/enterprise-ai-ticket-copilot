@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, CheckCircle2, ChevronRight, Clock3, Inbox, Plus } from 'lucide-react'
-import { AppShell } from './components/AppShell'
+import { AlertTriangle, Inbox } from 'lucide-react'
+import { AppShell, type ProductView } from './components/AppShell'
+import { DashboardPage } from './components/DashboardPage'
+import { AnalyticsPage } from './components/AnalyticsPage'
+import { KnowledgePage } from './components/KnowledgePage'
 import { CreateTicketModal } from './components/CreateTicketModal'
 import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
@@ -18,10 +21,10 @@ import type { AiPipelineState } from './types/ui'
 import { editReply, hasUnsavedReply, replyOrigin, type SessionReplies } from './utils/sessionReply'
 import { useGuardedNavigation } from './hooks/useGuardedNavigation'
 
-type View = 'dashboard' | 'tickets'
-
 type AppRoute =
   | { page: 'dashboard' }
+  | { page: 'knowledge' }
+  | { page: 'analytics' }
   | { page: 'tickets' }
   | { page: 'ticket'; ticketId: number | null }
 
@@ -34,6 +37,10 @@ function readRoute(pathname = window.location.pathname): AppRoute {
 
   if (normalizedPath === '/tickets') {
     return { page: 'tickets' }
+  }
+
+  if (normalizedPath === '/knowledge' || normalizedPath === '/analytics') {
+    return { page: normalizedPath === '/knowledge' ? 'knowledge' : 'analytics' }
   }
 
   const ticketRouteMatch = normalizedPath.match(/^\/tickets\/([^/]+)$/)
@@ -55,14 +62,6 @@ function ticketPath(ticket: Ticket): string {
 function newestFirst(items: Ticket[]): Ticket[] {
   return [...items].sort((first, second) =>
     new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime())
-}
-
-function formatRelativeTime(value: string): string {
-  const elapsedMinutes = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60000))
-  if (elapsedMinutes < 1) return '剛剛'
-  if (elapsedMinutes < 60) return `${elapsedMinutes} 分鐘前`
-  if (elapsedMinutes < 1440) return `${Math.floor(elapsedMinutes / 60)} 小時前`
-  return `${Math.floor(elapsedMinutes / 1440)} 天前`
 }
 
 function App() {
@@ -119,7 +118,7 @@ function App() {
     : route.page === 'tickets'
       ? sortedTickets.find((ticket) => ticket.backendId === queueTicketId)
       : undefined
-  const view: View = route.page === 'dashboard' ? 'dashboard' : 'tickets'
+  const view: ProductView = route.page === 'ticket' ? 'tickets' : route.page
   const changeRoute = useCallback((path: string) => {
     const next = readRoute(path)
     if (next.page === 'ticket' && next.ticketId !== null) setQueueTicketId(next.ticketId)
@@ -131,29 +130,14 @@ function App() {
     changeRoute,
   )
 
-  const metrics = useMemo(() => {
-    const open = tickets.filter((ticket) => ticket.status === 'Open').length
-    const high = tickets.filter((ticket) => ticket.status === 'Open' && ticket.priority === 'High').length
-    const resolvedTickets = tickets.filter((ticket) => ticket.status === 'Resolved')
-    return { open, high, resolved: resolvedTickets.length }
-  }, [tickets])
-
-  const priorityTickets = useMemo(() => sortedTickets
-    .filter((ticket) => ticket.status === 'Open')
-    .sort((first, second) => {
-      const priorityDifference = Number(second.priority === 'High') - Number(first.priority === 'High')
-      return priorityDifference || new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime()
-    })
-    .slice(0, 6), [sortedTickets])
-
   const navigateToPath = (path: string) => {
     const accepted = guardedNavigate(path)
     if (accepted) setSidebarOpen(false)
     return accepted
   }
 
-  const navigate = (nextView: View) => {
-    navigateToPath(nextView === 'dashboard' ? '/' : '/tickets')
+  const navigate = (nextView: ProductView) => {
+    navigateToPath(nextView === 'dashboard' ? '/' : `/${nextView}`)
   }
 
   const openTicket = (ticket: Ticket) => {
@@ -312,39 +296,9 @@ const resolveTicket = async (
             aiSource: '',
           } }))}
         />
-      ) : view === 'dashboard' ? (
-        <main className="main-page">
-          <header className="page-header">
-            <div><p className="eyebrow">客服營運</p><h1>客服營運總覽</h1><p>掌握待處理案件，讓 AI 輔助每一次客服決策。</p></div>
-            <button className="button primary create-button" onClick={() => setShowCreate(true)}><Plus size={18} />建立工單</button>
-          </header>
-
-          {loadError && <div className="system-notice error" role="alert"><AlertTriangle size={18} /><div><strong>工單資料載入失敗</strong><span>{loadError}</span></div><button className="button secondary" onClick={() => setReloadCount((count) => count + 1)} disabled={isLoadingTickets}>重新載入</button></div>}
-          {isLoadingTickets && <div className="system-notice" role="status"><span className="loading-dot" /><div><strong>正在載入工單資料</strong><span>正在連線至客服工單服務。</span></div></div>}
-
-          <>
-            <section className="metrics-grid">
-              <MetricCard label="待處理工單" value={isLoadingTickets || loadError ? '—' : metrics.open} note="需要客服決策" icon={<Inbox size={20} />} tone="blue" />
-              <MetricCard label="高優先待處理" value={isLoadingTickets || loadError ? '—' : metrics.high} note="優先檢視 High 工單" icon={<Clock3 size={20} />} tone="red" />
-              <MetricCard label="已結案" value={isLoadingTickets || loadError ? '—' : metrics.resolved} note="已儲存最終回覆" icon={<CheckCircle2 size={20} />} tone="green" />
-            </section>
-          </>
-
-          <section className="attention-panel">
-            <div className="tickets-header"><div><h2>需要優先處理</h2><p>高優先工單優先，其次依建立時間由新到舊。</p></div><button className="text-button" onClick={() => navigate('tickets')}>查看全部工單 <ChevronRight size={16} /></button></div>
-            <div className="attention-list">
-              {priorityTickets.map((ticket) => <button className="attention-row" key={ticket.id} onClick={() => openTicket(ticket)}>
-                <div className="attention-subject"><strong>{ticket.subject}</strong><span>{ticket.id} · {ticket.customerName}</span></div>
-                <span className="attention-category">{ticket.category}</span>
-                <span className={`queue-priority ${ticket.priority.toLowerCase()}`}><i />{ticket.priority}</span>
-                <time>{formatRelativeTime(ticket.createdAt)}</time>
-                <ChevronRight size={17} />
-              </button>)}
-              {!priorityTickets.length && <div className="empty-list"><Inbox size={26} /><strong>{isLoadingTickets ? '正在載入待處理工單' : loadError ? '工單資料暫時無法取得' : '目前沒有待處理工單'}</strong><span>{isLoadingTickets || loadError ? '尚未顯示完整工單資料。' : '新的待處理工單會顯示在這裡。'}</span></div>}
-            </div>
-          </section>
-        </main>
-      ) : null}
+      ) : view === 'dashboard' ? <DashboardPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={() => setReloadCount(count => count + 1)} onOpen={openTicket} onTickets={() => navigate('tickets')} onCreate={() => setShowCreate(true)} />
+        : view === 'knowledge' ? <KnowledgePage />
+        : view === 'analytics' ? <AnalyticsPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={() => setReloadCount(count => count + 1)} /> : null}
       {showCreate && <CreateTicketModal onClose={() => setShowCreate(false)} onCreate={createTicket} />}
     </AppShell>
   )
@@ -381,7 +335,5 @@ function TicketRouteState({
     </main>
   )
 }
-
-function MetricCard({ label, value, note, icon, tone }: { label: string; value: string | number; note: string; icon: React.ReactNode; tone: string }) { return <article className="metric-card"><div className={`metric-icon ${tone}`}>{icon}</div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div></article> }
 
 export default App

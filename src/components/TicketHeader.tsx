@@ -21,7 +21,7 @@ function WorkflowStepper({ ticket, pipeline }: { ticket: Ticket; pipeline?: AiPi
 
 export function TicketHeader({ ticket, pipeline }: { ticket: Ticket; pipeline?: AiPipelineState }) {
   return <header className="work-header">
-    <div className="work-reference"><span>{ticket.id}</span><StatusBadge status={ticket.status} /><PriorityBadge priority={ticket.priority} /><span className="pii-protection" title="送往外部 AI 的工單自由文字會先經過本機個資遮罩；此標籤說明目前系統保護機制，並非歷史執行稽核"><ShieldCheck size={13} />本機個資防護</span></div>
+    <div className="work-reference"><span>{ticket.id}</span><StatusBadge status={ticket.status} />{ticket.priority !== 'Medium' && <PriorityBadge priority={ticket.priority} />}<span className="pii-protection" title="送往外部 AI 的工單自由文字會先經過本機個資遮罩；此標籤說明目前系統保護機制，並非歷史執行稽核"><ShieldCheck size={13} />本機個資防護</span></div>
     <h1>{ticket.subject}</h1>
     <div className="work-metadata"><span className="header-customer" title={ticket.customerEmail}>{ticket.customerName || '未提供姓名'}</span><span><Mail size={13} aria-hidden="true" />{ticket.channel}</span><time dateTime={ticket.createdAt}><Clock3 size={13} aria-hidden="true" />建立於 {formatDate(ticket.createdAt)}</time></div>
     <WorkflowStepper ticket={ticket} pipeline={pipeline} />

@@ -1,5 +1,6 @@
 @import './styles/tokens.css';
 @import './styles/workspace.css';
+@import './styles/product.css';
 
 :root { font-family: Inter, 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', system-ui, sans-serif; color: var(--ink); background: var(--surface-muted); font-synthesis: none; font-size: var(--text-body); line-height: 1.5; }
 * { box-sizing: border-box; }

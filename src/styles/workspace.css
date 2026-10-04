@@ -99,9 +99,6 @@
 .reply-source-meta p { margin: 0; overflow-wrap: anywhere; }
 .reply-source-meta .text-button { padding: 4px 0; font-size: inherit; text-align: left; }
 .reply-source-meta .text-button:focus-visible, .knowledge-section:focus { outline: 2px solid var(--navy); outline-offset: 3px; }
-.composer-tabs { display: flex; align-items: center; gap: 24px; border-bottom: var(--border); }
-.composer-tabs button { position: relative; padding: 8px 0; background: transparent; border: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
-.composer-tabs button.active { color: var(--ink); }.composer-tabs button.active::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--navy); }
 .ai-draft-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 10px 0; color: #47657e; }
 .ai-draft-banner > div { display: flex; align-items: center; gap: 8px; min-width: 0; }.ai-draft-banner strong { display: block; font-size: 13px; font-weight: 600; }.ai-draft-banner small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
 .draft-state { padding: 4px 8px; color: #5e6d7e; background: #eff3f6; border-radius: 4px; white-space: nowrap; font-size: 11px; }
@@ -115,7 +112,6 @@
 .editor-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; }.editor-bottom p { margin: 0; color: var(--muted); font-size: 12px; }.editor-bottom strong { margin-left: 8px; font-weight: 500; color: #415a4c; }
 .delivery-summary { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; padding: 12px; background: #f3f7f5; border-radius: 4px; color: #536d5f; font-size: 12px; }
 .delivery-summary svg { flex-shrink: 0; margin-top: 1px; }.delivery-summary strong { font-weight: 600; }
-.note-composer { padding-top: 16px; }.note-composer label { display: block; color: var(--muted); font-size: 12px; }.note-composer textarea { width: 100%; min-height: 220px; padding: 16px; margin-top: 8px; background: #fefdf9; border: 1px solid #d8d7cc; border-radius: 4px; line-height: 1.8; resize: vertical; }.note-composer small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
 .human-review-bar { flex-shrink: 0; position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 8px 24px; border-top: var(--border); background: #fff; z-index: var(--z-header); }
 .review-notice { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 240px; color: var(--muted); }.review-notice > svg { flex-shrink: 0; color: #617b6b; }.review-notice strong { display: block; font-size: 12px; font-weight: 600; color: #34495c; }.review-notice span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
 .composer-actions { display: flex; gap: 8px; flex-shrink: 0; }.composer-actions .button { white-space: nowrap; }

@@ -247,3 +247,102 @@ test('explicit rejection stays distinct from an uncertain outcome', async () => 
     assert.equal(sends[0].response_origin, 'manual')
   } finally { await context.close() }
 })
+
+test('four-page navigation preserves the dirty editor and catalogue disclosures support keyboard/PDF', async () => {
+  const { context, page, sends } = await fixture()
+  try {
+    await expect(page.getByText('工作階段備註', { exact: true })).toHaveCount(0)
+    await page.locator('#agent-reply').fill('保留這份人工修改')
+    page.once('dialog', dialog => dialog.dismiss())
+    await page.getByRole('button', { name: '知識庫', exact: true }).click()
+    await expect(page.locator('#agent-reply')).toHaveValue('保留這份人工修改')
+    page.once('dialog', dialog => dialog.accept())
+    await page.getByRole('button', { name: '知識庫', exact: true }).click()
+    await expect(page.getByRole('heading', { name: '企業知識庫', exact: true })).toBeVisible()
+    await expect(page.locator('.document-item')).toHaveCount(7)
+    await expect(page.locator('.catalog-summary')).toContainText('12 個可檢索章節')
+    const document = page.locator('.document-item').filter({ hasText: 'NovaShop 退款與取消政策' })
+    const target = await document.count() ? document : page.locator('.document-item').nth(1)
+    await target.locator('> summary').focus()
+    await page.keyboard.press('Enter')
+    await expect(target).toHaveAttribute('open', '')
+    const section = target.locator('.catalog-section').first()
+    await section.locator('> summary').focus()
+    await page.keyboard.press('Space')
+    await expect(section).toHaveAttribute('open', '')
+    await expect(section).toContainText('第 1 頁')
+    const pdf = target.getByRole('link', { name: /開啟來源 PDF/ })
+    assert.equal((await context.request.get(new URL(await pdf.getAttribute('href'), baseURL).href)).status(), 200)
+    await expect(pdf).toHaveAttribute('rel', 'noopener noreferrer')
+    await page.getByRole('button', { name: '統計', exact: true }).click()
+    await expect(page.getByRole('heading', { name: '案件與輔助使用概況', exact: true })).toBeVisible()
+    await expect(page.getByText(/尚無已保存的結案回覆/)).toBeVisible()
+    await page.getByRole('button', { name: '儀表板', exact: true }).click()
+    await expect(page.getByRole('heading', { name: '現在，待我處理', exact: true })).toBeVisible()
+    await expect(page.locator('.work-metrics')).toContainText('待人工核對2')
+    await expect(page.getByText('高優先待處理', { exact: true })).toHaveCount(0)
+    await page.locator('.work-row').filter({ hasText: '付款問題' }).click()
+    await expect(page.locator('#agent-reply')).toHaveValue('保留這份人工修改')
+    assert.equal(sends.length, 0)
+  } finally { await context.close() }
+})
+
+test('Dashboard, Knowledge and Analytics fit all target viewports without page overflow', async () => {
+  const { context, page, sends } = await fixture()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  try {
+    for (const [route, heading, ready] of [['/', '現在，待我處理', '.work-row'], ['/knowledge', '企業知識庫', '.document-item'], ['/analytics', '案件與輔助使用概況', '.analytics-grid']]) {
+      await page.goto(`${baseURL}${route}`)
+      await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+      await expect(page.locator(ready).first()).toBeVisible()
+      for (const [width, height] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [800, 900], [375, 812]]) {
+        await page.setViewportSize({ width, height })
+        const size = await page.evaluate(() => ({ x: document.documentElement.scrollWidth, y: document.documentElement.scrollHeight, w: innerWidth, h: innerHeight }))
+        assert.ok(size.x <= size.w + 1 && size.y <= size.h + 1, `${route} overflow at ${width}`)
+        await expect(page.locator(ready).first()).toBeVisible()
+        if (width === 375) {
+          const menu = await page.locator('.mobile-menu').boundingBox()
+          const title = await page.locator('.page-header h1').boundingBox()
+          assert.ok(title.y >= menu.y + menu.height, `${route} title overlaps mobile navigation`)
+        }
+        if (process.env.UI_CAPTURE_DIR && [1366, 1440, 800, 375].includes(width)) {
+          await mkdir(process.env.UI_CAPTURE_DIR, { recursive: true })
+          await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `${route === '/' ? 'dashboard' : route.slice(1)}-${width}.png`) })
+        }
+      }
+    }
+    assert.deepEqual(errors, [])
+    assert.equal(sends.length, 0)
+  } finally { await context.close() }
+})
+
+test('empty and unavailable API data differ; catalogue stays available without a ticket API', async () => {
+  const { context, page } = await fixture()
+  try {
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [] }))
+    await page.goto(`${baseURL}/`)
+    await expect(page.getByText('目前沒有待處理案件', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: '統計', exact: true }).click()
+    await expect(page.getByText('尚無工單可統計', { exact: true })).toBeVisible()
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ status: 503, json: { detail: 'Synthetic unavailable' } }))
+    await page.reload()
+    await expect(page.getByRole('alert')).toContainText('目前無法取得工單資料')
+    await expect(page.getByText('尚無工單可統計', { exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: '知識庫', exact: true }).click()
+    await expect(page.locator('.document-item')).toHaveCount(7)
+  } finally { await context.close() }
+})
+
+test('catalogue load failure is visible, safely retryable, and never becomes a fake empty catalogue', async () => {
+  const { context, page } = await fixture()
+  try {
+    await context.route('**/canonical_documents.json*', route => route.abort())
+    await page.getByRole('button', { name: '知識庫', exact: true }).click()
+    await expect(page.getByRole('alert')).toContainText('無法讀取文件快照')
+    await expect(page.getByText('目前快照沒有文件', { exact: true })).toHaveCount(0)
+    await context.unroute('**/canonical_documents.json*')
+    await page.getByRole('button', { name: '重新讀取', exact: true }).click()
+    await expect(page.locator('.document-item')).toHaveCount(7)
+  } finally { await context.close() }
+})
