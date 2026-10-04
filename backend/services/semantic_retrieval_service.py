@@ -12,6 +12,7 @@ from google import genai
 from google.genai import types
 
 from models import KnowledgeEntry
+from services.embedding_validation import EmbeddingValidationError, validate_embedding_vector
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -137,17 +138,10 @@ class SemanticRetrievalService:
 
         vectors: list[list[float]] = []
         for embedding in embeddings:
-            if not embedding.values:
-                raise EmbeddingServiceError(
-                    "The embedding provider returned an empty vector."
-                )
-            vectors.append(embedding.values)
-
-        dimensions = {len(vector) for vector in vectors}
-        if dimensions != {EMBEDDING_DIMENSION}:
-            raise EmbeddingServiceError(
-                "The embedding provider returned an unexpected vector dimension."
-            )
+            try:
+                vectors.append(validate_embedding_vector(embedding.values, dimension=EMBEDDING_DIMENSION))
+            except EmbeddingValidationError:
+                raise EmbeddingServiceError("The embedding provider returned an invalid vector.") from None
         return vectors
 
     @staticmethod
@@ -175,6 +169,11 @@ class SemanticRetrievalService:
     ) -> float:
         if not left or not right or len(left) != len(right):
             raise EmbeddingServiceError("Cannot compare incompatible embedding vectors.")
+        try:
+            validate_embedding_vector(left, dimension=len(left))
+            validate_embedding_vector(right, dimension=len(left))
+        except EmbeddingValidationError:
+            raise EmbeddingServiceError("Cannot compare invalid embedding vectors.") from None
 
         dot_product = math.fsum(a * b for a, b in zip(left, right))
         left_magnitude = math.sqrt(math.fsum(value * value for value in left))

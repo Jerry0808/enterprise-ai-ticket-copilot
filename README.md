@@ -6,6 +6,9 @@ AI Customer Support Ticket Copilot
 
 **AI assists. Human decides.（AI 協助，人類決定。）**
 
+> 工作樹的階段現況與安全邊界見 [Current State（目前實作狀態）](docs/CURRENT_STATE.md)。
+> 正式路徑仍為 Article-level RAG（文章層級檢索）；Document RAG Phase 1–4 為離線成果與未啟用模型，Phase 5 尚未開始。
+
 ## 1. Project Overview（專案概述）
 
 客服收到電子郵件或建立網站表單工單後，系統協助分析問題、查找知識與產生回覆草稿。
@@ -120,7 +123,8 @@ EVAL-017、EVAL-002、EVAL-013 已成功生成並完成 Human Rubric Review（�
 
 ## 10. Testing（測試）
 
-本機隔離回歸：後端 **142 / 142**、前端呈現／安全測試 **20 / 20**。
+先前 MVP 資安稽核的隔離回歸快照：後端 **142 / 142**、前端呈現／安全測試 **20 / 20**。
+這是歷史驗證數字，不代表後續可靠性強化與 Document RAG 離線階段的最新測試總數。
 `npm run lint`、`npm run build`、`pip check`、`git diff --check` 均通過。
 測試使用暫時 SQLite、模擬 Gemini／郵件，不宣稱為真實 PostgreSQL 或真實收寄件測試。
 

@@ -1,0 +1,289 @@
+{
+  "chunking_version": "novashop_section_aware_v1",
+  "distribution": {
+    "201_to_400": 2,
+    "over_400": 0,
+    "up_to_200": 28
+  },
+  "extraction_sha256": "55c26fdf0151f9eb3112c7ba49e8c010b76dbb2ab94f0fbd7aa72bea6edb3e86",
+  "length_unit": "unicode_non_whitespace_characters",
+  "max": 217,
+  "median": 172.5,
+  "min": 155,
+  "p90": 189.1,
+  "p95": 203.2,
+  "section_count": 30,
+  "sections": [
+    {
+      "cjk_characters": 148,
+      "complete_sentence_count": 4,
+      "document_key": "payment_policy",
+      "knowledge_id": "KB-PAY-001",
+      "non_whitespace_characters": 161,
+      "paragraph_count": 1,
+      "raw_characters": 164
+    },
+    {
+      "cjk_characters": 189,
+      "complete_sentence_count": 4,
+      "document_key": "payment_policy",
+      "knowledge_id": "KB-PAY-002",
+      "non_whitespace_characters": 214,
+      "paragraph_count": 1,
+      "raw_characters": 218
+    },
+    {
+      "cjk_characters": 177,
+      "complete_sentence_count": 5,
+      "document_key": "payment_policy",
+      "knowledge_id": "KB-PAY-003",
+      "non_whitespace_characters": 189,
+      "paragraph_count": 1,
+      "raw_characters": 193
+    },
+    {
+      "cjk_characters": 168,
+      "complete_sentence_count": 4,
+      "document_key": "payment_policy",
+      "knowledge_id": "KB-PAY-004",
+      "non_whitespace_characters": 188,
+      "paragraph_count": 1,
+      "raw_characters": 192
+    },
+    {
+      "cjk_characters": 160,
+      "complete_sentence_count": 4,
+      "document_key": "payment_policy",
+      "knowledge_id": "KB-PAY-005",
+      "non_whitespace_characters": 172,
+      "paragraph_count": 1,
+      "raw_characters": 175
+    },
+    {
+      "cjk_characters": 198,
+      "complete_sentence_count": 7,
+      "document_key": "refund_policy",
+      "knowledge_id": "KB-REF-001",
+      "non_whitespace_characters": 217,
+      "paragraph_count": 1,
+      "raw_characters": 225
+    },
+    {
+      "cjk_characters": 153,
+      "complete_sentence_count": 4,
+      "document_key": "refund_policy",
+      "knowledge_id": "KB-REF-002",
+      "non_whitespace_characters": 165,
+      "paragraph_count": 1,
+      "raw_characters": 168
+    },
+    {
+      "cjk_characters": 158,
+      "complete_sentence_count": 4,
+      "document_key": "refund_policy",
+      "knowledge_id": "KB-REF-003",
+      "non_whitespace_characters": 174,
+      "paragraph_count": 1,
+      "raw_characters": 177
+    },
+    {
+      "cjk_characters": 145,
+      "complete_sentence_count": 4,
+      "document_key": "refund_policy",
+      "knowledge_id": "KB-REF-004",
+      "non_whitespace_characters": 156,
+      "paragraph_count": 1,
+      "raw_characters": 159
+    },
+    {
+      "cjk_characters": 146,
+      "complete_sentence_count": 4,
+      "document_key": "shipping_policy",
+      "knowledge_id": "KB-ORD-001",
+      "non_whitespace_characters": 158,
+      "paragraph_count": 1,
+      "raw_characters": 161
+    },
+    {
+      "cjk_characters": 144,
+      "complete_sentence_count": 4,
+      "document_key": "shipping_policy",
+      "knowledge_id": "KB-ORD-002",
+      "non_whitespace_characters": 156,
+      "paragraph_count": 1,
+      "raw_characters": 159
+    },
+    {
+      "cjk_characters": 158,
+      "complete_sentence_count": 4,
+      "document_key": "shipping_policy",
+      "knowledge_id": "KB-ORD-003",
+      "non_whitespace_characters": 168,
+      "paragraph_count": 1,
+      "raw_characters": 171
+    },
+    {
+      "cjk_characters": 145,
+      "complete_sentence_count": 4,
+      "document_key": "shipping_policy",
+      "knowledge_id": "KB-ORD-004",
+      "non_whitespace_characters": 157,
+      "paragraph_count": 1,
+      "raw_characters": 160
+    },
+    {
+      "cjk_characters": 158,
+      "complete_sentence_count": 5,
+      "document_key": "account_security_policy",
+      "knowledge_id": "KB-ACC-001",
+      "non_whitespace_characters": 187,
+      "paragraph_count": 1,
+      "raw_characters": 193
+    },
+    {
+      "cjk_characters": 158,
+      "complete_sentence_count": 4,
+      "document_key": "account_security_policy",
+      "knowledge_id": "KB-ACC-002",
+      "non_whitespace_characters": 180,
+      "paragraph_count": 1,
+      "raw_characters": 188
+    },
+    {
+      "cjk_characters": 151,
+      "complete_sentence_count": 4,
+      "document_key": "account_security_policy",
+      "knowledge_id": "KB-ACC-003",
+      "non_whitespace_characters": 165,
+      "paragraph_count": 1,
+      "raw_characters": 169
+    },
+    {
+      "cjk_characters": 153,
+      "complete_sentence_count": 4,
+      "document_key": "account_security_policy",
+      "knowledge_id": "KB-ACC-004",
+      "non_whitespace_characters": 165,
+      "paragraph_count": 1,
+      "raw_characters": 168
+    },
+    {
+      "cjk_characters": 160,
+      "complete_sentence_count": 4,
+      "document_key": "account_security_policy",
+      "knowledge_id": "KB-ACC-005",
+      "non_whitespace_characters": 173,
+      "paragraph_count": 1,
+      "raw_characters": 176
+    },
+    {
+      "cjk_characters": 154,
+      "complete_sentence_count": 4,
+      "document_key": "faq",
+      "knowledge_id": "KB-GEN-001",
+      "non_whitespace_characters": 168,
+      "paragraph_count": 1,
+      "raw_characters": 171
+    },
+    {
+      "cjk_characters": 142,
+      "complete_sentence_count": 4,
+      "document_key": "faq",
+      "knowledge_id": "KB-GEN-002",
+      "non_whitespace_characters": 155,
+      "paragraph_count": 1,
+      "raw_characters": 158
+    },
+    {
+      "cjk_characters": 146,
+      "complete_sentence_count": 4,
+      "document_key": "faq",
+      "knowledge_id": "KB-GEN-003",
+      "non_whitespace_characters": 161,
+      "paragraph_count": 1,
+      "raw_characters": 164
+    },
+    {
+      "cjk_characters": 148,
+      "complete_sentence_count": 4,
+      "document_key": "faq",
+      "knowledge_id": "KB-GEN-004",
+      "non_whitespace_characters": 162,
+      "paragraph_count": 1,
+      "raw_characters": 165
+    },
+    {
+      "cjk_characters": 175,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-TEC-001",
+      "non_whitespace_characters": 190,
+      "paragraph_count": 1,
+      "raw_characters": 194
+    },
+    {
+      "cjk_characters": 162,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-TEC-002",
+      "non_whitespace_characters": 185,
+      "paragraph_count": 1,
+      "raw_characters": 193
+    },
+    {
+      "cjk_characters": 154,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-TEC-003",
+      "non_whitespace_characters": 180,
+      "paragraph_count": 1,
+      "raw_characters": 187
+    },
+    {
+      "cjk_characters": 158,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-TEC-004",
+      "non_whitespace_characters": 182,
+      "paragraph_count": 1,
+      "raw_characters": 188
+    },
+    {
+      "cjk_characters": 154,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-TEC-005",
+      "non_whitespace_characters": 183,
+      "paragraph_count": 1,
+      "raw_characters": 187
+    },
+    {
+      "cjk_characters": 162,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-OTH-001",
+      "non_whitespace_characters": 173,
+      "paragraph_count": 1,
+      "raw_characters": 176
+    },
+    {
+      "cjk_characters": 151,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-OTH-002",
+      "non_whitespace_characters": 167,
+      "paragraph_count": 1,
+      "raw_characters": 170
+    },
+    {
+      "cjk_characters": 166,
+      "complete_sentence_count": 4,
+      "document_key": "customer_service_sop",
+      "knowledge_id": "KB-OTH-003",
+      "non_whitespace_characters": 183,
+      "paragraph_count": 1,
+      "raw_characters": 186
+    }
+  ],
+  "total": 5234
+}

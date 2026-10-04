@@ -125,7 +125,7 @@ class ResolveTicketTests(unittest.TestCase):
 
         response = self.client.post(
             f"/tickets/{ticket_id}/resolve",
-            json={"final_response": "Agent-edited response"},
+            json={"final_response": "Agent-edited response", "response_origin": "ai_edited"},
         )
 
         self.assertEqual(response.status_code, 200)
@@ -141,6 +141,24 @@ class ResolveTicketTests(unittest.TestCase):
             json={"final_response": ""},
         )
 
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(self.get_ticket(ticket_id).status, "open")
+
+    def test_unrelated_manual_reply_with_existing_ai_is_not_attributed_to_ai(self):
+        for origin in (None, "manual"):
+            ticket_id = self.create_ticket(ai_suggested_reply="AI draft")
+            payload = {"final_response": "Entirely human reply"}
+            if origin:
+                payload["response_origin"] = origin
+            response = self.client.post(f"/tickets/{ticket_id}/resolve", json=payload)
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(response.json()["used_ai_suggestion"])
+            self.assertFalse(response.json()["was_human_edited"])
+
+    def test_false_direct_ai_source_is_rejected(self):
+        ticket_id = self.create_ticket(ai_suggested_reply="AI draft")
+        response = self.client.post(f"/tickets/{ticket_id}/resolve", json={
+            "final_response": "Different text", "response_origin": "ai_direct"})
         self.assertEqual(response.status_code, 422)
         self.assertEqual(self.get_ticket(ticket_id).status, "open")
 
@@ -227,7 +245,7 @@ class ResolveTicketTests(unittest.TestCase):
 
         self.assertEqual(
             set(resolve_schema["properties"]),
-            {"final_response"},
+            {"final_response", "response_origin"},
         )
         self.assertFalse(resolve_schema["additionalProperties"])
 

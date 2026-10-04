@@ -2,12 +2,13 @@ import { useRef, useState } from 'react'
 import { AlertTriangle, Inbox, LoaderCircle } from 'lucide-react'
 import type { Ticket } from '../types/ticket'
 import type { AiPipelineState } from '../types/ui'
+import { EmailSendError } from '../services/ticketService'
 import { TicketListPanel, type TicketFilter } from './TicketListPanel'
 import { TicketHeader } from './TicketHeader'
 import { hasAnalysis } from '../utils/ticketPresentation'
 import { AIAnalysisPanel, CustomerMessage, KnowledgeMatches } from './TicketContext'
 import { DraftEditor, HumanReviewAction } from './DraftEditor'
-import { hasUnsavedReply, replyText, type SessionReplies } from '../utils/sessionReply'
+import { hasUnsavedReply, replyText, replyOrigin, type SessionReplies } from '../utils/sessionReply'
 
 interface Props {
   tickets: Ticket[]
@@ -25,13 +26,15 @@ interface Props {
   aiPipelineStates: Record<string, AiPipelineState>
   sessionReplies: SessionReplies
   onEditReply: (ticket: Ticket, text: string) => void
+  onMarkManualReply?: (ticket: Ticket) => void
 }
 
-export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statusFilter, onSearchChange, onFilterChange, onSelectTicket, onCreate, onResolve, onRetry, isLoading, loadError, aiPipelineStates, sessionReplies, onEditReply }: Props) {
+export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statusFilter, onSearchChange, onFilterChange, onSelectTicket, onCreate, onResolve, onRetry, isLoading, loadError, aiPipelineStates, sessionReplies, onEditReply, onMarkManualReply }: Props) {
   const [notes, setNotes] = useState<Record<string, string>>({})
   const [tabs, setTabs] = useState<Record<string, 'reply' | 'note'>>({})
   const [busy, setBusy] = useState<Record<string, boolean>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [uncertain, setUncertain] = useState<Record<string, boolean>>({})
   const [queueOpen, setQueueOpen] = useState(false)
   const inFlight = useRef(new Set<string>())
   const scrollArea = useRef<HTMLDivElement>(null)
@@ -42,17 +45,19 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
   const setDraft = (value: string) => {
     if (!ticket) return
     onEditReply(ticket, value)
-    setErrors((current) => ({ ...current, [ticket.id]: '' }))
+    if (!uncertain[ticket.id]) setErrors((current) => ({ ...current, [ticket.id]: '' }))
   }
   const submit = async () => {
-    if (!ticket || ticket.status === 'Resolved' || !draft.trim() || inFlight.current.has(ticket.id)) return
+    if (!ticket || ticket.status === 'Resolved' || !draft.trim() || uncertain[ticket.id] || inFlight.current.has(ticket.id)) return
     const id = ticket.id
     inFlight.current.add(id)
     setBusy((current) => ({ ...current, [id]: true }))
     setErrors((current) => ({ ...current, [id]: '' }))
     try { await onResolve(id, draft.trim()) }
-    catch {
-      setErrors((current) => ({ ...current, [id]: ticket.channel === 'Email' ? '無法確認傳送或儲存是否完成。請先核對寄件匣或請管理員確認寄送紀錄，勿直接重寄。人工內容仍保留，工單狀態以後端紀錄為準。' : '最終回覆未能儲存，請稍後再試；編輯內容仍保留。' }))
+    catch (error) {
+      const needsVerification = ticket.channel === 'Email' && (!(error instanceof EmailSendError) || error.outcome === 'uncertain')
+      if (needsVerification) setUncertain((current) => ({ ...current, [id]: true }))
+      setErrors((current) => ({ ...current, [id]: needsVerification ? '無法確認傳送或儲存是否完成。請先核對寄件匣或請管理員確認寄送紀錄，勿直接重寄。人工內容仍保留；此重寄保護只保留於本次工作階段，重新整理不代表可以安全重寄。' : ticket.channel === 'Email' ? '本次操作未提交郵件或被明確拒絕。請確認後端工單／寄件狀態、設定及輸入後再操作；內容仍保留。' : '最終回覆未能儲存，請稍後再試；編輯內容仍保留。' }))
     } finally {
       inFlight.current.delete(id)
       setBusy((current) => ({ ...current, [id]: false }))
@@ -90,11 +95,17 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
               <details className="analysis-disclosure"><summary>AI 摘要：{hasAnalysis(ticket) ? ticket.aiSummary : '尚未取得，人工處理不需等待'}</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>
               <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />
             </div>
-            <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} onChange={setDraft} note={notes[ticket.id] || ''} onNoteChange={(value) => setNotes((current) => ({ ...current, [ticket.id]: value }))} tab={tabs[ticket.id] || 'reply'} onTabChange={(value) => setTabs((current) => ({ ...current, [ticket.id]: value }))} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
+            <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} note={notes[ticket.id] || ''} onNoteChange={(value) => setNotes((current) => ({ ...current, [ticket.id]: value }))} tab={tabs[ticket.id] || 'reply'} onTabChange={(value) => setTabs((current) => ({ ...current, [ticket.id]: value }))} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
+            {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
           </div>
         </div>
       </div>
-      <HumanReviewAction ticket={ticket} draft={draft} isBusy={Boolean(busy[ticket.id])} error={errors[ticket.id] || ''} onSubmit={() => void submit()} onReview={review} />
+      <HumanReviewAction ticket={ticket} draft={draft} isBusy={Boolean(busy[ticket.id])} sendUncertain={Boolean(uncertain[ticket.id])} onConfirmUnsent={() => {
+        if (window.confirm('只有人工確認郵件未寄出，且後端沒有提交紀錄，才可解除本次工作階段的重寄暫停。若仍不確定請取消；系統並未自動驗證寄件匣。')) {
+          setUncertain((current) => ({ ...current, [ticket.id]: false }))
+          setErrors((current) => ({ ...current, [ticket.id]: '' }))
+        }
+      }} error={errors[ticket.id] || ''} onSubmit={() => void submit()} onReview={review} />
     </section> : <section className="agent-workspace-empty" role={loadError ? 'alert' : 'status'}><Inbox size={30} /><h1>{isLoading ? '正在載入工單' : loadError ? '無法載入工單' : '目前沒有工單'}</h1><p>{isLoading ? '正在取得工單與已連結知識。' : loadError || '建立第一張工單，開始客服處理流程。'}</p>{loadError && <button className="button secondary" onClick={onRetry}>重新載入</button>}</section>}
   </main>
 }

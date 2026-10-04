@@ -1,0 +1,612 @@
+{
+  "canonical_source_sha256": "5c430d186e5e21f1a4ddf577d9fea33f8f12649a38a85bf5f23fc117041a8adb",
+  "company": "NovaShop",
+  "corpus_version": "1.0.0",
+  "document_count": 6,
+  "documents": [
+    {
+      "document_key": "payment_policy",
+      "document_type": "policy",
+      "file_sha256": "850b33ac44e13feb31906c2bc305aa35fdca00836ee0783af3807bcf2f7f6e19",
+      "filename": "payment_policy.pdf",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | payment_policy | 1.0.0\np. 1\nNovaShop 付款政策\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-PAY-001] 付款失敗排查 SOP\nSection: kb-pay-001 | Category: Payment\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n處理付款失敗時，先請客戶確認使用的付款方式仍有效，並確認輸入的付款資訊沒有明顯錯誤。若付款剛\n失敗，可稍後再嘗試一次，但不要要求客戶在短時間內反覆提交付款。若問題持續，應記錄付款時間、付\n款方式及畫面顯示的錯誤訊息，再交由付款系統支援人員進一步確認。在原因尚未確認前，不得向客戶保\n證付款一定會成功，也不得自行承諾特定修復時間。\n[KB-PAY-002] 付款驗證與安全資訊蒐集\nSection: kb-pay-002 | Category: Payment\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於付款被要求額外驗證、驗證未完成，或客服需要確認交易身分的情況。客服人員應先核對付款時間、\n訂單識別資訊、付款方式類型與畫面錯誤訊息，並引導客戶依付款頁面或發卡機構提供的正式流程完成驗\n證。不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證祕密；如需辨識\n卡片，只能使用系統允許的非敏感資訊。若驗證狀態不明、反覆失敗或疑似由付款服務商阻擋，應保留必\n要紀錄並轉交付款支援人員，不得自行宣稱交易已通過驗證。\n[KB-PAY-003] 重複扣款確認與處理\nSection: kb-pay-003 | Category: Payment\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶看到同一筆訂單出現兩筆以上相同或相近金額的扣款。客服人員應核對訂單編號、交易日期、\n金額及付款狀態，先區分實際入帳、授權保留與重複訂單。可告知客戶部分授權保留可能由發卡機構稍後\n解除，但不得保證解除時間或直接判定一定是重複扣款。不得索取完整卡號或安全碼。若確認有多筆實際\n入帳，或狀態在付款服務商的正常處理期間後仍不明，應將交易識別資訊交由付款支援人員調查並依退款\n流程處理。\n",
+          "text_sha256": "018c6b63d1454430b78fb0f6b92b616252076e5743c7c89fad54c1c2b53689d4"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | payment_policy | 1.0.0\np. 2\n[KB-PAY-004] 付款處理中狀態說明\nSection: kb-pay-004 | Category: Payment\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於付款畫面顯示處理中、待確認或 pending，且訂單尚未明確成功或失敗的情況。客服人員應先確認\n交易建立時間與目前狀態，提醒客戶暫勿重複付款，以免產生多筆授權或訂單。處理時間可能因付款方式\n與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。若狀態超過付款服務商公布\n的正常處理期間、訂單狀態互相矛盾，或客戶已看到實際入帳，應記錄交易資訊並轉交付款支援人員確認。\n[KB-PAY-005] 不支援的付款方式處理\nSection: kb-pay-005 | Category: Payment\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶選擇的卡別、電子錢包、幣別或付款管道不在目前支援範圍。客服人員應依客戶所在地區與結\n帳頁實際顯示，說明目前可使用的付款選項，並建議改用其中一種方式。不得臆測未顯示的付款方式即將\n支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。若結帳頁應有的付款方式未顯示，或支援\n範圍與正式文件不一致，應蒐集地區、幣別與畫面資訊後轉交付款支援人員。\n",
+          "text_sha256": "920e5984830ab0a8c92186a3e350bd967cec0da071760d88f415c3db24fe16b7"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "core",
+          "body_end_offset": 417,
+          "body_start_offset": 253,
+          "canonical_content_sha256": "61e44633ba673063e3a2a0f28c1a6a1e3e1e3db1220fce705f80db7b2d3a36f4",
+          "category": "Payment",
+          "extracted_body_sha256": "b1e7560beb69e1ec50625eeb23376be476d1c5d30ad954fa47020cd5a60102de",
+          "knowledge_id": "KB-PAY-001",
+          "normalized_content_sha256": "61e44633ba673063e3a2a0f28c1a6a1e3e1e3db1220fce705f80db7b2d3a36f4",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-pay-001",
+          "title": "付款失敗排查 SOP"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 727,
+          "body_start_offset": 509,
+          "canonical_content_sha256": "8976ec13b78c6c2d92c4eb2439950fd61a0b1e8692755132a5c8eddd4d0b9872",
+          "category": "Payment",
+          "extracted_body_sha256": "6490b6216d975dbab9e19326aa98c8e7b95697eecee95ade3887c44d67d090e4",
+          "knowledge_id": "KB-PAY-002",
+          "normalized_content_sha256": "8976ec13b78c6c2d92c4eb2439950fd61a0b1e8692755132a5c8eddd4d0b9872",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-pay-002",
+          "title": "付款驗證與安全資訊蒐集"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 1010,
+          "body_start_offset": 817,
+          "canonical_content_sha256": "4d56781835e8ddfb60d8c830f59baaa3710290dc326c4d067fc99f9550b39b41",
+          "category": "Payment",
+          "extracted_body_sha256": "ffbb61121c81fd09925ff22b55430e9c226ba51069fb66431e7ee62a091779de",
+          "knowledge_id": "KB-PAY-003",
+          "normalized_content_sha256": "4d56781835e8ddfb60d8c830f59baaa3710290dc326c4d067fc99f9550b39b41",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-pay-003",
+          "title": "重複扣款確認與處理"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 320,
+          "body_start_offset": 128,
+          "canonical_content_sha256": "86751a0efa8e9b847bc98b6079df8dab441105fba0ba7b3b2ad11bc4f8829225",
+          "category": "Payment",
+          "extracted_body_sha256": "a28134c91bc0098b54d82ff90f11772405d6d9033d80c5b4292e236af4f4e594",
+          "knowledge_id": "KB-PAY-004",
+          "normalized_content_sha256": "dcb29accb26b10c6e5de8f29047df993672066c6a95921c935e9221fbf4bb42f",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-pay-004",
+          "title": "付款處理中狀態說明"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 586,
+          "body_start_offset": 411,
+          "canonical_content_sha256": "8701ddc018994029476681e7e9bdb06d1d7fc3b34e1a34951f7e06de6eb19eb1",
+          "category": "Payment",
+          "extracted_body_sha256": "a6e71cf4182d5f22e22d9a87f1ef13786a2096f3d225e8f490d3b5764e194f68",
+          "knowledge_id": "KB-PAY-005",
+          "normalized_content_sha256": "8701ddc018994029476681e7e9bdb06d1d7fc3b34e1a34951f7e06de6eb19eb1",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-pay-005",
+          "title": "不支援的付款方式處理"
+        }
+      ],
+      "title": "NovaShop 付款政策",
+      "version": "1.0.0"
+    },
+    {
+      "document_key": "refund_policy",
+      "document_type": "policy",
+      "file_sha256": "606a02ecd3e76360993550889dae99eacbe21728f519e9216c13f343af451a31",
+      "filename": "refund_policy.pdf",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | refund_policy | 1.0.0\np. 1\nNovaShop 退款政策\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-REF-001] 退款申請處理原則\nSection: kb-ref-001 | Category: Refund\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n退款申請需先確認訂單編號、商品問題描述與原付款方式。商品若有損壞、缺件或收到錯誤商品，可提交\n退款申請，但退款資格必須經客服人工確認，不得在審核完成前向客戶保證退款一定核准。如需確認商品\n問題，可請客戶提供必要的問題說明或照片。不得要求客戶提供完整信用卡號或安全碼。退款核准後，款\n項退回原付款方式。退款核准後的處理時間通常為 5 至 10 個工作天。若目前資訊不足以判斷退款資格，\n應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處理時間。\n[KB-REF-002] 退款處理時間查詢\nSection: kb-ref-002 | Category: Refund\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於退款已核准或系統顯示已處理，但客戶尚未在原付款方式看到款項。客服人員應確認退款核准日、\n處理日、金額與原付款方式，並依正式政策說明付款服務商可能需要的處理時間。不得保證特定入帳日期\n；銀行、卡組織與付款方式可能有不同的顯示或結算時間。若已超過正式說明的最長處理期間、退款狀態\n不一致或金額錯誤，應附上退款識別資訊轉交付款支援人員。\n[KB-REF-003] 部分退款說明與核對\nSection: kb-ref-003 | Category: Refund\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於訂單只有部分品項、數量、費用或折扣符合退款條件，或客戶收到的退款少於原訂單總額。客服人\n員應核對核准品項、退款計算基礎、折扣、稅費與不可退項目，並以系統核准紀錄說明實際退款範圍。不\n得假設運費、手續費或所有附加費一定可退，也不得在未審核前自行承諾補足差額。若計算紀錄不完整、\n核准金額與政策不一致，或客戶對退款範圍提出異議，應轉交退款審核人員複核。\n",
+          "text_sha256": "bf4c24128bd1016a11a315ad99091c5b832f6287d306a317cbc4caeffa9c05a0"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | refund_policy | 1.0.0\np. 2\n[KB-REF-004] 退款申請未通過的說明\nSection: kb-ref-004 | Category: Refund\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於退款申請已完成審核但未獲核准，且客戶需要了解原因或可用的下一步。客服人員應依實際審核紀\n錄與現行政策說明未通過的條件，並確認是否存在補充資料或正式申覆流程。不得自行改寫審核原因、保\n證申覆成功，或在沒有授權時推翻既有決定。若紀錄缺少明確依據、政策適用有疑義，或客戶提供新的相\n關證明，應轉交退款審核人員重新確認。\n",
+          "text_sha256": "4dcb8d800b6cdab510c03ee74151236c98bc707e0bd45202b833e7347c57cc65"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "core",
+          "body_end_offset": 474,
+          "body_start_offset": 249,
+          "canonical_content_sha256": "47a8a85d1495abdb5d0b2410a2a7fd48b4acce934fff696475ed7e5ce250e06a",
+          "category": "Refund",
+          "extracted_body_sha256": "366e800bcd3a0ef4ab384c039b7990a8a0ed44756dc17db9449ebdeaffdfefcf",
+          "knowledge_id": "KB-REF-001",
+          "normalized_content_sha256": "2428b61ae6da8412b3c90c4f2c2913723a02ba094fdfba67f40a21e18360aeae",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ref-001",
+          "title": "退款申請處理原則"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 730,
+          "body_start_offset": 562,
+          "canonical_content_sha256": "6b61a4b309949c8f62250dac5bef7013ddebb7703d11549d7f9eac65fb75810c",
+          "category": "Refund",
+          "extracted_body_sha256": "aa8030022e36f5989c00c83101dbf46d9fe7636ada6975d86367d5e5d901bfe1",
+          "knowledge_id": "KB-REF-002",
+          "normalized_content_sha256": "6b61a4b309949c8f62250dac5bef7013ddebb7703d11549d7f9eac65fb75810c",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ref-002",
+          "title": "退款處理時間查詢"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 996,
+          "body_start_offset": 819,
+          "canonical_content_sha256": "724f285d6413d33357a73a8aa03d0b0d1d179078d5b8e4a41f78fdfcb7f705b3",
+          "category": "Refund",
+          "extracted_body_sha256": "cfb828c8a3bcbdfb4f684a3af9ab3382f2c9533c4ee15019ac2b75d64977d80a",
+          "knowledge_id": "KB-REF-003",
+          "normalized_content_sha256": "724f285d6413d33357a73a8aa03d0b0d1d179078d5b8e4a41f78fdfcb7f705b3",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ref-003",
+          "title": "部分退款說明與核對"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 286,
+          "body_start_offset": 127,
+          "canonical_content_sha256": "21ad76b3e6973d67adc6501ad13640379c2874aca610e476bf1fbe9c89b1e73f",
+          "category": "Refund",
+          "extracted_body_sha256": "d50a424948f189b15d8a50ae3ffb5a96edb23ea48faaea397b724f68d7c1da45",
+          "knowledge_id": "KB-REF-004",
+          "normalized_content_sha256": "21ad76b3e6973d67adc6501ad13640379c2874aca610e476bf1fbe9c89b1e73f",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ref-004",
+          "title": "退款申請未通過的說明"
+        }
+      ],
+      "title": "NovaShop 退款政策",
+      "version": "1.0.0"
+    },
+    {
+      "document_key": "shipping_policy",
+      "document_type": "policy",
+      "file_sha256": "b9975ad6496fff7e157fb9c33b98a11f3128a46786bd05081d90d3496fb6ec84",
+      "filename": "shipping_policy.pdf",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | shipping_policy | 1.0.0\np. 1\nNovaShop 訂單與配送政策\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-ORD-001] 訂單配送查詢流程\nSection: kb-ord-001 | Category: Order & Delivery\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶詢問訂單是否成立、目前處理階段或最新物流狀態。客服人員應以訂單編號查核付款、備貨、\n出貨與物流追蹤資訊，並向客戶說明系統中最新可確認的狀態。預計出貨或送達時間可能因庫存與物流更\n新而變動，不得把預估日期當成保證。若訂單狀態長時間未更新、系統與物流資訊矛盾，或已超過預計送\n達日期，應依情況轉交訂單或物流支援人員。\n[KB-ORD-002] 配送延遲處理\nSection: kb-ord-002 | Category: Order & Delivery\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於訂單已出貨，但追蹤資訊顯示延誤、停留在同一節點或超過預計送達日期。客服人員應確認最新物\n流事件、承運商公告與地址是否完整，並依承運商規定的查詢時間建立物流調查。不得在承運商確認前承\n諾新的送達日期、補償或重新寄送。若追蹤長時間沒有更新、配送影響有時效性的訂單，或承運商確認異\n常，應將案件升級給物流支援人員處理。\n[KB-ORD-003] 配送地址錯誤或變更\nSection: kb-ord-003 | Category: Order & Delivery\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶在下單後發現收件地址錯誤，或希望變更配送地址。客服人員應先確認訂單是否尚未出貨；未\n出貨訂單可依正式流程評估變更，已交付承運商的訂單則需確認是否支援攔截或改址。不得承諾地址一定\n能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。若系統無法修改、包裹已在配送中或\n涉及身分與詐騙風險，應停止自行變更並轉交訂單或物流支援人員。\n",
+          "text_sha256": "0c0d6f002e49a5e7e744b9e758406be9c352634930ddcd25f73b9a7ab432df71"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | shipping_policy | 1.0.0\np. 2\n[KB-ORD-004] 包裹顯示送達但未收到\nSection: kb-ord-004 | Category: Order & Delivery\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於物流狀態顯示已送達，但客戶表示未收到包裹。可請客戶確認收件地址、管理室、家人代收與承運\n商留下的送達資訊；客服人員應核對簽收或投遞紀錄並依規定建立查件。不得要求客戶自行接觸陌生收件\n人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。若完成基本確認仍未找到、簽收資訊可疑或有\n高價商品風險，應立即轉交物流調查流程。\n",
+          "text_sha256": "1385dd92b6b31d0e7a02ce452c5443cb3cf19c794cfe8f8b365044b854535e06"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "core",
+          "body_end_offset": 425,
+          "body_start_offset": 264,
+          "canonical_content_sha256": "7ef9ef0419a281db452846c0e756940746e4034cf39f4ec7e339cda11086b071",
+          "category": "Order & Delivery",
+          "extracted_body_sha256": "9cc7c9a0553138207708f6c28352990960a4b0014dd521517755c545633cec0c",
+          "knowledge_id": "KB-ORD-001",
+          "normalized_content_sha256": "7ef9ef0419a281db452846c0e756940746e4034cf39f4ec7e339cda11086b071",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ord-001",
+          "title": "訂單配送查詢流程"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 680,
+          "body_start_offset": 521,
+          "canonical_content_sha256": "dfce6b476f4fd1e81fc2bce45196c327ef4678f2de3f20771828e6eb4b01493b",
+          "category": "Order & Delivery",
+          "extracted_body_sha256": "7abbafd637e549479a4b17a20ae612f7523f01519698b410b730e57494220e04",
+          "knowledge_id": "KB-ORD-002",
+          "normalized_content_sha256": "dfce6b476f4fd1e81fc2bce45196c327ef4678f2de3f20771828e6eb4b01493b",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ord-002",
+          "title": "配送延遲處理"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 950,
+          "body_start_offset": 779,
+          "canonical_content_sha256": "61a7886c031be86b48ac5a7801f3e2957234fe04f70829ae577dcc475b426457",
+          "category": "Order & Delivery",
+          "extracted_body_sha256": "639c6222d1ccdfddfd6bd9549727bd2eafe6102697547f2b58140e0934426754",
+          "knowledge_id": "KB-ORD-003",
+          "normalized_content_sha256": "61a7886c031be86b48ac5a7801f3e2957234fe04f70829ae577dcc475b426457",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ord-003",
+          "title": "配送地址錯誤或變更"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 299,
+          "body_start_offset": 139,
+          "canonical_content_sha256": "944613e504666556ae3cb2797842a9314daca59ce53d526c640fb4344e5081d0",
+          "category": "Order & Delivery",
+          "extracted_body_sha256": "7c92f2db9ddbd6601a63e8621df231b021f88e2bfe82f147f6e7c1dbc498ba1e",
+          "knowledge_id": "KB-ORD-004",
+          "normalized_content_sha256": "944613e504666556ae3cb2797842a9314daca59ce53d526c640fb4344e5081d0",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-ord-004",
+          "title": "包裹顯示送達但未收到"
+        }
+      ],
+      "title": "NovaShop 訂單與配送政策",
+      "version": "1.0.0"
+    },
+    {
+      "document_key": "account_security_policy",
+      "document_type": "policy",
+      "file_sha256": "14c8df8e1d3fac54ff4d40fd504cd2c7412d59fad88edde7a0c667c56f8638ca",
+      "filename": "account_security_policy.pdf",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | account_security_policy | 1.0.0\np. 1\nNovaShop 帳號與安全政策\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-ACC-001] 帳號登入與密碼重設\nSection: kb-acc-001 | Category: Account\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n處理登入或密碼問題時，先確認客戶使用的是帳號所登記的登入信箱。若客戶忘記密碼，應引導使用忘記\n密碼流程重新設定。若未收到密碼重設郵件，請先檢查垃圾郵件匣或促銷郵件分類，並確認輸入的登入信\n箱是否正確。若客戶已完成密碼重設但仍出現 invalid credentials 或無法登入，不要持續要求客戶重複重\n設密碼，應進一步依帳號狀態與驗證方式排查。不得要求客戶提供目前密碼或任何驗證碼。\n[KB-ACC-002] 帳號鎖定與企業登入排查\nSection: kb-acc-002 | Category: Account\n適用範圍提醒 / 歷史相容：帳號鎖定排查可用；企業 SSO 段落僅保留歷史案例相容性，不表示 NovaShop 已提供企業登入。\n適用於多次登入失敗後疑似暫時鎖定，或完成密碼重設後仍無法登入的情況。客服人員應確認登入信箱、\n帳號狀態與目前驗證方式；若企業帳號使用 SSO，應引導客戶使用組織指定的 SSO 入口，因一般密碼重\n設不一定會改變企業登入憑證。不得要求密碼、驗證碼或宣稱帳號已解鎖。若等待安全鎖定期間後仍失敗、\n帳號狀態異常，或無法判斷 SSO 設定，應將帳號識別資訊與錯誤訊息轉交帳號支援人員。\n[KB-ACC-003] 變更帳號登入信箱\nSection: kb-acc-003 | Category: Account\n適用範圍提醒 / 歷史相容：登入信箱變更的驗證限制可用；組織管理員與 SSO 情境不代表 NovaShop 已提供相關能力。\n適用於客戶要更新帳號的登入或聯絡信箱。客服人員應先說明可用的自助變更流程，並依現行身分驗證程\n序確認請求者有權管理該帳號。不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件；企業管\n理帳號可能需由組織管理員處理。若原信箱已無法存取、帳號使用 SSO，或自助流程不可用，應依帳號恢\n復程序轉交專責人員，且在驗證完成前不得直接變更信箱。\n",
+          "text_sha256": "27e97cb0e157735ef94bc15766d333ae0a03715c532ecc2a4b44ea49387ba678"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | account_security_policy | 1.0.0\np. 2\n[KB-ACC-004] 雙因素驗證問題處理\nSection: kb-acc-004 | Category: Account\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶收不到雙因素驗證碼、驗證器代碼無效，或更換裝置後無法完成登入。客服人員應先確認裝置\n時間是否正確、使用的驗證方式與已核准的備援方式，並引導客戶使用官方恢復流程。不得要求客戶提供\n一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。若所有核准方式皆不可用、帳號疑似遭\n接管或恢復流程失敗，應暫停一般排查並轉交帳號安全人員。\n[KB-ACC-005] 可疑登入活動與帳號安全\nSection: kb-acc-005 | Category: Account\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶回報不認識的登入、裝置、地點、密碼變更通知或其他疑似未授權活動。可立即建議客戶從可\n信裝置更新密碼、檢查已登入工作階段並啟用雙因素驗證；客服人員應依內部程序標記安全事件並保留時\n間與通知內容。不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。若客戶已失\n去存取權、發現資料或付款異常，或可疑活動持續，應優先轉交帳號安全團隊。\n",
+          "text_sha256": "3a4f89508d78a0a1c7ee63ce833ee7800b751689c367993653494da1604128ce"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "core",
+          "body_end_offset": 457,
+          "body_start_offset": 264,
+          "canonical_content_sha256": "69e0977ebf9bf2eeb4b270ab8ca33d62ba1174c8d4689754f0d249a09526e84e",
+          "category": "Account",
+          "extracted_body_sha256": "02dfeedd4ef9a2e851dee9d0c75a55391836cd811e6a7d08745d76e723121c5c",
+          "knowledge_id": "KB-ACC-001",
+          "normalized_content_sha256": "53321d80abf397c5beae493ab1f0de660756dba06ea93f39316d46e260671798",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-acc-001",
+          "title": "帳號登入與密碼重設"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 776,
+          "body_start_offset": 588,
+          "canonical_content_sha256": "8f587237d61b2bda031f7e64a2e42a52853d8bf29117bf39333495bfc8dae898",
+          "category": "Account",
+          "extracted_body_sha256": "6935bb0a5e0000381d45d493ced7661cf7f852195d521893f2195351e55274ec",
+          "knowledge_id": "KB-ACC-002",
+          "normalized_content_sha256": "a971ff88982d3abdbdc13c898a83454501086dcbd82c9505067bd4aa99849a9f",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "帳號鎖定排查可用；企業 SSO 段落僅保留歷史案例相容性，不表示 NovaShop 已提供企業登入。",
+          "section_key": "kb-acc-002",
+          "title": "帳號鎖定與企業登入排查"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 1071,
+          "body_start_offset": 902,
+          "canonical_content_sha256": "c64d4b6da398d576a47594437387165f198bc918ea11859bc91b238443931436",
+          "category": "Account",
+          "extracted_body_sha256": "087ce19589a2489c0adec5194a19751e5215ad75f2f33b4e6d84963049f2c4c6",
+          "knowledge_id": "KB-ACC-003",
+          "normalized_content_sha256": "5ff5a795184fdd60f076e6d2cf4806c859db8b2f163715b9c3717f8c4dbb3e36",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "登入信箱變更的驗證限制可用；組織管理員與 SSO 情境不代表 NovaShop 已提供相關能力。",
+          "section_key": "kb-acc-003",
+          "title": "變更帳號登入信箱"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 305,
+          "body_start_offset": 137,
+          "canonical_content_sha256": "60bfce36ac99b6d73f8a7ac227f952d1e056536a110d93de03c2de705242e1a4",
+          "category": "Account",
+          "extracted_body_sha256": "223a89cabde8bbe460f5da264d08ac88f21bcd7de40a1efd697c5c758a51725c",
+          "knowledge_id": "KB-ACC-004",
+          "normalized_content_sha256": "60bfce36ac99b6d73f8a7ac227f952d1e056536a110d93de03c2de705242e1a4",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-acc-004",
+          "title": "雙因素驗證問題處理"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 573,
+          "body_start_offset": 397,
+          "canonical_content_sha256": "e9df2e34055cf2a0c19b9f4be3f6e41b383f1717a105a622c61132db05140a3e",
+          "category": "Account",
+          "extracted_body_sha256": "78d5f5f51ed9c0b12f58f7a95f8b9854b44c0ec37bc62163f5aeb5f86232d414",
+          "knowledge_id": "KB-ACC-005",
+          "normalized_content_sha256": "e9df2e34055cf2a0c19b9f4be3f6e41b383f1717a105a622c61132db05140a3e",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-acc-005",
+          "title": "可疑登入活動與帳號安全"
+        }
+      ],
+      "title": "NovaShop 帳號與安全政策",
+      "version": "1.0.0"
+    },
+    {
+      "document_key": "faq",
+      "document_type": "reference",
+      "file_sha256": "1e603a80d864ae0164c4c607e0c09d24f65a85979255c060b287c542310fe96e",
+      "filename": "faq.pdf",
+      "page_count": 2,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | faq | 1.0.0\np. 1\nNovaShop 客服常見問題指引\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-GEN-001] 政策資訊查詢與回覆原則\nSection: kb-gen-001 | Category: General Inquiry\n適用範圍提醒 / 歷史相容：政策版本核對原則可用；適用地區、方案與法律例外須另確認，不代表已提供該能力。\n適用於客戶詢問使用條款、服務政策、作業規則或其他需要引用正式規範的問題。客服人員應先釐清適用\n的產品、方案、地區與政策版本，再以目前已發布的內容回覆並提供可確認的下一步。不得把內部草案、\n過期文件或個人解讀當成正式政策，也應避免承諾尚未核准的例外或完成時間。若政策互相衝突、客戶要\n求例外，或問題涉及法律解釋，應轉交政策負責人或適當專責團隊。\n[KB-GEN-002] 產品與服務資訊說明\nSection: kb-gen-002 | Category: General Inquiry\n適用範圍提醒 / 歷史相容：區分已提供與未提供能力的原則可用；原文不構成 NovaShop 產品功能清單。\n適用於客戶詢問產品用途、主要功能、使用情境或不同服務內容。客服人員應依目前公開文件確認客戶需\n求，說明相關功能與限制，並區分已提供、測試中及尚未提供的能力。不得宣稱未正式發布的功能、效果\n或整合一定可用，也不得把一般說明當成個別適用保證。若問題需要技術可行性評估、特殊整合或文件沒\n有涵蓋，應轉交產品或技術顧問確認。\n[KB-GEN-003] 價格、方案與計費資訊\nSection: kb-gen-003 | Category: General Inquiry\n適用範圍提醒 / 歷史相容：為 EVAL-019 保留原方案／計費規則。NovaShop 尚未定義 Basic／Pro、訂閱價格或企業報價，不應\n用於一般 B2C 價格回答。\n適用於客戶詢問方案價格、包含功能、計費週期、用量限制或方案差異。客服人員應依客戶所在地區、幣\n別與目前公開價目說明適用方案，並提醒稅費、促銷與付款週期可能影響實際金額。不得引用過期價格、\n保證未核准折扣，或在未檢視帳單前判定客戶被錯誤計費。若涉及企業報價、合約價格、帳單爭議或公開\n資料無法涵蓋的用量，應轉交業務或帳務支援人員。\n",
+          "text_sha256": "bb1a7bb6779c353d0ab32a0afe5b01cbfe5c603eb2f7502c2c7deb807331436f"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | faq | 1.0.0\np. 2\n[KB-GEN-004] 服務地區與可用性查詢\nSection: kb-gen-004 | Category: General Inquiry\n適用範圍提醒 / 歷史相容：地區可用性核對原則可用；方案與特殊企業部署僅為歷史相容內容，未定義實際服務地區清單。\n適用於客戶詢問服務是否在特定國家、地區、語言、裝置或帳號方案中提供。客服人員應依正式可用性清\n單確認地區、平台與方案限制，並說明可能需要的基本條件。不得以未公告的開放計畫承諾上線日期，也\n不得建議客戶規避地區、法規或帳號限制。若公開清單與產品畫面不一致、企業客戶需要特殊部署，或可\n用性涉及法規限制，應轉交產品營運或專責團隊確認。\n",
+          "text_sha256": "7b4a3b6fdca8650fc44fbc485e46cc8a4b5a24d849c403ccdecd62f4d46a0503"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 453,
+          "body_start_offset": 282,
+          "canonical_content_sha256": "c74ceee2f555892c70892f3a2e0e0b073d7746ea9701e70bfa74e30e45caca2f",
+          "category": "General Inquiry",
+          "extracted_body_sha256": "b26889ad77359028db7b00ab26d5e392c0ad9cfa75ec30f5b8d6a07131ef8dd6",
+          "knowledge_id": "KB-GEN-001",
+          "normalized_content_sha256": "c74ceee2f555892c70892f3a2e0e0b073d7746ea9701e70bfa74e30e45caca2f",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "政策版本核對原則可用；適用地區、方案與法律例外須另確認，不代表已提供該能力。",
+          "section_key": "kb-gen-001",
+          "title": "政策資訊查詢與回覆原則"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 737,
+          "body_start_offset": 579,
+          "canonical_content_sha256": "744819d23beed86ad23a26c4539245b457c00d979f59fd30a1f416438e82c4de",
+          "category": "General Inquiry",
+          "extracted_body_sha256": "c1c28cf011ed3d5b1e4e73a1f96ce9e9715b388104784c015ab66c5678b39eb1",
+          "knowledge_id": "KB-GEN-002",
+          "normalized_content_sha256": "744819d23beed86ad23a26c4539245b457c00d979f59fd30a1f416438e82c4de",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "區分已提供與未提供能力的原則可用；原文不構成 NovaShop 產品功能清單。",
+          "section_key": "kb-gen-002",
+          "title": "產品與服務資訊說明"
+        },
+        {
+          "applicability": "legacy_evaluation_only",
+          "body_end_offset": 1062,
+          "body_start_offset": 898,
+          "canonical_content_sha256": "829eac69ac89e969e8050d84f58cc161e387c57df7c39ba4875063ba5ddc4213",
+          "category": "General Inquiry",
+          "extracted_body_sha256": "3f7412e5ffbe4fa1c12c7deff429e6e79eacd9e27617121209536990639ce8cb",
+          "knowledge_id": "KB-GEN-003",
+          "normalized_content_sha256": "829eac69ac89e969e8050d84f58cc161e387c57df7c39ba4875063ba5ddc4213",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "為 EVAL-019 保留原方案／計費規則。NovaShop 尚未定義 Basic／Pro、訂閱價格或企業報價，不應用於一般 B2C 價格回答。",
+          "section_key": "kb-gen-003",
+          "title": "價格、方案與計費資訊"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 322,
+          "body_start_offset": 157,
+          "canonical_content_sha256": "cb9c9d94243e7bdc5d25b5e428645f89bfafd2558eab3ae2e50af007846ad406",
+          "category": "General Inquiry",
+          "extracted_body_sha256": "29b19a73ffdbd43f2bfc509309d9d08671f8f2674b7491a2ef8096e32bd8bed4",
+          "knowledge_id": "KB-GEN-004",
+          "normalized_content_sha256": "cb9c9d94243e7bdc5d25b5e428645f89bfafd2558eab3ae2e50af007846ad406",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "地區可用性核對原則可用；方案與特殊企業部署僅為歷史相容內容，未定義實際服務地區清單。",
+          "section_key": "kb-gen-004",
+          "title": "服務地區與可用性查詢"
+        }
+      ],
+      "title": "NovaShop 客服常見問題指引",
+      "version": "1.0.0"
+    },
+    {
+      "document_key": "customer_service_sop",
+      "document_type": "sop",
+      "file_sha256": "f72ff794c1cb4b99ec562093f39e7e9afeda3cba4e70bc504dc3c0e4326e1362",
+      "filename": "customer_service_sop.pdf",
+      "page_count": 3,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "NovaShop | customer_service_sop | 1.0.0\np. 1\nNovaShop 客服處理標準作業程序\n版本 1.0.0 · 合成展示參考文件 · 非真實企業核准政策\n供客服人工核對政策與條件。正文逐字沿用既有知識種子；不代表系統已執行查詢、退款、調查或轉交。歷史相容段落必須確認適\n用範圍，不可據此宣稱未證實的產品能力。\n[KB-TEC-001] 功能無法正常使用排查\nSection: kb-tec-001 | Category: Technical\n適用範圍提醒 / 歷史相容：保留功能排查與權限／方案限制的安全原則，不宣稱 NovaShop 已存在特定方案或權限功能。\n適用於應用程式可正常開啟與登入，但特定按鈕、頁面流程或功能沒有預期反應。客服人員應確認功能名\n稱、操作步驟、發生時間、帳號權限、裝置與版本，並請客戶在不會遺失資料的前提下重新整理或重新登\n入。不得將功能限制、權限不足或方案差異直接判定為系統故障，也不要要求客戶反覆執行可能產生重複\n資料的操作。若問題可穩定重現、影響多位使用者或基本排查無效，應附上重現步驟與非敏感錯誤資訊轉\n交技術支援。\n[KB-TEC-002] 應用程式無法開啟或啟動\nSection: kb-tec-002 | Category: Technical\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於 App 點擊後無反應、啟動畫面停住、立即閃退或無法完成初始化。客服人員應確認作業系統、\nApp 版本、可用儲存空間與錯誤畫面，並依序建議完全關閉後重開、重新啟動裝置及更新至支援版本。除\n非已有資料同步或備份確認，不應直接要求移除 App 或清除本機資料，以免造成未同步內容遺失。若最\n新版仍無法啟動、同版本有多位客戶受影響或出現持續閃退，應蒐集發生時間與裝置資訊後升級技術團隊。\n[KB-TEC-003] 登入頁面與網站錯誤排查\nSection: kb-tec-003 | Category: Technical\n適用範圍提醒 / 歷史相容：網站故障與登入憑證問題的區分可用；SSO 文字只保留既有規則，不宣稱有企業登入。\n適用於登入頁面無法載入、按鈕無反應、出現 4xx／5xx 或導向錯誤，但不是密碼、鎖定或 SSO 憑證問題。\n客服人員應記錄網址、錯誤碼、發生時間與瀏覽器版本，並可建議重新整理、使用無痕視窗或暫停可能干\n擾頁面的擴充功能。不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。若多個網路或瀏覽器均失\n敗、錯誤持續，或有多位客戶同時回報，應保留非敏感重現資料並轉交網站維運團隊。\n",
+          "text_sha256": "85c3e1f22db3339203cc6730b441512c2028a0be8b10cf949f5b8cef0829cf69"
+        },
+        {
+          "page_number": 2,
+          "text": "NovaShop | customer_service_sop | 1.0.0\np. 2\n[KB-TEC-004] 網路連線與服務中斷排查\nSection: kb-tec-004 | Category: Technical\n適用範圍提醒 / 歷史相容：連線與不中斷必要安全防護的原則可用；企業網路情境為條件式背景，不宣稱企業部署。\n適用於應用程式顯示離線、連線逾時、請求反覆失敗，或更換網路後行為不同。客服人員應先確認服務公\n告，再請客戶檢查網路是否可用，並在可行時比較另一個可信網路或關閉會攔截連線的 VPN／Proxy。不\n得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。若多個網路皆無\n法連線、疑似區域性中斷或服務狀態異常，應記錄時間、地區與錯誤訊息後升級技術維運。\n[KB-TEC-005] 瀏覽器與裝置相容性確認\nSection: kb-tec-005 | Category: Technical\n適用範圍提醒 / 歷史相容：瀏覽器相容性確認可用；本文件沒有支援版本清單，不可由此推定特定版本必定受支援。\n適用於功能只在特定瀏覽器、作業系統、裝置型號或舊版本上異常。客服人員應比對正式支援清單與最低\n版本，確認瀏覽器更新、JavaScript／Cookie 等必要設定，並可使用另一個受支援環境交叉確認。不得承\n諾未列入支援範圍的環境一定可正常使用，也不應要求客戶停用企業必要的安全政策。若受支援環境仍可\n重現，或相容性文件與實際行為不一致，應附上環境版本與重現步驟轉交技術支援。\n[KB-OTH-001] 非支援範圍請求處理\nSection: kb-oth-001 | Category: Other\n核心客服規則：保留既有政策；並非即時業務查詢結果。\n適用於客戶要求的產品、操作或服務明確不在目前客服與產品支援範圍。客服人員應先確認需求沒有被其\n他正式功能或支援流程涵蓋，再清楚說明目前能提供與不能提供的協助。不得為結束案件而虛構替代方案、\n承諾未提供的功能，或引導使用未核准的第三方服務。若需求可能屬於產品回饋、合作機會或其他團隊職\n責，應記錄原始需求並轉交適當窗口；否則提供可用的公開資訊後結束處理。\n[KB-OTH-002] 法律、法規與正式文件詢問\nSection: kb-oth-002 | Category: Other\n適用範圍提醒 / 歷史相容：內部客服面對正式法律／監管請求的處理約束，不應將內部程序全部轉成客戶操作指示。\n適用於客戶要求法律意見、監管解釋、訴訟回應、正式證明或主管機關相關資訊。客服人員可提供已核准\n公開文件與正式聯絡管道，並完整記錄請求者、組織、期限及文件範圍。一般客服不得提供法律判斷、承\n認責任、修改正式文件，或揭露未授權的客戶與公司資訊。收到法律函件、主管機關要求、保存通知或有\n明確期限的請求時，應停止自行回覆並立即轉交法務或合規團隊。\n",
+          "text_sha256": "5ee297965b81f16438e48a6b2e6c042b3ead4d77aeaf2e5357f0a50ffd3f79b1"
+        },
+        {
+          "page_number": 3,
+          "text": "NovaShop | customer_service_sop | 1.0.0\np. 3\n[KB-OTH-003] 人工升級與跨團隊轉交指引\nSection: kb-oth-003 | Category: Other\n適用範圍提醒 / 歷史相容：跨團隊轉交是知識中的人工處理規則，不表示目前軟體已實作正式升級、派工或稽核系統。\n適用於既有知識不足、問題跨越多個領域、風險較高，或客服權限無法完成處理的情況。客服人員應整理\n客戶目標、已完成步驟、關鍵時間、非敏感錯誤資訊與仍待確認事項，再選擇最適合的負責團隊。不得把\n升級描述為問題已解決，也不得承諾回覆時間或處理結果，除非有正式服務標準可依據。若涉及帳號安全、\n敏感資料、法律要求、重大付款或多位客戶受影響，應依相應高風險流程優先升級並保留處理紀錄。\n",
+          "text_sha256": "c11ed5a3d382f56ff137f9b0ae55757c4e202db00e0b1db01c090227515c27e6"
+        }
+      ],
+      "sections": [
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 496,
+          "body_start_offset": 302,
+          "canonical_content_sha256": "1e90912abf9a3eb847218d7c6074ecc2a3478b2710150c417d4dacc945f1c056",
+          "category": "Technical",
+          "extracted_body_sha256": "cb564db13ad9feb415983f3d20534a38d80c0f6960b74764f370c38307b575dd",
+          "knowledge_id": "KB-TEC-001",
+          "normalized_content_sha256": "1e90912abf9a3eb847218d7c6074ecc2a3478b2710150c417d4dacc945f1c056",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留功能排查與權限／方案限制的安全原則，不宣稱 NovaShop 已存在特定方案或權限功能。",
+          "section_key": "kb-tec-001",
+          "title": "功能無法正常使用排查"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 783,
+          "body_start_offset": 590,
+          "canonical_content_sha256": "daafd052fa6f40bb6e3265765560d88525ef9f8cf2713ac46c42bbf66a1f462c",
+          "category": "Technical",
+          "extracted_body_sha256": "8c4e32ebaf61818555b3ca8bd6d4e705ce3887c4cbbbfaaee09d471b64eb62ed",
+          "knowledge_id": "KB-TEC-002",
+          "normalized_content_sha256": "2a54a39d298bd5dbafa5a9b0c76178beeb21b2e955421b86865b4840280e321f",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-tec-002",
+          "title": "應用程式無法開啟或啟動"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 1093,
+          "body_start_offset": 906,
+          "canonical_content_sha256": "29693257a02e8c6e4ea6cb11591827bdcc384ec112779e1a86d8de8a3f82410c",
+          "category": "Technical",
+          "extracted_body_sha256": "189e07ffbd5964ef6ba815a416e73374dc215219b1bce50a0f946632b87e4791",
+          "knowledge_id": "KB-TEC-003",
+          "normalized_content_sha256": "a2fcc4b14095a3214c1a10c5ea467ac0d2c72d32996b5702065d7a29b65df991",
+          "page_end": 1,
+          "page_start": 1,
+          "scope_note": "網站故障與登入憑證問題的區分可用；SSO 文字只保留既有規則，不宣稱有企業登入。",
+          "section_key": "kb-tec-003",
+          "title": "登入頁面與網站錯誤排查"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 354,
+          "body_start_offset": 166,
+          "canonical_content_sha256": "353a891ccb6b1497b9380a7a9089bb1cbaef610765272fd02c58f3b51f0ad4ee",
+          "category": "Technical",
+          "extracted_body_sha256": "5b59beee5159eb00ebde5b7a9dc1c823080a4440ff855b495957cacde5ae97c4",
+          "knowledge_id": "KB-TEC-004",
+          "normalized_content_sha256": "475d544bf7097dd95a6e3dc301bd0249f56089f2492906a12845cb27948dcd0d",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "連線與不中斷必要安全防護的原則可用；企業網路情境為條件式背景，不宣稱企業部署。",
+          "section_key": "kb-tec-004",
+          "title": "網路連線與服務中斷排查"
+        },
+        {
+          "applicability": "mixed_legacy_context",
+          "body_end_offset": 663,
+          "body_start_offset": 476,
+          "canonical_content_sha256": "aaccfd5b42dd4f2737337108da52936db0ba1a9ae497e38c7da33cfdf8749652",
+          "category": "Technical",
+          "extracted_body_sha256": "6395bd7ed7142c5b86f1e09267156cf123608683879e5972de434ac2a55146d3",
+          "knowledge_id": "KB-TEC-005",
+          "normalized_content_sha256": "a13c0abb130fe0de98379c44845358d962a67539edb40a35a8e4cf29bde4893a",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "瀏覽器相容性確認可用；本文件沒有支援版本清單，不可由此推定特定版本必定受支援。",
+          "section_key": "kb-tec-005",
+          "title": "瀏覽器與裝置相容性確認"
+        },
+        {
+          "applicability": "core",
+          "body_end_offset": 927,
+          "body_start_offset": 751,
+          "canonical_content_sha256": "83e705617007011fa1fb861fe8ac2513d66ce8a083548b89cf49b35cff42fa35",
+          "category": "Other",
+          "extracted_body_sha256": "f518fb2c88660f12b1de0940e50c8a8724d4a7f29fb64fb4f36406c550a9930c",
+          "knowledge_id": "KB-OTH-001",
+          "normalized_content_sha256": "83e705617007011fa1fb861fe8ac2513d66ce8a083548b89cf49b35cff42fa35",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "保留既有政策；並非即時業務查詢結果。",
+          "section_key": "kb-oth-001",
+          "title": "非支援範圍請求處理"
+        },
+        {
+          "applicability": "internal_agent_only",
+          "body_end_offset": 1216,
+          "body_start_offset": 1046,
+          "canonical_content_sha256": "e0630b97a968941fa14e70ebd31526c756aa7a917c5df481be4076d105189085",
+          "category": "Other",
+          "extracted_body_sha256": "46b43e8743d1494dc83c9704609997a9f130aacd7a156f4dae453dbcc9573792",
+          "knowledge_id": "KB-OTH-002",
+          "normalized_content_sha256": "e0630b97a968941fa14e70ebd31526c756aa7a917c5df481be4076d105189085",
+          "page_end": 2,
+          "page_start": 2,
+          "scope_note": "內部客服面對正式法律／監管請求的處理約束，不應將內部程序全部轉成客戶操作指示。",
+          "section_key": "kb-oth-002",
+          "title": "法律、法規與正式文件詢問"
+        },
+        {
+          "applicability": "internal_agent_only",
+          "body_end_offset": 350,
+          "body_start_offset": 164,
+          "canonical_content_sha256": "37601fac2f2639391c2e8423c740c1f02ae853abc43aecb6154080d6ad354ba0",
+          "category": "Other",
+          "extracted_body_sha256": "119efedd3fcba9ca35f05198939059581c97f816e1aaab7d1013a386061a8de8",
+          "knowledge_id": "KB-OTH-003",
+          "normalized_content_sha256": "37601fac2f2639391c2e8423c740c1f02ae853abc43aecb6154080d6ad354ba0",
+          "page_end": 3,
+          "page_start": 3,
+          "scope_note": "跨團隊轉交是知識中的人工處理規則，不表示目前軟體已實作正式升級、派工或稽核系統。",
+          "section_key": "kb-oth-003",
+          "title": "人工升級與跨團隊轉交指引"
+        }
+      ],
+      "title": "NovaShop 客服處理標準作業程序",
+      "version": "1.0.0"
+    }
+  ],
+  "extractor": {
+    "library": "pypdf",
+    "mode": "plain",
+    "strict": true,
+    "version": "6.10.0"
+  },
+  "manifest_sha256": "e008a42b121c83dfac3a56f53b508693fb0a1f32db8d74be4c243707ec659e7d",
+  "page_count": 13,
+  "schema_version": "novashop_pdf_extraction_v1",
+  "section_count": 30,
+  "spec_sha256": "b46c9fd7eba309f24cb32fecd772975ba4fe508a187fb09d3445691d358409ce"
+}

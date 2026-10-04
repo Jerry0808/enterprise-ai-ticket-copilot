@@ -137,7 +137,18 @@ test('human edits, including clearing the editor, beat late AI updates', () => {
     const updated = { ...ticket, aiSuggestedReply: '晚到的 AI 草稿' }
     assert.equal(components.replyText(updated, replies), text)
     assert.equal(replies[ticket.id].baseline, '')
+    assert.equal(components.replyOrigin(updated, replies), 'manual')
   }
+})
+
+test('provenance follows the captured editor source, not existence of a late AI draft', () => {
+  const initial = { ...ticket, aiSuggestedReply: 'AI text' }
+  assert.equal(components.replyOrigin(initial, {}), 'ai_direct')
+  let replies = components.editReply(initial, {}, 'Edited text')
+  assert.equal(components.replyOrigin(initial, replies), 'ai_edited')
+  replies = components.editReply(initial, replies, '')
+  replies = components.editReply(initial, replies, 'Human rewrite')
+  assert.equal(components.replyOrigin(initial, replies), 'manual')
 })
 test('dirty state uses the edit-time baseline, not a late AI response', () => {
   const initial = { ...ticket, aiSuggestedReply: '原始草稿' }

@@ -1,0 +1,28 @@
+{
+  "company": "NovaShop",
+  "corpus_version": "1.0.0",
+  "effective_date": null,
+  "status": "synthetic_demo_reference_not_business_approval",
+  "documents": [
+    {"document_key": "payment_policy", "filename": "payment_policy.pdf", "title": "NovaShop 付款政策", "document_type": "policy", "kb_prefixes": ["KB-PAY-"]},
+    {"document_key": "refund_policy", "filename": "refund_policy.pdf", "title": "NovaShop 退款政策", "document_type": "policy", "kb_prefixes": ["KB-REF-"]},
+    {"document_key": "shipping_policy", "filename": "shipping_policy.pdf", "title": "NovaShop 訂單與配送政策", "document_type": "policy", "kb_prefixes": ["KB-ORD-"]},
+    {"document_key": "account_security_policy", "filename": "account_security_policy.pdf", "title": "NovaShop 帳號與安全政策", "document_type": "policy", "kb_prefixes": ["KB-ACC-"]},
+    {"document_key": "faq", "filename": "faq.pdf", "title": "NovaShop 客服常見問題指引", "document_type": "reference", "kb_prefixes": ["KB-GEN-"]},
+    {"document_key": "customer_service_sop", "filename": "customer_service_sop.pdf", "title": "NovaShop 客服處理標準作業程序", "document_type": "sop", "kb_prefixes": ["KB-TEC-", "KB-OTH-"]}
+  ],
+  "compatibility_overrides": {
+    "KB-ACC-002": {"applicability": "mixed_legacy_context", "note": "帳號鎖定排查可用；企業 SSO 段落僅保留歷史案例相容性，不表示 NovaShop 已提供企業登入。"},
+    "KB-ACC-003": {"applicability": "mixed_legacy_context", "note": "登入信箱變更的驗證限制可用；組織管理員與 SSO 情境不代表 NovaShop 已提供相關能力。"},
+    "KB-TEC-001": {"applicability": "mixed_legacy_context", "note": "保留功能排查與權限／方案限制的安全原則，不宣稱 NovaShop 已存在特定方案或權限功能。"},
+    "KB-TEC-003": {"applicability": "mixed_legacy_context", "note": "網站故障與登入憑證問題的區分可用；SSO 文字只保留既有規則，不宣稱有企業登入。"},
+    "KB-TEC-004": {"applicability": "mixed_legacy_context", "note": "連線與不中斷必要安全防護的原則可用；企業網路情境為條件式背景，不宣稱企業部署。"},
+    "KB-TEC-005": {"applicability": "mixed_legacy_context", "note": "瀏覽器相容性確認可用；本文件沒有支援版本清單，不可由此推定特定版本必定受支援。"},
+    "KB-GEN-001": {"applicability": "mixed_legacy_context", "note": "政策版本核對原則可用；適用地區、方案與法律例外須另確認，不代表已提供該能力。"},
+    "KB-GEN-002": {"applicability": "mixed_legacy_context", "note": "區分已提供與未提供能力的原則可用；原文不構成 NovaShop 產品功能清單。"},
+    "KB-GEN-003": {"applicability": "legacy_evaluation_only", "note": "為 EVAL-019 保留原方案／計費規則。NovaShop 尚未定義 Basic／Pro、訂閱價格或企業報價，不應用於一般 B2C 價格回答。"},
+    "KB-GEN-004": {"applicability": "mixed_legacy_context", "note": "地區可用性核對原則可用；方案與特殊企業部署僅為歷史相容內容，未定義實際服務地區清單。"},
+    "KB-OTH-002": {"applicability": "internal_agent_only", "note": "內部客服面對正式法律／監管請求的處理約束，不應將內部程序全部轉成客戶操作指示。"},
+    "KB-OTH-003": {"applicability": "internal_agent_only", "note": "跨團隊轉交是知識中的人工處理規則，不表示目前軟體已實作正式升級、派工或稽核系統。"}
+  }
+}

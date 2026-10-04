@@ -26,6 +26,7 @@ from services.email_outbound_service import (
     DuplicateEmailDeliveryError,
     EmailOutboundConfigurationError,
     EmailOutboundProviderError,
+    EmailSubmissionUncertainError,
     EmailPostSendPersistenceError,
     EmailTicketNotFoundError,
     InboundEmailContextMissingError,
@@ -44,6 +45,7 @@ from services.ticket_ai_workflow_service import (
     KnowledgePersistenceError,
     NoLinkedKnowledgeError,
     TicketNotFoundError,
+    ResolvedTicketAiConflict,
     analyze_and_persist_ticket,
     generate_and_persist_reply,
     get_persisted_ticket_knowledge,
@@ -218,6 +220,8 @@ def link_ticket_knowledge(
             status_code=500,
             detail="Knowledge links could not be persisted",
         ) from error
+    except ResolvedTicketAiConflict as error:
+        raise HTTPException(status_code=409, detail="Resolved Tickets cannot receive new evidence") from error
 
     return {
         "ticket_id": ticket_id,
@@ -243,6 +247,8 @@ def run_ai_analysis(
             ticket=ticket,
             analyze=analyze_ticket,
         )
+    except ResolvedTicketAiConflict as error:
+        raise HTTPException(status_code=409, detail="Resolved Tickets cannot be changed by AI") from error
     except PiiRedactionError as error:
         raise HTTPException(
             status_code=503,
@@ -369,6 +375,8 @@ def run_ai_workflow(
             retrieval_service=semantic_retrieval_service,
             generate_reply=generate_suggested_reply,
         )
+    except ResolvedTicketAiConflict as error:
+        raise HTTPException(status_code=409, detail="Resolved Tickets cannot be changed by AI") from error
     except TicketNotFoundError as error:
         raise HTTPException(
             status_code=404,
@@ -408,6 +416,7 @@ def resolve_ticket(
             session=session,
             ticket_id=ticket_id,
             final_response=request.final_response,
+            response_origin=request.response_origin,
         )
     except ResolutionTicketNotFoundError as error:
         raise HTTPException(status_code=404, detail="Ticket not found") from error
@@ -419,7 +428,7 @@ def resolve_ticket(
     except InvalidFinalResponseError as error:
         raise HTTPException(
             status_code=422,
-            detail="Final Response must not be empty",
+            detail="Final Response or response origin is invalid",
         ) from error
 
 
@@ -458,6 +467,7 @@ def send_email_and_resolve_ticket(
             session=session,
             ticket_id=ticket_id,
             final_response=request.final_response,
+            response_origin=request.response_origin,
             provider=provider,
         )
     except EmailTicketNotFoundError as error:
@@ -475,7 +485,7 @@ def send_email_and_resolve_ticket(
     except InvalidFinalResponseError as error:
         raise HTTPException(
             status_code=422,
-            detail="Final Response must not be empty",
+            detail="Final Response or response origin is invalid",
         ) from error
     except (
         EmailOutboundConfigurationError,
@@ -483,16 +493,18 @@ def send_email_and_resolve_ticket(
     ) as error:
         raise HTTPException(
             status_code=503,
-            detail="Outbound Email is temporarily unavailable",
+            detail={"code": "email_not_submitted", "outcome": "rejected", "message": "Email was not submitted or was explicitly rejected."},
         ) from error
     except EmailPostSendPersistenceError as error:
         raise HTTPException(
             status_code=500,
-            detail=(
-                "Email submission may have succeeded, but persistence could "
-                "not be confirmed. Do not retry automatically."
-            ),
+            detail={"code": "email_persistence_uncertain", "outcome": "accepted", "message": "SMTP accepted submission but persistence is uncertain. Verify Sent mail and database state; do not retry automatically."},
         ) from error
+    except EmailSubmissionUncertainError as error:
+        raise HTTPException(status_code=503, detail={
+            "code": "email_submission_uncertain", "outcome": "uncertain",
+            "message": "SMTP acceptance is uncertain. Verify Sent mail before retrying; do not retry automatically."
+        }) from error
 
     delivery = result.delivery
     if delivery.id is None:
@@ -538,6 +550,8 @@ def run_ai_reply(
             knowledge_entries=knowledge_entries,
             generate_reply=generate_suggested_reply,
         )
+    except ResolvedTicketAiConflict as error:
+        raise HTTPException(status_code=409, detail="Resolved Tickets cannot be changed by AI") from error
     except NoLinkedKnowledgeError as error:
         raise HTTPException(
             status_code=400,

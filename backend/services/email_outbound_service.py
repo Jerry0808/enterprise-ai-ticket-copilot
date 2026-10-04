@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.message import EmailMessage as StandardEmailMessage
 from email.utils import make_msgid, parseaddr
 from pathlib import Path
-from typing import Protocol
+from typing import Literal, Protocol
 
 from dotenv import load_dotenv
 from sqlalchemy.exc import SQLAlchemyError
@@ -40,7 +40,11 @@ class EmailOutboundConfigurationError(EmailOutboundError):
 
 
 class EmailOutboundProviderError(EmailOutboundError):
-    pass
+    """Submission definitely did not occur or SMTP explicitly rejected it."""
+
+
+class EmailSubmissionUncertainError(EmailOutboundError):
+    """Acceptance may have happened but acknowledgment was not received."""
 
 
 class EmailTicketNotFoundError(EmailOutboundError):
@@ -179,20 +183,36 @@ class GmailSmtpProvider:
             email["References"] = message.references_header
         email.set_content(message.plain_text_body)
 
+        client = None
+        submitting = False
         try:
             context = ssl.create_default_context()
-            with smtplib.SMTP_SSL(
+            client = smtplib.SMTP_SSL(
                 self.host,
                 self.port,
                 context=context,
                 timeout=30,
-            ) as client:
-                client.login(self.sender_email, self.app_password)
-                refused = client.send_message(email)
+            )
+            client.login(self.sender_email, self.app_password)
+            submitting = True
+            refused = client.send_message(email)
+        except (smtplib.SMTPResponseException, smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused) as error:
+            raise EmailOutboundProviderError("SMTP explicitly rejected submission.") from error
         except (OSError, smtplib.SMTPException) as error:
+            if submitting:
+                raise EmailSubmissionUncertainError(
+                    "Email submission is uncertain. Verify Sent mail before retrying."
+                ) from error
             raise EmailOutboundProviderError(
-                "The Email provider did not accept the message."
+                "Email submission did not start."
             ) from error
+        finally:
+            if client is not None:
+                # Cleanup cannot undo a received SMTP acknowledgment.
+                try:
+                    client.close()
+                except (OSError, smtplib.SMTPException):
+                    pass
 
         if refused:
             raise EmailOutboundProviderError(
@@ -234,6 +254,7 @@ def send_email_reply_and_resolve(
     ticket_id: int,
     final_response: str,
     provider: EmailOutboundProvider,
+    response_origin: Literal["manual", "ai_direct", "ai_edited"] | None = None,
 ) -> SendAndResolveResult:
     ticket = session.exec(
         select(Ticket)
@@ -285,6 +306,12 @@ def send_email_reply_and_resolve(
             "A non-empty human-approved Final Response is required."
         )
 
+    # Validate provenance before the external side effect; apply to the real
+    # ticket only after SMTP accepts. No temporary resolved state is flushed.
+    preview = Ticket.model_validate(ticket)
+    apply_ticket_resolution(ticket=preview, final_response=normalized_response,
+                            response_origin=response_origin)
+
     sender_domain = sender.rsplit("@", 1)[1]
     outbound_message_id = make_msgid(domain=sender_domain)
     parent_message_id = thread_context.rfc_message_id if thread_context else ""
@@ -311,12 +338,12 @@ def send_email_reply_and_resolve(
         raise
     except Exception as error:
         session.rollback()
-        raise EmailOutboundProviderError(
-            "The Email provider did not accept the message."
+        raise EmailSubmissionUncertainError(
+            "Email submission could not be confirmed. Verify Sent mail before retrying."
         ) from error
     if receipt.rfc_message_id != outbound.rfc_message_id:
         session.rollback()
-        raise EmailOutboundProviderError(
+        raise EmailSubmissionUncertainError(
             "The Email provider returned an unexpected message identity."
         )
 
@@ -334,6 +361,7 @@ def send_email_reply_and_resolve(
     apply_ticket_resolution(
         ticket=ticket,
         final_response=normalized_response,
+        response_origin=response_origin,
     )
     session.add(delivery)
     session.add(ticket)

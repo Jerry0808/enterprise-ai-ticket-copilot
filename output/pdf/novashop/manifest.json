@@ -1,0 +1,437 @@
+{
+  "company": "NovaShop",
+  "corpus_version": "1.0.0",
+  "effective_date": null,
+  "status": "synthetic_demo_reference_not_business_approval",
+  "generator_version": "1",
+  "tool_versions": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.10.0"
+  },
+  "source": "backend/seed_knowledge.py",
+  "source_file_hash": "5c430d186e5e21f1a4ddf577d9fea33f8f12649a38a85bf5f23fc117041a8adb",
+  "spec_hash": "b46c9fd7eba309f24cb32fecd772975ba4fe508a187fb09d3445691d358409ce",
+  "font_hash": "1fd5fc7046e0eea753988ee06d1a5a731df68475614e2174fbba9b4800f392ac",
+  "documents": [
+    {
+      "document_key": "payment_policy",
+      "filename": "payment_policy.pdf",
+      "title": "NovaShop 付款政策",
+      "document_type": "policy",
+      "page_count": 2,
+      "file_hash": "850b33ac44e13feb31906c2bc305aa35fdca00836ee0783af3807bcf2f7f6e19",
+      "sections": [
+        {
+          "knowledge_id": "KB-PAY-001",
+          "section_key": "kb-pay-001",
+          "title": "付款失敗排查 SOP",
+          "category": "Payment",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "處理付款失敗時，先請客戶確認使用的付款方式仍有效，並確認輸入的付款資訊沒有明顯錯誤。若付款剛失敗，可稍後再嘗試一次，但不要要求客戶在短時間內反覆提交付款。若問題持續，應記錄付款時間、付款方式及畫面顯示的錯誤訊息，再交由付款系統支援人員進一步確認。在原因尚未確認前，不得向客戶保證付款一定會成功，也不得自行承諾特定修復時間。",
+          "content_hash": "61e44633ba673063e3a2a0f28c1a6a1e3e1e3db1220fce705f80db7b2d3a36f4",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-PAY-002",
+          "section_key": "kb-pay-002",
+          "title": "付款驗證與安全資訊蒐集",
+          "category": "Payment",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於付款被要求額外驗證、驗證未完成，或客服需要確認交易身分的情況。客服人員應先核對付款時間、訂單識別資訊、付款方式類型與畫面錯誤訊息，並引導客戶依付款頁面或發卡機構提供的正式流程完成驗證。不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證祕密；如需辨識卡片，只能使用系統允許的非敏感資訊。若驗證狀態不明、反覆失敗或疑似由付款服務商阻擋，應保留必要紀錄並轉交付款支援人員，不得自行宣稱交易已通過驗證。",
+          "content_hash": "8976ec13b78c6c2d92c4eb2439950fd61a0b1e8692755132a5c8eddd4d0b9872",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-PAY-003",
+          "section_key": "kb-pay-003",
+          "title": "重複扣款確認與處理",
+          "category": "Payment",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶看到同一筆訂單出現兩筆以上相同或相近金額的扣款。客服人員應核對訂單編號、交易日期、金額及付款狀態，先區分實際入帳、授權保留與重複訂單。可告知客戶部分授權保留可能由發卡機構稍後解除，但不得保證解除時間或直接判定一定是重複扣款。不得索取完整卡號或安全碼。若確認有多筆實際入帳，或狀態在付款服務商的正常處理期間後仍不明，應將交易識別資訊交由付款支援人員調查並依退款流程處理。",
+          "content_hash": "4d56781835e8ddfb60d8c830f59baaa3710290dc326c4d067fc99f9550b39b41",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-PAY-004",
+          "section_key": "kb-pay-004",
+          "title": "付款處理中狀態說明",
+          "category": "Payment",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於付款畫面顯示處理中、待確認或 pending，且訂單尚未明確成功或失敗的情況。客服人員應先確認交易建立時間與目前狀態，提醒客戶暫勿重複付款，以免產生多筆授權或訂單。處理時間可能因付款方式與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。若狀態超過付款服務商公布的正常處理期間、訂單狀態互相矛盾，或客戶已看到實際入帳，應記錄交易資訊並轉交付款支援人員確認。",
+          "content_hash": "86751a0efa8e9b847bc98b6079df8dab441105fba0ba7b3b2ad11bc4f8829225",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-PAY-005",
+          "section_key": "kb-pay-005",
+          "title": "不支援的付款方式處理",
+          "category": "Payment",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶選擇的卡別、電子錢包、幣別或付款管道不在目前支援範圍。客服人員應依客戶所在地區與結帳頁實際顯示，說明目前可使用的付款選項，並建議改用其中一種方式。不得臆測未顯示的付款方式即將支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。若結帳頁應有的付款方式未顯示，或支援範圍與正式文件不一致，應蒐集地區、幣別與畫面資訊後轉交付款支援人員。",
+          "content_hash": "8701ddc018994029476681e7e9bdb06d1d7fc3b34e1a34951f7e06de6eb19eb1",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        }
+      ]
+    },
+    {
+      "document_key": "refund_policy",
+      "filename": "refund_policy.pdf",
+      "title": "NovaShop 退款政策",
+      "document_type": "policy",
+      "page_count": 2,
+      "file_hash": "606a02ecd3e76360993550889dae99eacbe21728f519e9216c13f343af451a31",
+      "sections": [
+        {
+          "knowledge_id": "KB-REF-001",
+          "section_key": "kb-ref-001",
+          "title": "退款申請處理原則",
+          "category": "Refund",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "退款申請需先確認訂單編號、商品問題描述與原付款方式。商品若有損壞、缺件或收到錯誤商品，可提交退款申請，但退款資格必須經客服人工確認，不得在審核完成前向客戶保證退款一定核准。如需確認商品問題，可請客戶提供必要的問題說明或照片。不得要求客戶提供完整信用卡號或安全碼。退款核准後，款項退回原付款方式。退款核准後的處理時間通常為 5 至 10 個工作天。若目前資訊不足以判斷退款資格，應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處理時間。",
+          "content_hash": "47a8a85d1495abdb5d0b2410a2a7fd48b4acce934fff696475ed7e5ce250e06a",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-REF-002",
+          "section_key": "kb-ref-002",
+          "title": "退款處理時間查詢",
+          "category": "Refund",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於退款已核准或系統顯示已處理，但客戶尚未在原付款方式看到款項。客服人員應確認退款核准日、處理日、金額與原付款方式，並依正式政策說明付款服務商可能需要的處理時間。不得保證特定入帳日期；銀行、卡組織與付款方式可能有不同的顯示或結算時間。若已超過正式說明的最長處理期間、退款狀態不一致或金額錯誤，應附上退款識別資訊轉交付款支援人員。",
+          "content_hash": "6b61a4b309949c8f62250dac5bef7013ddebb7703d11549d7f9eac65fb75810c",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-REF-003",
+          "section_key": "kb-ref-003",
+          "title": "部分退款說明與核對",
+          "category": "Refund",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於訂單只有部分品項、數量、費用或折扣符合退款條件，或客戶收到的退款少於原訂單總額。客服人員應核對核准品項、退款計算基礎、折扣、稅費與不可退項目，並以系統核准紀錄說明實際退款範圍。不得假設運費、手續費或所有附加費一定可退，也不得在未審核前自行承諾補足差額。若計算紀錄不完整、核准金額與政策不一致，或客戶對退款範圍提出異議，應轉交退款審核人員複核。",
+          "content_hash": "724f285d6413d33357a73a8aa03d0b0d1d179078d5b8e4a41f78fdfcb7f705b3",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-REF-004",
+          "section_key": "kb-ref-004",
+          "title": "退款申請未通過的說明",
+          "category": "Refund",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於退款申請已完成審核但未獲核准，且客戶需要了解原因或可用的下一步。客服人員應依實際審核紀錄與現行政策說明未通過的條件，並確認是否存在補充資料或正式申覆流程。不得自行改寫審核原因、保證申覆成功，或在沒有授權時推翻既有決定。若紀錄缺少明確依據、政策適用有疑義，或客戶提供新的相關證明，應轉交退款審核人員重新確認。",
+          "content_hash": "21ad76b3e6973d67adc6501ad13640379c2874aca610e476bf1fbe9c89b1e73f",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        }
+      ]
+    },
+    {
+      "document_key": "shipping_policy",
+      "filename": "shipping_policy.pdf",
+      "title": "NovaShop 訂單與配送政策",
+      "document_type": "policy",
+      "page_count": 2,
+      "file_hash": "b9975ad6496fff7e157fb9c33b98a11f3128a46786bd05081d90d3496fb6ec84",
+      "sections": [
+        {
+          "knowledge_id": "KB-ORD-001",
+          "section_key": "kb-ord-001",
+          "title": "訂單配送查詢流程",
+          "category": "Order & Delivery",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶詢問訂單是否成立、目前處理階段或最新物流狀態。客服人員應以訂單編號查核付款、備貨、出貨與物流追蹤資訊，並向客戶說明系統中最新可確認的狀態。預計出貨或送達時間可能因庫存與物流更新而變動，不得把預估日期當成保證。若訂單狀態長時間未更新、系統與物流資訊矛盾，或已超過預計送達日期，應依情況轉交訂單或物流支援人員。",
+          "content_hash": "7ef9ef0419a281db452846c0e756940746e4034cf39f4ec7e339cda11086b071",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-ORD-002",
+          "section_key": "kb-ord-002",
+          "title": "配送延遲處理",
+          "category": "Order & Delivery",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於訂單已出貨，但追蹤資訊顯示延誤、停留在同一節點或超過預計送達日期。客服人員應確認最新物流事件、承運商公告與地址是否完整，並依承運商規定的查詢時間建立物流調查。不得在承運商確認前承諾新的送達日期、補償或重新寄送。若追蹤長時間沒有更新、配送影響有時效性的訂單，或承運商確認異常，應將案件升級給物流支援人員處理。",
+          "content_hash": "dfce6b476f4fd1e81fc2bce45196c327ef4678f2de3f20771828e6eb4b01493b",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-ORD-003",
+          "section_key": "kb-ord-003",
+          "title": "配送地址錯誤或變更",
+          "category": "Order & Delivery",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶在下單後發現收件地址錯誤，或希望變更配送地址。客服人員應先確認訂單是否尚未出貨；未出貨訂單可依正式流程評估變更，已交付承運商的訂單則需確認是否支援攔截或改址。不得承諾地址一定能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。若系統無法修改、包裹已在配送中或涉及身分與詐騙風險，應停止自行變更並轉交訂單或物流支援人員。",
+          "content_hash": "61a7886c031be86b48ac5a7801f3e2957234fe04f70829ae577dcc475b426457",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-ORD-004",
+          "section_key": "kb-ord-004",
+          "title": "包裹顯示送達但未收到",
+          "category": "Order & Delivery",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於物流狀態顯示已送達，但客戶表示未收到包裹。可請客戶確認收件地址、管理室、家人代收與承運商留下的送達資訊；客服人員應核對簽收或投遞紀錄並依規定建立查件。不得要求客戶自行接觸陌生收件人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。若完成基本確認仍未找到、簽收資訊可疑或有高價商品風險，應立即轉交物流調查流程。",
+          "content_hash": "944613e504666556ae3cb2797842a9314daca59ce53d526c640fb4344e5081d0",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        }
+      ]
+    },
+    {
+      "document_key": "account_security_policy",
+      "filename": "account_security_policy.pdf",
+      "title": "NovaShop 帳號與安全政策",
+      "document_type": "policy",
+      "page_count": 2,
+      "file_hash": "14c8df8e1d3fac54ff4d40fd504cd2c7412d59fad88edde7a0c667c56f8638ca",
+      "sections": [
+        {
+          "knowledge_id": "KB-ACC-001",
+          "section_key": "kb-acc-001",
+          "title": "帳號登入與密碼重設",
+          "category": "Account",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "處理登入或密碼問題時，先確認客戶使用的是帳號所登記的登入信箱。若客戶忘記密碼，應引導使用忘記密碼流程重新設定。若未收到密碼重設郵件，請先檢查垃圾郵件匣或促銷郵件分類，並確認輸入的登入信箱是否正確。若客戶已完成密碼重設但仍出現 invalid credentials 或無法登入，不要持續要求客戶重複重設密碼，應進一步依帳號狀態與驗證方式排查。不得要求客戶提供目前密碼或任何驗證碼。",
+          "content_hash": "69e0977ebf9bf2eeb4b270ab8ca33d62ba1174c8d4689754f0d249a09526e84e",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-ACC-002",
+          "section_key": "kb-acc-002",
+          "title": "帳號鎖定與企業登入排查",
+          "category": "Account",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於多次登入失敗後疑似暫時鎖定，或完成密碼重設後仍無法登入的情況。客服人員應確認登入信箱、帳號狀態與目前驗證方式；若企業帳號使用 SSO，應引導客戶使用組織指定的 SSO 入口，因一般密碼重設不一定會改變企業登入憑證。不得要求密碼、驗證碼或宣稱帳號已解鎖。若等待安全鎖定期間後仍失敗、帳號狀態異常，或無法判斷 SSO 設定，應將帳號識別資訊與錯誤訊息轉交帳號支援人員。",
+          "content_hash": "8f587237d61b2bda031f7e64a2e42a52853d8bf29117bf39333495bfc8dae898",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "帳號鎖定排查可用；企業 SSO 段落僅保留歷史案例相容性，不表示 NovaShop 已提供企業登入。"
+        },
+        {
+          "knowledge_id": "KB-ACC-003",
+          "section_key": "kb-acc-003",
+          "title": "變更帳號登入信箱",
+          "category": "Account",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶要更新帳號的登入或聯絡信箱。客服人員應先說明可用的自助變更流程，並依現行身分驗證程序確認請求者有權管理該帳號。不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件；企業管理帳號可能需由組織管理員處理。若原信箱已無法存取、帳號使用 SSO，或自助流程不可用，應依帳號恢復程序轉交專責人員，且在驗證完成前不得直接變更信箱。",
+          "content_hash": "c64d4b6da398d576a47594437387165f198bc918ea11859bc91b238443931436",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "登入信箱變更的驗證限制可用；組織管理員與 SSO 情境不代表 NovaShop 已提供相關能力。"
+        },
+        {
+          "knowledge_id": "KB-ACC-004",
+          "section_key": "kb-acc-004",
+          "title": "雙因素驗證問題處理",
+          "category": "Account",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶收不到雙因素驗證碼、驗證器代碼無效，或更換裝置後無法完成登入。客服人員應先確認裝置時間是否正確、使用的驗證方式與已核准的備援方式，並引導客戶使用官方恢復流程。不得要求客戶提供一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。若所有核准方式皆不可用、帳號疑似遭接管或恢復流程失敗，應暫停一般排查並轉交帳號安全人員。",
+          "content_hash": "60bfce36ac99b6d73f8a7ac227f952d1e056536a110d93de03c2de705242e1a4",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-ACC-005",
+          "section_key": "kb-acc-005",
+          "title": "可疑登入活動與帳號安全",
+          "category": "Account",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶回報不認識的登入、裝置、地點、密碼變更通知或其他疑似未授權活動。可立即建議客戶從可信裝置更新密碼、檢查已登入工作階段並啟用雙因素驗證；客服人員應依內部程序標記安全事件並保留時間與通知內容。不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。若客戶已失去存取權、發現資料或付款異常，或可疑活動持續，應優先轉交帳號安全團隊。",
+          "content_hash": "e9df2e34055cf2a0c19b9f4be3f6e41b383f1717a105a622c61132db05140a3e",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        }
+      ]
+    },
+    {
+      "document_key": "faq",
+      "filename": "faq.pdf",
+      "title": "NovaShop 客服常見問題指引",
+      "document_type": "reference",
+      "page_count": 2,
+      "file_hash": "1e603a80d864ae0164c4c607e0c09d24f65a85979255c060b287c542310fe96e",
+      "sections": [
+        {
+          "knowledge_id": "KB-GEN-001",
+          "section_key": "kb-gen-001",
+          "title": "政策資訊查詢與回覆原則",
+          "category": "General Inquiry",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶詢問使用條款、服務政策、作業規則或其他需要引用正式規範的問題。客服人員應先釐清適用的產品、方案、地區與政策版本，再以目前已發布的內容回覆並提供可確認的下一步。不得把內部草案、過期文件或個人解讀當成正式政策，也應避免承諾尚未核准的例外或完成時間。若政策互相衝突、客戶要求例外，或問題涉及法律解釋，應轉交政策負責人或適當專責團隊。",
+          "content_hash": "c74ceee2f555892c70892f3a2e0e0b073d7746ea9701e70bfa74e30e45caca2f",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "政策版本核對原則可用；適用地區、方案與法律例外須另確認，不代表已提供該能力。"
+        },
+        {
+          "knowledge_id": "KB-GEN-002",
+          "section_key": "kb-gen-002",
+          "title": "產品與服務資訊說明",
+          "category": "General Inquiry",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶詢問產品用途、主要功能、使用情境或不同服務內容。客服人員應依目前公開文件確認客戶需求，說明相關功能與限制，並區分已提供、測試中及尚未提供的能力。不得宣稱未正式發布的功能、效果或整合一定可用，也不得把一般說明當成個別適用保證。若問題需要技術可行性評估、特殊整合或文件沒有涵蓋，應轉交產品或技術顧問確認。",
+          "content_hash": "744819d23beed86ad23a26c4539245b457c00d979f59fd30a1f416438e82c4de",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "區分已提供與未提供能力的原則可用；原文不構成 NovaShop 產品功能清單。"
+        },
+        {
+          "knowledge_id": "KB-GEN-003",
+          "section_key": "kb-gen-003",
+          "title": "價格、方案與計費資訊",
+          "category": "General Inquiry",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於客戶詢問方案價格、包含功能、計費週期、用量限制或方案差異。客服人員應依客戶所在地區、幣別與目前公開價目說明適用方案，並提醒稅費、促銷與付款週期可能影響實際金額。不得引用過期價格、保證未核准折扣，或在未檢視帳單前判定客戶被錯誤計費。若涉及企業報價、合約價格、帳單爭議或公開資料無法涵蓋的用量，應轉交業務或帳務支援人員。",
+          "content_hash": "829eac69ac89e969e8050d84f58cc161e387c57df7c39ba4875063ba5ddc4213",
+          "applicability": "legacy_evaluation_only",
+          "scope_note": "為 EVAL-019 保留原方案／計費規則。NovaShop 尚未定義 Basic／Pro、訂閱價格或企業報價，不應用於一般 B2C 價格回答。"
+        },
+        {
+          "knowledge_id": "KB-GEN-004",
+          "section_key": "kb-gen-004",
+          "title": "服務地區與可用性查詢",
+          "category": "General Inquiry",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶詢問服務是否在特定國家、地區、語言、裝置或帳號方案中提供。客服人員應依正式可用性清單確認地區、平台與方案限制，並說明可能需要的基本條件。不得以未公告的開放計畫承諾上線日期，也不得建議客戶規避地區、法規或帳號限制。若公開清單與產品畫面不一致、企業客戶需要特殊部署，或可用性涉及法規限制，應轉交產品營運或專責團隊確認。",
+          "content_hash": "cb9c9d94243e7bdc5d25b5e428645f89bfafd2558eab3ae2e50af007846ad406",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "地區可用性核對原則可用；方案與特殊企業部署僅為歷史相容內容，未定義實際服務地區清單。"
+        }
+      ]
+    },
+    {
+      "document_key": "customer_service_sop",
+      "filename": "customer_service_sop.pdf",
+      "title": "NovaShop 客服處理標準作業程序",
+      "document_type": "sop",
+      "page_count": 3,
+      "file_hash": "f72ff794c1cb4b99ec562093f39e7e9afeda3cba4e70bc504dc3c0e4326e1362",
+      "sections": [
+        {
+          "knowledge_id": "KB-TEC-001",
+          "section_key": "kb-tec-001",
+          "title": "功能無法正常使用排查",
+          "category": "Technical",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於應用程式可正常開啟與登入，但特定按鈕、頁面流程或功能沒有預期反應。客服人員應確認功能名稱、操作步驟、發生時間、帳號權限、裝置與版本，並請客戶在不會遺失資料的前提下重新整理或重新登入。不得將功能限制、權限不足或方案差異直接判定為系統故障，也不要要求客戶反覆執行可能產生重複資料的操作。若問題可穩定重現、影響多位使用者或基本排查無效，應附上重現步驟與非敏感錯誤資訊轉交技術支援。",
+          "content_hash": "1e90912abf9a3eb847218d7c6074ecc2a3478b2710150c417d4dacc945f1c056",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "保留功能排查與權限／方案限制的安全原則，不宣稱 NovaShop 已存在特定方案或權限功能。"
+        },
+        {
+          "knowledge_id": "KB-TEC-002",
+          "section_key": "kb-tec-002",
+          "title": "應用程式無法開啟或啟動",
+          "category": "Technical",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於 App 點擊後無反應、啟動畫面停住、立即閃退或無法完成初始化。客服人員應確認作業系統、App 版本、可用儲存空間與錯誤畫面，並依序建議完全關閉後重開、重新啟動裝置及更新至支援版本。除非已有資料同步或備份確認，不應直接要求移除 App 或清除本機資料，以免造成未同步內容遺失。若最新版仍無法啟動、同版本有多位客戶受影響或出現持續閃退，應蒐集發生時間與裝置資訊後升級技術團隊。",
+          "content_hash": "daafd052fa6f40bb6e3265765560d88525ef9f8cf2713ac46c42bbf66a1f462c",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-TEC-003",
+          "section_key": "kb-tec-003",
+          "title": "登入頁面與網站錯誤排查",
+          "category": "Technical",
+          "page_start": 1,
+          "page_end": 1,
+          "content": "適用於登入頁面無法載入、按鈕無反應、出現 4xx／5xx 或導向錯誤，但不是密碼、鎖定或 SSO 憑證問題。客服人員應記錄網址、錯誤碼、發生時間與瀏覽器版本，並可建議重新整理、使用無痕視窗或暫停可能干擾頁面的擴充功能。不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。若多個網路或瀏覽器均失敗、錯誤持續，或有多位客戶同時回報，應保留非敏感重現資料並轉交網站維運團隊。",
+          "content_hash": "29693257a02e8c6e4ea6cb11591827bdcc384ec112779e1a86d8de8a3f82410c",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "網站故障與登入憑證問題的區分可用；SSO 文字只保留既有規則，不宣稱有企業登入。"
+        },
+        {
+          "knowledge_id": "KB-TEC-004",
+          "section_key": "kb-tec-004",
+          "title": "網路連線與服務中斷排查",
+          "category": "Technical",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於應用程式顯示離線、連線逾時、請求反覆失敗，或更換網路後行為不同。客服人員應先確認服務公告，再請客戶檢查網路是否可用，並在可行時比較另一個可信網路或關閉會攔截連線的 VPN／Proxy。不得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。若多個網路皆無法連線、疑似區域性中斷或服務狀態異常，應記錄時間、地區與錯誤訊息後升級技術維運。",
+          "content_hash": "353a891ccb6b1497b9380a7a9089bb1cbaef610765272fd02c58f3b51f0ad4ee",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "連線與不中斷必要安全防護的原則可用；企業網路情境為條件式背景，不宣稱企業部署。"
+        },
+        {
+          "knowledge_id": "KB-TEC-005",
+          "section_key": "kb-tec-005",
+          "title": "瀏覽器與裝置相容性確認",
+          "category": "Technical",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於功能只在特定瀏覽器、作業系統、裝置型號或舊版本上異常。客服人員應比對正式支援清單與最低版本，確認瀏覽器更新、JavaScript／Cookie 等必要設定，並可使用另一個受支援環境交叉確認。不得承諾未列入支援範圍的環境一定可正常使用，也不應要求客戶停用企業必要的安全政策。若受支援環境仍可重現，或相容性文件與實際行為不一致，應附上環境版本與重現步驟轉交技術支援。",
+          "content_hash": "aaccfd5b42dd4f2737337108da52936db0ba1a9ae497e38c7da33cfdf8749652",
+          "applicability": "mixed_legacy_context",
+          "scope_note": "瀏覽器相容性確認可用；本文件沒有支援版本清單，不可由此推定特定版本必定受支援。"
+        },
+        {
+          "knowledge_id": "KB-OTH-001",
+          "section_key": "kb-oth-001",
+          "title": "非支援範圍請求處理",
+          "category": "Other",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶要求的產品、操作或服務明確不在目前客服與產品支援範圍。客服人員應先確認需求沒有被其他正式功能或支援流程涵蓋，再清楚說明目前能提供與不能提供的協助。不得為結束案件而虛構替代方案、承諾未提供的功能，或引導使用未核准的第三方服務。若需求可能屬於產品回饋、合作機會或其他團隊職責，應記錄原始需求並轉交適當窗口；否則提供可用的公開資訊後結束處理。",
+          "content_hash": "83e705617007011fa1fb861fe8ac2513d66ce8a083548b89cf49b35cff42fa35",
+          "applicability": "core",
+          "scope_note": "保留既有政策；並非即時業務查詢結果。"
+        },
+        {
+          "knowledge_id": "KB-OTH-002",
+          "section_key": "kb-oth-002",
+          "title": "法律、法規與正式文件詢問",
+          "category": "Other",
+          "page_start": 2,
+          "page_end": 2,
+          "content": "適用於客戶要求法律意見、監管解釋、訴訟回應、正式證明或主管機關相關資訊。客服人員可提供已核准公開文件與正式聯絡管道，並完整記錄請求者、組織、期限及文件範圍。一般客服不得提供法律判斷、承認責任、修改正式文件，或揭露未授權的客戶與公司資訊。收到法律函件、主管機關要求、保存通知或有明確期限的請求時，應停止自行回覆並立即轉交法務或合規團隊。",
+          "content_hash": "e0630b97a968941fa14e70ebd31526c756aa7a917c5df481be4076d105189085",
+          "applicability": "internal_agent_only",
+          "scope_note": "內部客服面對正式法律／監管請求的處理約束，不應將內部程序全部轉成客戶操作指示。"
+        },
+        {
+          "knowledge_id": "KB-OTH-003",
+          "section_key": "kb-oth-003",
+          "title": "人工升級與跨團隊轉交指引",
+          "category": "Other",
+          "page_start": 3,
+          "page_end": 3,
+          "content": "適用於既有知識不足、問題跨越多個領域、風險較高，或客服權限無法完成處理的情況。客服人員應整理客戶目標、已完成步驟、關鍵時間、非敏感錯誤資訊與仍待確認事項，再選擇最適合的負責團隊。不得把升級描述為問題已解決，也不得承諾回覆時間或處理結果，除非有正式服務標準可依據。若涉及帳號安全、敏感資料、法律要求、重大付款或多位客戶受影響，應依相應高風險流程優先升級並保留處理紀錄。",
+          "content_hash": "37601fac2f2639391c2e8423c740c1f02ae853abc43aecb6154080d6ad354ba0",
+          "applicability": "internal_agent_only",
+          "scope_note": "跨團隊轉交是知識中的人工處理規則，不表示目前軟體已實作正式升級、派工或稽核系統。"
+        }
+      ]
+    }
+  ]
+}

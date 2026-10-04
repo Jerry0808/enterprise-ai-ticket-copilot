@@ -13,7 +13,10 @@ from models import (
 )
 from services.email_outbound_service import (
     EmailOutboundProviderError,
+    EmailSubmissionUncertainError,
     EmailSubmissionReceipt,
+    GmailSmtpProvider,
+    OutboundEmail,
 )
 from support import BackendTestCase
 
@@ -39,6 +42,47 @@ class FakeSmtpProvider:
 
 
 class EmailOutboundTests(BackendTestCase):
+    def test_acknowledgment_lost_is_uncertain_no_retry_or_resolve(self):
+        from unittest.mock import Mock
+        ticket = self.create_ticket()
+        self.add_inbound_context(ticket.id)
+        provider = Mock(sender_email="support@example.com")
+        provider.submit.side_effect = EmailSubmissionUncertainError("synthetic ack lost")
+        response = self.send(ticket.id, "Manual response", provider)
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["detail"]["outcome"], "uncertain")
+        provider.submit.assert_called_once()
+        self.assertEqual(self.get_ticket(ticket.id).status, "open")
+        self.assertEqual(self.deliveries(), [])
+
+    def test_smtp_transport_outcomes_and_cleanup(self):
+        import smtplib
+        from unittest.mock import Mock
+        message = OutboundEmail(sender_email="support@example.com", recipient_email="customer@example.com", subject="Synthetic", plain_text_body="Synthetic", rfc_message_id="<synthetic@example.com>")
+        provider = GmailSmtpProvider(username="support@example.com", app_password="fake")
+        for error, expected in ((TimeoutError(), EmailSubmissionUncertainError), (smtplib.SMTPServerDisconnected(), EmailSubmissionUncertainError), (smtplib.SMTPDataError(550, b"rejected"), EmailOutboundProviderError)):
+            with self.subTest(error=type(error).__name__):
+                client = Mock()
+                client.send_message.side_effect = error
+                with patch("services.email_outbound_service.smtplib.SMTP_SSL", return_value=client), self.assertRaises(expected):
+                    provider.submit(message)
+                client.send_message.assert_called_once()
+        client = Mock()
+        client.send_message.return_value = {}
+        client.close.side_effect = OSError("lost cleanup connection")
+        with patch("services.email_outbound_service.smtplib.SMTP_SSL", return_value=client):
+            receipt = provider.submit(message)
+        self.assertEqual(receipt.rfc_message_id, message.rfc_message_id)
+        client.send_message.assert_called_once()
+
+    def test_invalid_origin_does_not_submit_email(self):
+        ticket = self.create_ticket(ai_suggested_reply="AI text")
+        self.add_inbound_context(ticket.id)
+        provider = FakeSmtpProvider()
+        response = self.send(ticket.id, "different", provider, response_origin="ai_direct")
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(provider.messages, [])
+
     def add_inbound_context(
         self,
         ticket_id: int,
@@ -72,6 +116,7 @@ class EmailOutboundTests(BackendTestCase):
         ticket_id: int,
         final_response: str,
         provider: FakeSmtpProvider,
+        response_origin=None,
     ):
         with patch.object(
             main,
@@ -80,7 +125,7 @@ class EmailOutboundTests(BackendTestCase):
         ):
             return self.client.post(
                 f"/tickets/{ticket_id}/email/send-and-resolve",
-                json={"final_response": final_response},
+                json={"final_response": final_response, "response_origin": response_origin},
             )
 
     def deliveries(self):
@@ -211,6 +256,7 @@ class EmailOutboundTests(BackendTestCase):
                     ticket.id,
                     final_response,
                     FakeSmtpProvider(),
+                    response_origin="ai_edited" if edited else None,
                 )
 
                 self.assertEqual(response.status_code, 200)
@@ -282,7 +328,8 @@ class EmailOutboundTests(BackendTestCase):
             response = self.send(ticket.id, "Approved response", provider)
 
         self.assertEqual(response.status_code, 500)
-        self.assertIn("Do not retry automatically", response.json()["detail"])
+        self.assertIn("do not retry automatically", response.json()["detail"]["message"])
+        self.assertEqual(response.json()["detail"]["outcome"], "accepted")
         self.assertEqual(len(provider.messages), 1)
         self.assertEqual(self.get_ticket(ticket.id).status, "open")
         self.assertEqual(self.deliveries(), [])

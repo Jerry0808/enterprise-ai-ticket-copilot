@@ -81,7 +81,7 @@ class SemanticKnowledgeRetrievalTests(BackendTestCase):
         embed.assert_not_called()
 
     def test_embedding_boundary_uses_selected_model_dimension_and_task_type(self):
-        embedding = SimpleNamespace(values=[0.0] * EMBEDDING_DIMENSION)
+        embedding = SimpleNamespace(values=[1.0] + [0.0] * (EMBEDDING_DIMENSION - 1))
         models = Mock()
         models.embed_content.return_value = SimpleNamespace(embeddings=[embedding])
         service = SemanticRetrievalService(

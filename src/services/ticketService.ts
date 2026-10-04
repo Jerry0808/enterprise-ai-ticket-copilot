@@ -5,6 +5,7 @@ import type {
   TicketAiWorkflowResponse,
 } from '../types/ticket'
 import { API_BASE_URL } from '../config/api'
+import type { ResponseOrigin } from '../utils/sessionReply'
 
 interface ApiTicket {
   id: number
@@ -177,7 +178,8 @@ export async function createTicketApi(input: {
 }
 export async function resolveTicketApi(
   backendId: number,
-  finalResponse: string
+  finalResponse: string,
+  responseOrigin?: ResponseOrigin,
 ) {
   const response = await fetch(
     `${API_BASE_URL}/tickets/${backendId}/resolve`,
@@ -188,6 +190,7 @@ export async function resolveTicketApi(
       },
       body: JSON.stringify({
         final_response: finalResponse,
+        response_origin: responseOrigin,
       }),
     }
   )
@@ -203,11 +206,19 @@ export async function resolveTicketApi(
   return apiTicketToTicket(data)
 }
 
+export class EmailSendError extends Error {
+  constructor(public readonly outcome: 'rejected' | 'uncertain') {
+    super(outcome === 'uncertain' ? 'Email submission requires manual verification' : 'Email was not submitted')
+  }
+}
+
 export async function sendEmailReplyAndResolveApi(
   backendId: number,
-  finalResponse: string
+  finalResponse: string,
+  responseOrigin?: ResponseOrigin,
 ) {
-  const response = await fetch(
+  let response: Response
+  try { response = await fetch(
     `${API_BASE_URL}/tickets/${backendId}/email/send-and-resolve`,
     {
       method: 'POST',
@@ -216,18 +227,24 @@ export async function sendEmailReplyAndResolveApi(
       },
       body: JSON.stringify({
         final_response: finalResponse,
+        response_origin: responseOrigin,
       }),
     }
-  )
+  ) } catch { throw new EmailSendError('uncertain') }
 
   if (!response.ok) {
-    throw new Error(
-      `Failed to send Email reply and resolve ticket: ${response.status}`
-    )
+    const payload: unknown = await response.json().catch(() => null)
+    const detail = payload && typeof payload === 'object' && 'detail' in payload ? payload.detail : null
+    const code = detail && typeof detail === 'object' && 'code' in detail ? detail.code : null
+    const rejected = code === 'email_not_submitted'
+      || [400, 404, 409, 422].includes(response.status)
+    throw new EmailSendError(rejected ? 'rejected' : 'uncertain')
   }
 
-  const data: { ticket: ApiTicket } = await response.json()
-  return apiTicketToTicket(data.ticket)
+  try {
+    const data: { ticket: ApiTicket } = await response.json()
+    return apiTicketToTicket(data.ticket)
+  } catch { throw new EmailSendError('uncertain') }
 }
 export async function analyzeTicketApi(
   backendId: number

@@ -1,8 +1,9 @@
 # 企業客服 AI 工單 Copilot — 歷史展示腳本
 
-> 本文件保留早期 MVP 階段內容，不是當前展示操作指引。當前功能與限制以 [README](../README.md) 為準。
+> **Historical / Superseded / Not current implementation（歷史／已被取代／非目前實作）**。
+> 本文不是目前展示操作指引。現況請讀 [CURRENT_STATE](CURRENT_STATE.md)；工程入口為 [README](../README.md)。
 
-本腳本以目前實作為準：React frontend、FastAPI backend、SQLModel + SQLite persistence、deterministic mock AI 與 database-backed Knowledge Retrieval。
+本腳本記錄早期實作：React frontend、FastAPI backend、SQLModel + SQLite persistence、deterministic mock AI 與 database-backed Knowledge Retrieval；不得當作目前執行流程。
 
 ## Demo Prerequisites
 

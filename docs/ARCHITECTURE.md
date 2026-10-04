@@ -1,6 +1,7 @@
 # 企業客服 AI 工單 Copilot — 歷史架構記錄
 
-> 本文件保留早期 MVP 階段內容，尚未全面同步。當前架構與完成狀態以 [README](../README.md) 為準。
+> **Historical / Superseded / Not current implementation（歷史／已被取代／非目前實作）**。
+> 本文保留早期 MVP 快照，不可用於描述目前架構。現況請讀 [CURRENT_STATE](CURRENT_STATE.md)；工程入口為 [README](../README.md)。
 
 本文件記錄早期階段的實作與當時規劃，保留供歷史參考。
 

@@ -86,6 +86,7 @@ class TicketResolveRequest(SQLModel):
     model_config = ConfigDict(extra="forbid")
 
     final_response: str
+    response_origin: Literal["manual", "ai_direct", "ai_edited"] | None = None
 
     @field_validator("final_response")
     @classmethod

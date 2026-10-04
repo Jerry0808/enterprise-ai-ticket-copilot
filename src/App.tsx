@@ -15,7 +15,7 @@ import {
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
 import type { AiPipelineState } from './types/ui'
-import { editReply, hasUnsavedReply, type SessionReplies } from './utils/sessionReply'
+import { editReply, hasUnsavedReply, replyOrigin, type SessionReplies } from './utils/sessionReply'
 import { useGuardedNavigation } from './hooks/useGuardedNavigation'
 
 type View = 'dashboard' | 'tickets'
@@ -68,6 +68,7 @@ function formatRelativeTime(value: string): string {
 function App() {
   const [tickets, setTickets] = useState<Ticket[]>([])
   const [route, setRoute] = useState<AppRoute>(() => readRoute())
+  const [queueTicketId, setQueueTicketId] = useState<number | null>(null)
   const [showCreate, setShowCreate] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status'] | 'High'>('All')
@@ -89,6 +90,7 @@ function App() {
 
         if (!cancelled) {
           setTickets(loadedTickets)
+          setQueueTicketId(current => current ?? newestFirst(loadedTickets)[0]?.backendId ?? null)
           setLoadError('')
         }
       } catch (error) {
@@ -112,18 +114,17 @@ function App() {
   }, [reloadCount])
 
   const sortedTickets = useMemo(() => newestFirst(tickets), [tickets])
-  const filteredTickets = useMemo(() => sortedTickets.filter((ticket) => {
-    const matchesSearch = `${ticket.id} ${ticket.customerName} ${ticket.subject}`.toLowerCase().includes(search.toLowerCase())
-    const matchesFilter = statusFilter === 'All' || (statusFilter === 'High' ? ticket.priority === 'High' && ticket.status === 'Open' : ticket.status === statusFilter)
-    return matchesSearch && matchesFilter
-  }), [sortedTickets, search, statusFilter])
   const selectedTicket = route.page === 'ticket' && route.ticketId !== null
     ? sortedTickets.find((ticket) => ticket.backendId === route.ticketId)
     : route.page === 'tickets'
-      ? filteredTickets[0] || sortedTickets[0]
+      ? sortedTickets.find((ticket) => ticket.backendId === queueTicketId)
       : undefined
   const view: View = route.page === 'dashboard' ? 'dashboard' : 'tickets'
-  const changeRoute = useCallback((path: string) => { setRoute(readRoute(path)) }, [])
+  const changeRoute = useCallback((path: string) => {
+    const next = readRoute(path)
+    if (next.page === 'ticket' && next.ticketId !== null) setQueueTicketId(next.ticketId)
+    setRoute(next)
+  }, [])
   const guardedNavigate = useGuardedNavigation(
     Boolean(selectedTicket && hasUnsavedReply(selectedTicket, sessionReplies)),
     tickets.some((ticket) => hasUnsavedReply(ticket, sessionReplies)),
@@ -260,8 +261,8 @@ const resolveTicket = async (
   if (!ticket) return
 
   const resolvedTicket = ticket.channel === 'Email'
-    ? await sendEmailReplyAndResolveApi(ticket.backendId, finalResponse)
-    : await resolveTicketApi(ticket.backendId, finalResponse)
+    ? await sendEmailReplyAndResolveApi(ticket.backendId, finalResponse, replyOrigin(ticket, sessionReplies))
+    : await resolveTicketApi(ticket.backendId, finalResponse, replyOrigin(ticket, sessionReplies))
 
   setTickets((current) =>
     current.map((currentTicket) =>
@@ -305,6 +306,11 @@ const resolveTicket = async (
           aiPipelineStates={aiPipelineStates}
           sessionReplies={sessionReplies}
           onEditReply={(ticket, text) => setSessionReplies((current) => editReply(ticket, current, text))}
+          onMarkManualReply={(ticket) => setSessionReplies(current => ({ ...current, [ticket.id]: {
+            text: current[ticket.id]?.text ?? (ticket.finalResponse || ticket.aiSuggestedReply),
+            baseline: current[ticket.id]?.baseline ?? (ticket.finalResponse || ticket.aiSuggestedReply),
+            aiSource: '',
+          } }))}
         />
       ) : view === 'dashboard' ? (
         <main className="main-page">

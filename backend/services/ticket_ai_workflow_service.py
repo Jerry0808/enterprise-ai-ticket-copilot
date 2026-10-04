@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 
+from sqlalchemy import func, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, select
 
@@ -30,6 +31,32 @@ from services.semantic_retrieval_service import (
 
 class TicketNotFoundError(LookupError):
     """Raised when a workflow is requested for a missing Ticket."""
+
+
+class ResolvedTicketAiConflict(RuntimeError):
+    """AI cannot mutate a resolved ticket; reopening is not supported."""
+
+
+def require_open_ai_ticket(session: Session, ticket_id: int) -> None:
+    status = session.exec(select(Ticket.status).where(Ticket.id == ticket_id)).one_or_none()
+    if status is None:
+        raise TicketNotFoundError(ticket_id)
+    if status.lower() == "resolved":
+        raise ResolvedTicketAiConflict("Resolved Tickets cannot be changed by AI.")
+
+
+def persist_ai_fields(session: Session, ticket: Ticket, **values: str) -> Ticket:
+    # Conditional UPDATE makes the check and write atomic. Only this short
+    # transaction takes a row lock, never the external generation call.
+    result = session.execute(update(Ticket).where(
+        Ticket.id == ticket.id, func.lower(Ticket.status) != "resolved"
+    ).values(**values).execution_options(synchronize_session=False))
+    if result.rowcount != 1:
+        session.rollback()
+        raise ResolvedTicketAiConflict("Ticket closed before AI results could be saved.")
+    session.commit()
+    session.refresh(ticket)
+    return ticket
 
 
 class KnowledgeNotFoundError(LookupError):
@@ -71,6 +98,7 @@ def analyze_and_persist_ticket(
     redaction: TicketTextRedaction | None = None,
     pii_service: PiiRedactionService | None = None,
 ) -> Ticket:
+    require_open_ai_ticket(session, ticket.id)
     protected_input = redaction or redact_ticket_for_external_ai(
         ticket=ticket,
         pii_service=pii_service,
@@ -79,13 +107,8 @@ def analyze_and_persist_ticket(
         protected_input.redacted_subject,
         protected_input.redacted_description,
     )
-    ticket.ai_summary = analysis.summary
-    ticket.category = analysis.category
-    ticket.priority = analysis.priority.lower()
-    session.add(ticket)
-    session.commit()
-    session.refresh(ticket)
-    return ticket
+    return persist_ai_fields(session, ticket, ai_summary=analysis.summary,
+                             category=analysis.category, priority=analysis.priority.lower())
 
 
 @observe_operation("retrieval")
@@ -132,7 +155,16 @@ def link_and_verify_knowledge(
     knowledge_ids: Sequence[str],
 ) -> list[KnowledgeEntry]:
     requested_ids = list(dict.fromkeys(knowledge_ids))
+    # Knowledge links written by the AI workflow must not change after closure.
+    # This lock is acquired only after retrieval and released by commit below.
+    status = session.exec(select(Ticket.status).where(Ticket.id == ticket_id).with_for_update()).one_or_none()
+    if status is None:
+        raise TicketNotFoundError(ticket_id)
+    if status.lower() == "resolved":
+        session.rollback()
+        raise ResolvedTicketAiConflict("Resolved Tickets cannot receive new AI evidence.")
     if not requested_ids:
+        session.rollback()
         return []
 
     existing_knowledge = {
@@ -209,6 +241,7 @@ def generate_and_persist_reply(
     redaction: TicketTextRedaction | None = None,
     pii_service: PiiRedactionService | None = None,
 ) -> Ticket:
+    require_open_ai_ticket(session, ticket.id)
     if not knowledge_entries:
         raise NoLinkedKnowledgeError(
             "No linked knowledge found for this ticket"
@@ -233,11 +266,8 @@ def generate_and_persist_reply(
             for knowledge in knowledge_entries
         ],
     )
-    ticket.ai_suggested_reply = protected_input.rehydrate_safe(redacted_reply)
-    session.add(ticket)
-    session.commit()
-    session.refresh(ticket)
-    return ticket
+    return persist_ai_fields(session, ticket,
+                             ai_suggested_reply=protected_input.rehydrate_safe(redacted_reply))
 
 
 @observe_operation("ai_workflow")
@@ -253,6 +283,7 @@ def run_ticket_ai_workflow(
     ticket = session.get(Ticket, ticket_id)
     if not ticket:
         raise TicketNotFoundError(ticket_id)
+    require_open_ai_ticket(session, ticket_id)
 
     try:
         protected_input = redact_ticket_for_external_ai(
@@ -284,6 +315,8 @@ def run_ticket_ai_workflow(
             redaction=protected_input,
         )
         analysis_result = TicketAiWorkflowStageResult(status="succeeded")
+    except ResolvedTicketAiConflict:
+        raise
     except Exception:
         session.rollback()
         ticket = session.get(Ticket, ticket_id)
@@ -386,6 +419,8 @@ def run_ticket_ai_workflow(
             status="failed",
             detail="Grounded reply was blocked by privacy protection",
         )
+    except ResolvedTicketAiConflict:
+        raise
     except Exception:
         session.rollback()
         reply_result = TicketAiWorkflowStageResult(

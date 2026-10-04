@@ -27,7 +27,7 @@ class FakeEmailProvider:
     def __init__(self, batch: EmailFetchBatch | None = None) -> None:
         self.batch = batch
 
-    def fetch_messages(self, limit: int) -> EmailFetchBatch:
+    def fetch_messages(self, limit: int, *, is_imported) -> EmailFetchBatch:
         if self.batch is None:
             raise EmailProviderError("Provider unavailable")
         return self.batch
@@ -66,6 +66,35 @@ def workflow_result(
 
 
 class EmailInboundTests(BackendTestCase):
+    def test_imported_newest_unread_messages_do_not_starve_older_mail(self):
+        from unittest.mock import MagicMock
+        from services.email_inbound_service import sync_inbound_email
+
+        imap = MagicMock()
+        imap.select.return_value = ("OK", [])
+        def uid_call(command, *args):
+            if command == "search":
+                return "OK", [b"1 2 3"]
+            uid = args[0].decode()
+            email = StandardEmailMessage()
+            email["From"] = "customer@example.com"
+            email["Subject"] = f"Message {uid}"
+            email["Message-ID"] = f"<message-{uid}@example.com>"
+            email.set_content("Please help with my order.")
+            return "OK", [(f"X-GM-MSGID {uid} X-GM-THRID {uid}".encode(), email.as_bytes())]
+        imap.uid.side_effect = uid_call
+        provider = GmailImapProvider(username="synthetic@example.com", app_password="fake")
+        with patch("services.email_inbound_service.imaplib.IMAP4_SSL", return_value=imap):
+            with Session(self.engine) as session:
+                first = sync_inbound_email(session=session, provider=provider, limit=2)
+                second = sync_inbound_email(session=session, provider=provider, limit=2)
+                third = sync_inbound_email(session=session, provider=provider, limit=2)
+                self.assertEqual((first.created, second.created, third.created), (2, 1, 0))
+                self.assertEqual(second.skipped_duplicates, 2)
+                self.assertEqual(len(session.exec(select(Ticket)).all()), 3)
+        imap.select.assert_called_with("INBOX", readonly=True)
+        self.assertTrue(all("BODY.PEEK" in call.args[2] for call in imap.uid.call_args_list if call.args[0] == "fetch"))
+
     def sync(self, provider: FakeEmailProvider):
         with (
             patch.object(

@@ -9,7 +9,7 @@ from email import message_from_bytes, policy
 from email.message import Message
 from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
-from typing import Protocol
+from typing import Callable, Protocol
 
 from dotenv import load_dotenv
 from sqlalchemy.exc import IntegrityError
@@ -50,6 +50,7 @@ class EmailFetchBatch:
     fetched: int
     messages: tuple[InboundEmail, ...]
     malformed: int = 0
+    skipped_duplicates: int = 0
 
 
 @dataclass(frozen=True)
@@ -62,7 +63,7 @@ class EmailSyncResult:
 
 
 class EmailProvider(Protocol):
-    def fetch_messages(self, limit: int) -> EmailFetchBatch: ...
+    def fetch_messages(self, limit: int, *, is_imported: Callable[[str], bool]) -> EmailFetchBatch: ...
 
 
 class GmailImapProvider:
@@ -110,7 +111,7 @@ class GmailImapProvider:
             mailbox=mailbox,
         )
 
-    def fetch_messages(self, limit: int) -> EmailFetchBatch:
+    def fetch_messages(self, limit: int, *, is_imported: Callable[[str], bool]) -> EmailFetchBatch:
         client: imaplib.IMAP4_SSL | None = None
         try:
             client = imaplib.IMAP4_SSL(self.host, self.port, timeout=20)
@@ -123,10 +124,17 @@ class GmailImapProvider:
             if status != "OK" or not search_data:
                 raise EmailProviderError("The configured inbox cannot be searched.")
 
-            message_uids = search_data[0].split()[-limit:]
+            # PEEK leaves messages unread. Scan past imported candidates rather
+            # than repeatedly limiting the same newest unread window.
+            message_uids = reversed(search_data[0].split())
             messages: list[InboundEmail] = []
             malformed = 0
+            fetched = 0
+            duplicates = 0
             for uid in message_uids:
+                if len(messages) >= limit:
+                    break
+                fetched += 1
                 status, payload = client.uid(
                     "fetch",
                     uid,
@@ -138,14 +146,19 @@ class GmailImapProvider:
 
                 try:
                     raw_message, metadata = self._extract_fetch_payload(payload)
-                    messages.append(self._parse_message(raw_message, metadata))
+                    message = self._parse_message(raw_message, metadata)
+                    if is_imported(message.provider_message_id):
+                        duplicates += 1
+                    else:
+                        messages.append(message)
                 except (LookupError, TypeError, UnicodeError, ValueError):
                     malformed += 1
 
             return EmailFetchBatch(
-                fetched=len(message_uids),
+                fetched=fetched,
                 messages=tuple(messages),
                 malformed=malformed,
+                skipped_duplicates=duplicates,
             )
         except EmailProviderError:
             raise
@@ -265,12 +278,19 @@ def sync_inbound_email(
     provider: EmailProvider,
     limit: int,
 ) -> EmailSyncResult:
-    batch = provider.fetch_messages(limit)
+    def is_imported(message_id: str) -> bool:
+        return session.exec(select(EmailMessage.id).where(
+            EmailMessage.provider_message_id == message_id
+        )).first() is not None
+
+    batch = provider.fetch_messages(limit, is_imported=is_imported)
     created_ticket_ids: list[int] = []
-    skipped_duplicates = 0
+    skipped_duplicates = batch.skipped_duplicates
     skipped_malformed = batch.malformed
 
     for message in batch.messages:
+        if len(created_ticket_ids) >= limit:
+            break
         if (
             not message.provider_message_id.strip()
             or not message.provider_thread_id.strip()
