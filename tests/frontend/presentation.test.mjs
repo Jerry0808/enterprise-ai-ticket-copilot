@@ -136,10 +136,18 @@ test('explicit AI failure keeps linked evidence and manual response available', 
   assert.match(html, /人工撰寫最終回覆/)
   assert.match(html, /class="failed"/)
 })
-test('unknown/missing analysis is pending, not a fabricated explicit failure', () => {
+test('analysis is optional and never a missing workflow prerequisite', () => {
   const html = render('TicketHeader', { ticket })
   assert.match(html, /class="pending"/)
   assert.doesNotMatch(html, /class="failed"/)
+  assert.doesNotMatch(html, /AI 分析|未取得/)
+  const value = { ...ticket, aiSuggestedReply: '請提供退款日期。', relevantKnowledge: [{ id: 'KB', title: '退款', content: '核准後才退款。' }] }
+  const workspace = render('TicketWorkspace', workspaceProps(value))
+  assert.doesNotMatch(workspace, /AI 輔助內容尚未完整|尚未取得|AI 案件摘要/)
+  assert.ok(workspace.indexOf('id="customer-message-title"') < workspace.indexOf('id="agent-reply"'))
+  assert.ok(workspace.indexOf('id="agent-reply"') < workspace.indexOf('id="knowledge-sources"'))
+  assert.match(workspace, /知識已檢索/)
+  assert.match(workspace, /草稿已產生/)
 })
 test('Knowledge read failure is distinct from no matches and offers read-only retry', () => {
   const html = render('KnowledgeMatches', { ticket: { ...ticket, knowledgeLoadError: true }, onRetry() {}, isReloading: false })

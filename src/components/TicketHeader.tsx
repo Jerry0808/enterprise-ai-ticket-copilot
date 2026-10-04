@@ -2,22 +2,20 @@ import { Check, Circle, Clock3, Mail, ShieldCheck, X } from 'lucide-react'
 import type { Ticket } from '../types/ticket'
 import type { AiPipelineState } from '../types/ui'
 import { PriorityBadge, StatusBadge } from './TicketBadges'
-import { hasAnalysis, formatDate } from '../utils/ticketPresentation'
+import { formatDate } from '../utils/ticketPresentation'
 
 function WorkflowStepper({ ticket, pipeline }: { ticket: Ticket; pipeline?: AiPipelineState }) {
   const steps = [
-    { label: 'AI 分析', stage: 'analysis', complete: hasAnalysis(ticket) },
-    { label: '知識來源', stage: 'knowledge', complete: ticket.relevantKnowledge.length > 0 && !ticket.knowledgeLoadError },
-    { label: 'AI 草稿', stage: 'reply', complete: Boolean(ticket.aiSuggestedReply.trim()) },
-    { label: '人工審核', stage: 'review', complete: ticket.status === 'Resolved' },
+    { label: '知識已檢索', pending: ticket.knowledgeLoadError ? '來源讀取失敗' : '尚無關聯知識', stage: 'knowledge', complete: ticket.relevantKnowledge.length > 0 && !ticket.knowledgeLoadError },
+    { label: '草稿已產生', pending: '尚未產生草稿', stage: 'reply', complete: Boolean(ticket.aiSuggestedReply.trim()) },
+    { label: '已結案', pending: '待人工核對', stage: 'review', complete: ticket.status === 'Resolved' },
   ]
-  return <ol className="ticket-workflow" aria-label="工單處理流程">{steps.map((step, index) => {
+  return <ol className="ticket-workflow" aria-label="知識、草稿與人工處理狀態">{steps.map((step) => {
     // The single workflow request doesn't stream stage events. Never invent progress.
     const failed = pipeline?.status === 'error' && pipeline.stage === step.stage
-    const current = step.stage === 'review' && !step.complete && pipeline?.status !== 'processing'
+    const current = step.stage === 'review' && !step.complete
     const state = failed ? 'failed' : step.complete ? 'completed' : current ? 'current' : 'pending'
-    const label = { failed: '未完成', completed: '已完成', current: '待覆核', pending: '未取得' }[state]
-    return <li key={step.stage} className={state} aria-current={current ? 'step' : undefined}><span className="step-icon" aria-hidden="true">{failed ? <X size={13} /> : step.complete ? <Check size={13} /> : current ? <Circle size={9} /> : index + 1}</span><span><strong>{step.label}</strong><small>{label}</small></span></li>
+    return <li key={step.stage} className={state}><span className="step-icon" aria-hidden="true">{failed ? <X size={13} /> : step.complete ? <Check size={13} /> : <Circle size={11} />}</span><strong>{failed ? `${step.stage === 'knowledge' ? '知識' : '草稿'}未完成` : step.complete ? step.label : step.pending}</strong></li>
   })}</ol>
 }
 

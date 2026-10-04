@@ -77,6 +77,8 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
     const container = scrollArea.current
     const target = knowledgeArea.current
     if (!container || !target) return
+    const disclosure = target.querySelector('details')
+    if (disclosure) disclosure.open = true
     container.scrollTo({ top: container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 16, behavior: 'auto' })
     target.focus({ preventScroll: true })
   }
@@ -88,15 +90,12 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
       <div className="work-scroll" ref={scrollArea} key={ticket.backendId} tabIndex={0} role="region" aria-label="原文、知識與回覆查證區">
         <div className="workspace-content">
           {pipeline && <div className={`pipeline-notice ${pipeline.status}`} role="status" aria-live="polite">{pipeline.status === 'processing' ? <LoaderCircle size={17} className="spin" /> : <AlertTriangle size={17} />}<div><strong>{pipeline.status === 'processing' ? 'AI 工作流程執行中' : 'AI 輔助未完整完成'}</strong><span>{pipeline.message}</span>{pipeline.status === 'processing' && <small>各階段以已儲存的結果顯示；你可直接人工撰寫，不需等待 AI。</small>}</div></div>}
-          {!pipeline && ticket.status === 'Open' && (!hasAnalysis(ticket) || !ticket.aiSuggestedReply.trim()) && <div className="pipeline-notice incomplete" role="status"><AlertTriangle size={17} /><div><strong>AI 輔助內容尚未完整</strong><span>目前沒有完整的分析與草稿紀錄；已連結知識會保留，仍可人工處理。</span></div></div>}
           <div className="verification-grid">
-            <div className="evidence-column">
               <CustomerMessage ticket={ticket} />
-              <details className="analysis-disclosure"><summary>AI 摘要：{hasAnalysis(ticket) ? ticket.aiSummary : '尚未取得，人工處理不需等待'}</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>
-              <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />
-            </div>
             <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} note={notes[ticket.id] || ''} onNoteChange={(value) => setNotes((current) => ({ ...current, [ticket.id]: value }))} tab={tabs[ticket.id] || 'reply'} onTabChange={(value) => setTabs((current) => ({ ...current, [ticket.id]: value }))} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
             {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
+            <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />
+            {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>AI 案件摘要（輔助資訊）</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>}
           </div>
         </div>
       </div>

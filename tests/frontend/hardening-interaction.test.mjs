@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { chromium, expect } from '@playwright/test'
 import { createServer } from 'vite'
+import { mkdir } from 'node:fs/promises'
+import path from 'node:path'
 
 let server, browser, baseURL
 const apiURL = 'http://127.0.0.1:19876'
@@ -55,12 +57,38 @@ test('document citation keyboard activation focuses the bound source without rep
           document_version: '2.0.0', section_title: '退款前提', page_start: 1, page_end: 2, source_type: 'policy' }] } }] }))
     await page.reload()
     await expect(page.locator('#agent-reply')).toHaveValue('如核准才退款。')
+    await expect(page.locator('.ticket-workflow')).toContainText('知識已檢索')
+    await expect(page.locator('.ticket-workflow')).toContainText('草稿已產生')
+    await expect(page.locator('.ticket-workflow')).toContainText('待人工核對')
+    await expect(page.locator('.pipeline-notice')).toHaveCount(0)
+    await expect(page.locator('.analysis-disclosure')).toHaveCount(0)
+    await expect(page.locator('.sources-disclosure')).not.toHaveAttribute('open')
+    const sourceToggle = page.locator('.sources-disclosure > summary')
+    await sourceToggle.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.sources-disclosure')).toHaveAttribute('open', '')
+    const sourceContent = page.locator('#source-S1 details')
+    await expect(sourceContent).not.toHaveAttribute('open')
+    await page.locator('#source-S1 summary').focus()
+    await page.keyboard.press('Space')
+    await expect(sourceContent).toHaveAttribute('open', '')
+    await sourceToggle.focus()
+    await page.keyboard.press('Space')
+    await expect(page.locator('.sources-disclosure')).not.toHaveAttribute('open')
+    await page.locator('.work-scroll').evaluate(element => { element.scrollTop = 0 })
+    if (process.env.UI_CAPTURE_DIR) {
+      await mkdir(process.env.UI_CAPTURE_DIR, { recursive: true })
+      await page.setViewportSize({ width: 1366, height: 768 })
+      await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, 'workspace-1366.png') })
+    }
     await page.locator('#agent-reply').fill('客服人工回覆，仍待核對。')
     await page.getByText('查看 AI 原始草稿與內部來源引用（不寄送此版本）', { exact: true }).click()
     const citation = page.getByRole('button', { name: '查閱來源 [S1]', exact: true })
     await citation.focus()
     await page.keyboard.press('Enter')
     await expect(page.locator('#source-S1')).toBeFocused()
+    await expect(page.locator('.sources-disclosure')).toHaveAttribute('open', '')
+    await expect(sourceContent).toHaveAttribute('open', '')
     await expect(page.locator('#agent-reply')).toHaveValue('客服人工回覆，仍待核對。')
     await citation.focus()
     await page.keyboard.press('Space')
@@ -72,7 +100,92 @@ test('document citation keyboard activation focuses the bound source without rep
         height: document.documentElement.scrollHeight, viewportWidth: innerWidth, viewportHeight: innerHeight }))
       assert.ok(layout.width <= layout.viewportWidth + 1, `horizontal overflow at ${width}`)
       assert.ok(layout.height <= layout.viewportHeight + 1, `whole-page scroll at ${width}`)
+      await page.getByRole('button', { name: '檢視回覆', exact: true }).click()
+      await expect(page.locator('#agent-reply')).toBeFocused()
+      await expect(page.getByRole('button', { name: '傳送回覆並結案', exact: true })).toBeInViewport()
+      if (width >= 1366) {
+        await sourceToggle.evaluate(element => { element.parentElement.open = false })
+        await page.locator('.work-scroll').evaluate(element => { element.scrollTop = 0 })
+        await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeInViewport()
+        await expect(page.locator('#agent-reply')).toBeInViewport({ ratio: 1 })
+        await expect(page.getByRole('button', { name: /參考知識：1 段來源/ })).toBeInViewport()
+      }
+      if (process.env.UI_CAPTURE_DIR) {
+        await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `review-${width}.png`) })
+      }
     }
+  } finally { await context.close() }
+})
+
+test('resolved document reply remains read-only, with sources available and no send action', async () => {
+  const { context, page, sends } = await fixture()
+  try {
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [{ ...tickets[0],
+      status: 'resolved', final_response: '已保存的人工回覆', used_ai_suggestion: true, was_human_edited: true,
+      email_delivery_submitted: true, email_delivery_submitted_at: '2026-10-04T00:00:00Z',
+    }] }))
+    await page.reload()
+    await expect(page.locator('#agent-reply')).toHaveValue('已保存的人工回覆')
+    await expect(page.locator('#agent-reply')).not.toBeEditable()
+    await expect(page.locator('.ticket-workflow')).toContainText('已結案')
+    await expect(page.getByRole('button', { name: '傳送回覆並結案', exact: true })).toHaveCount(0)
+    await expect(page.getByText('Email 已提交傳送', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: /參考知識：尚無關聯知識/ }).click()
+    await expect(page.locator('#knowledge-sources')).toBeFocused()
+    assert.equal(sends.length, 0)
+  } finally { await context.close() }
+})
+
+test('five document sources stay secondary; a narrow queue and long evidence remain usable', async () => {
+  const { context, page, sends } = await fixture()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const customerReply = '您好，退款核准後通常需要 5–10 個工作天，退回原付款方式。\n\n請提供退款核准日期與訂單編號，以便核對目前是否仍在處理期間。實際入帳時間依金融機構作業而異，無法保證特定日期。'
+  const content = Array(30).fill('若超過正常處理期間，應先確認退款日期與原付款方式；不得保證特定入帳日期。').join('\n\n')
+  try {
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [{ ...tickets[0], channel: 'web form',
+      subject: '退款核准後尚未收到款項', description: '先前退款已核准，但我還沒有看到款項。\n請問目前需要確認哪些資訊？',
+      ai_suggested_reply: customerReply, document_context: { mode: 'document', generation_id: 'fixture-generation',
+        retrieval_run_id: 'fixture-run', internal_reply: `${customerReply}[S1][S2]`,
+        sources: Array.from({ length: 5 }, (_, index) => ({ id: `fixture-chunk-${index}`, source_label: `S${index + 1}`,
+          title: `合成來源文件 ${index + 1}`, category: 'Refund', content, document_version: '2.0.0',
+          page_start: index + 1, page_end: index + 2, section_title: '退款處理與前置條件', source_type: index ? 'sop' : 'policy' })),
+      } }] }))
+    await page.reload()
+    await expect(page.locator('#agent-reply')).toHaveValue(customerReply)
+    await expect(page.locator('.knowledge-full').first()).not.toBeVisible()
+    await expect(page.locator('.pipeline-notice')).toHaveCount(0)
+    for (const width of [1366, 1440, 800, 375]) {
+      await page.setViewportSize({ width, height: width === 1366 ? 768 : 900 })
+      await page.locator('.work-scroll').evaluate(element => { element.scrollTop = 0 })
+      await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeInViewport()
+      await expect(page.locator('#agent-reply')).toBeInViewport()
+      if (process.env.UI_CAPTURE_DIR) await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `refund-${width}.png`) })
+      const shortcut = page.getByRole('button', { name: /參考知識：5 段來源/ })
+      await shortcut.click()
+      await expect(page.locator('#knowledge-sources')).toBeFocused()
+      await expect(page.locator('.knowledge-match')).toHaveCount(5)
+      await page.locator('#source-S2 summary').click()
+      await expect(page.locator('#source-S2 .knowledge-full')).toBeVisible()
+      if (process.env.UI_CAPTURE_DIR) await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `sources-${width}.png`) })
+      await page.locator('#source-S2 summary').click()
+      await page.locator('.sources-disclosure > summary').click()
+      await expect(page.locator('.sources-disclosure')).not.toHaveAttribute('open')
+      await page.getByRole('button', { name: '檢視回覆', exact: true }).click()
+      await expect(page.locator('#agent-reply')).toHaveValue(customerReply)
+      if (width <= 800) {
+        await page.getByRole('button', { name: /選擇工單/ }).click()
+        await expect(page.locator('.queue-item')).toBeVisible()
+        await page.getByRole('button', { name: /收合工單列表/ }).click()
+        await expect(page.locator('#agent-reply')).toBeVisible()
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight))
+      await expect(page.getByRole('button', { name: '確認回覆並結案', exact: true })).toBeInViewport()
+    }
+    await page.locator('#agent-reply').fill(`${customerReply}\n客服修改，尚未決定送出。`)
+    await expect(page.getByText(/人工修改尚未送出/)).toBeVisible()
+    assert.equal(sends.length, 0)
+    assert.deepEqual(errors, [])
   } finally { await context.close() }
 })
 
