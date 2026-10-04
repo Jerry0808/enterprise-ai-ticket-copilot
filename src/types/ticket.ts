@@ -12,6 +12,12 @@ export interface KnowledgeEntry {
   title: string
   category: Category
   content: string
+  source_label?: string
+  document_version?: string
+  section_title?: string
+  page_start?: number
+  page_end?: number
+  source_type?: 'policy' | 'sop' | 'reference'
 }
 
 export interface SemanticKnowledgeResult {
@@ -54,6 +60,10 @@ export interface TicketInput {
 }
 
 export interface Ticket extends TicketInput {
+  documentInternalReply?: string
+  documentGenerationId?: string
+  documentRetrievalRunId?: string
+  documentRagMode?: boolean
   knowledgeLoadError?: boolean
   backendId: number
   id: string

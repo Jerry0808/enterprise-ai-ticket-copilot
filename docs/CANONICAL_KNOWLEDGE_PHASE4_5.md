@@ -97,7 +97,9 @@ Phase 4.5 PASS（離線語料與映射契約）；不代表 Document RAG E2E 通
 - PDF、extraction、chunks 的相同輸入位元組重建與跨頁來源驗證通過。
 - 新 retrieval／generation 品質數字：NOT EXECUTED。
 
-Phase 5-1 prerequisite BLOCKED：一般 Windows 使用者情境找到 Docker Desktop 4.93.0 / Docker 29.8.1。
+以下為前次查核的歷史阻擋紀錄，已由 `DOCUMENT_RAG_PHASE5_1_ACCEPTANCE.md` 的重新驗證解除；不刪除原始觀察。
+
+Phase 5-1 prerequisite BLOCKED（歷史）：一般 Windows 使用者情境找到 Docker Desktop 4.93.0 / Docker 29.8.1。
 啟動既有安裝後曾讀到 Linux server 29.8.1，後續引擎程序已不在，named pipe `dockerDesktopLinuxEngine` 消失。
 退出原因尚未確認；不推論成缺少虛擬化功能或權限問題，不修改系統設定。
 尚未拉取 pgvector image、建立容器／volume／DB、安裝 extension 或驗證 vector(3072)。

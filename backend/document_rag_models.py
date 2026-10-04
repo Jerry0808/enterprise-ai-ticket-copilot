@@ -91,6 +91,8 @@ class KnowledgeDocument(DocumentRagModel, table=True):
     file_hash: str
     ingested_at: datetime = Field(default_factory=utc_now, sa_column=timestamp_column())
     is_active: bool = False
+    expected_chunk_count: int = 0
+    corpus_artifact_hash: str | None = None
 
 
 class KnowledgeChunk(DocumentRagModel, table=True):
@@ -120,6 +122,9 @@ class KnowledgeChunk(DocumentRagModel, table=True):
     embedding_dimension: int = DOCUMENT_EMBEDDING_DIMENSION
     embedding_task_type: str = "RETRIEVAL_DOCUMENT"
     embedded_at: datetime | None = Field(default=None, sa_column=Column(DateTime(timezone=True), nullable=True))
+    source_chunk_key: str | None = Field(default=None, unique=True)
+    provenance: dict | None = Field(default=None, sa_column=Column(JSON, nullable=True))
+    embedding_input_hash: str | None = None
 
 
 class DocumentRetrievalRun(DocumentRagModel, table=True):
@@ -129,6 +134,9 @@ class DocumentRetrievalRun(DocumentRagModel, table=True):
     # Direct column reference resolves the legacy FK across separate metadata.
     ticket_id: int = Field(sa_column=Column(Integer, ForeignKey(Ticket.__table__.c.id), nullable=False, index=True))
     retrieved_at: datetime = Field(default_factory=utc_now, sa_column=timestamp_column())
+    retrieval_config: dict | None = Field(default=None, sa_column=Column(JSON, nullable=True))
+    corpus_fingerprint: str | None = None
+    query_input_hash: str | None = None
 
 
 class TicketKnowledgeChunk(DocumentRagModel, table=True):
@@ -146,3 +154,16 @@ class TicketKnowledgeChunk(DocumentRagModel, table=True):
     rank: int
     similarity: float
     source_label: str
+
+
+class DocumentRagDraft(DocumentRagModel, table=True):
+    """Immutable generation → immutable retrieval run, not approval/audit state."""
+    __tablename__ = "document_rag_draft"
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    ticket_id: int = Field(sa_column=Column(Integer, ForeignKey(Ticket.__table__.c.id), nullable=False, index=True))
+    retrieval_run_id: UUID = Field(foreign_key="document_retrieval_run.id", index=True)
+    internal_reply: str
+    customer_reply: str
+    model: str
+    prompt_version: str
+    generated_at: datetime = Field(default_factory=utc_now, sa_column=timestamp_column())

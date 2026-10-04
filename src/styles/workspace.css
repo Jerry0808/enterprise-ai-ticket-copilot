@@ -120,6 +120,7 @@
 .review-guide dt { font-weight: 600; }.review-guide dd { margin: 4px 0 0; color: var(--muted); line-height: 1.7; }
 .review-caution { width: 100%; margin: -8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 @media (max-width: 760px) { .agent-workspace.queue-open .ticket-queue { flex: 1; min-height: 0; }.agent-workspace.queue-open .human-work-area { display: none; } }
+.knowledge-match:focus { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (min-width: 1800px) { .work-header { padding-inline: 32px; }.work-scroll { padding: 32px; } }
 @media (max-width: 1250px) { .verification-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }.draft-anchor { position: static; grid-row: 2; }.evidence-column { display: contents; }.customer-message { grid-row: 1; }.analysis-disclosure { grid-row: 4; }.knowledge-section { grid-row: 3; margin-top: 0; }.human-review-bar { padding-inline: 16px; }.work-header { padding-inline: 20px; }.work-scroll { padding: 20px; }.review-guide dl { grid-template-columns: 1fr; gap: 8px; } }
 @media (max-width: 950px) and (min-width: 761px) { .agent-workspace { grid-template-columns: 260px minmax(0, 1fr); }.queue-filters { gap: 4px; margin-inline: 12px; }.queue-filters button { font-size: 11px; }.ticket-workflow { gap: 4px; }.ticket-workflow li { gap: 4px; }.ticket-workflow strong { font-size: 11px; }.pii-protection { display: none; }.composer-actions { width: 100%; justify-content: flex-end; } }

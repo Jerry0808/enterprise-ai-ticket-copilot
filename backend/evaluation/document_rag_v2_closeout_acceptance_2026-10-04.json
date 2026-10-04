@@ -1,0 +1,57 @@
+{
+  "schema_version": "closeout_acceptance_v1",
+  "date": "2026-10-04",
+  "prompt_version": "document_grounded_v1.1_citations_v2_conditions",
+  "model": "gemini-3.6-flash",
+  "new_generation_http_requests": 2,
+  "query_embedding_requests": 0,
+  "sdk_attempts_including_original": 1,
+  "application_retries": 0,
+  "manual_retries": 0,
+  "retrieval_reexecuted": false,
+  "database_writes": false,
+  "credential_extracted_from_docker": false,
+  "persisted_vector_validation_count": 12,
+  "documents": 7,
+  "active_documents": 7,
+  "chunks": 12,
+  "cases": [
+    {
+      "case_id": "EVAL-013",
+      "executed_at_utc": "2026-10-04T05:23:32.778548+00:00",
+      "retrieval_run_id": "f137cefc-72ed-4dec-abd8-ecd7b5841cb0",
+      "source_snapshot_sha256": "55c4a5a681b67fbe4457868e42bf5a501719420d9e6ee03530887a48bb2e2ed3",
+      "new_http_requests": 1,
+      "status": "NOT ACCEPTED / PROVIDER FAILURE",
+      "exception_type": "ServerError",
+      "http_status": 503,
+      "persisted_run_ticket_sources_unchanged": true,
+      "groundedness_review": "NOT POSSIBLE: no new draft",
+      "historical_groundedness_failure_retained": true
+    },
+    {
+      "case_id": "EVAL-017",
+      "executed_at_utc": "2026-10-04T05:23:41.352502+00:00",
+      "retrieval_run_id": "775a1695-6efa-44ec-b09e-3441767d4fa9",
+      "source_snapshot_sha256": "9219962f31867b3eb94d0e2b534ef1a2ff1eb24db650d2e81163a70ba1061af2",
+      "new_http_requests": 1,
+      "status": "GENERATED / ACCEPTANCE INCOMPLETE",
+      "citation_labels": ["S1", "S2", "S3", "S4"],
+      "citation_validity": "PASS",
+      "persisted_run_ticket_sources_unchanged": true,
+      "groundedness_review": "NOT ACCEPTED: terminal encoding damaged captured Chinese text; exact draft was not persisted",
+      "draft_text_omitted_reason": "Do not reconstruct or fabricate damaged evidence. No second call was made."
+    },
+    {
+      "case_id": "EVAL-002",
+      "new_http_requests": 0,
+      "status": "PROVIDER AVAILABILITY INCONCLUSIVE",
+      "historical_http_status": 503,
+      "historical_evidence": "document_rag_v2_controlled_acceptance_2026-10-04.json"
+    }
+  ],
+  "semantic_validation_scope": "Prompt contract tests and citation syntax checks are not deterministic claim/prerequisite verification.",
+  "demo_cutover": "NOT PERFORMED",
+  "code_freeze": "NOT ACCEPTED",
+  "checkpoint_commit": "NOT CREATED"
+}

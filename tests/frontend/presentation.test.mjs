@@ -25,6 +25,23 @@ const ticket = {
 const render = (name, props) => renderToStaticMarkup(createElement(components[name], props))
 const workspaceProps = (value = ticket) => ({ tickets: [value], selectedTicket: value, search: '', statusFilter: 'All', onSearchChange() {}, onFilterChange() {}, onSelectTicket() {}, onCreate() {}, onResolve() {}, onRetry() {}, isLoading: false, loadError: '', aiPipelineStates: {}, sessionReplies: {}, onEditReply() {} })
 
+test('document sources expose version/page/section and internal citations never enter final editor', () => {
+  const value = { ...ticket, documentRagMode: true, documentInternalReply: '如核准才退款。[S1] <script>alert(1)</script>',
+    aiSuggestedReply: '如核准才退款。', relevantKnowledge: [{ id: 'synthetic-chunk', source_label: 'S1',
+      title: '<img src=x onerror=alert(1)>', category: 'Refund', content: '如核准才退款。',
+      document_version: '2.0.0', page_start: 1, page_end: 2, section_title: '退款前提', source_type: 'policy' }] }
+  const html = render('TicketWorkspace', workspaceProps(value))
+  assert.match(html, /第 1–2 頁/)
+  assert.match(html, /v2\.0\.0/)
+  assert.match(html, /正式政策/)
+  assert.match(html, /id="source-S1" tabindex="-1"/)
+  assert.match(html, /aria-label="查閱來源 \[S1\]"/)
+  assert.match(html, /<textarea[^>]*>如核准才退款。<\/textarea>/)
+  assert.doesNotMatch(html, /<script\b|<img\b[^>]*onerror/)
+  assert.match(html, /不寄送此版本/)
+  assert.match(html, /引用只證明來源標記有效，不保證內容正確/)
+})
+
 test('security audit payloads stay text across customer, AI, reply and knowledge fields', () => {
   for (const payload of ['<script>alert(1)</script>', '<img src=x onerror=alert(1)>', '<a href="javascript:alert(1)">click</a>']) {
     const value = { ...ticket, subject: payload, customerName: payload, message: payload,

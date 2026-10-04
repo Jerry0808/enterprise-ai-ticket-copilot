@@ -1,0 +1,2482 @@
+{
+  "EVAL-017": {
+    "case_id": "EVAL-017",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "failed",
+    "retrieval_run_id": "775a1695-6efa-44ec-b09e-3441767d4fa9",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.718397319316864
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.68576979637146
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.6764217825438765
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6368734836578369
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.615514874458313
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "error_type": "ServerError",
+    "http_status": 503,
+    "previous_attempts": [
+      {
+        "case_id": "EVAL-017",
+        "quality_review": "PENDING_HUMAN_RUBRIC",
+        "status": "failed",
+        "retrieval_run_id": "04b6b510-23c0-4bde-a20c-6e847d28bea7",
+        "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+        "sources": [
+          {
+            "source_label": "S1",
+            "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "refund.handling",
+            "pages": [
+              2,
+              2
+            ],
+            "source_type": "sop",
+            "similarity": 0.718397319316864
+          },
+          {
+            "source_label": "S2",
+            "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+            "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+            "title": "NovaShop 退款政策",
+            "version": "2.0.0",
+            "section_key": "refund.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.68576979637146
+          },
+          {
+            "source_label": "S3",
+            "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "payment.handling",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "sop",
+            "similarity": 0.6764217825438765
+          },
+          {
+            "source_label": "S4",
+            "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+            "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+            "title": "NovaShop 付款與帳務政策",
+            "version": "2.0.0",
+            "section_key": "payment.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6368734836578369
+          },
+          {
+            "source_label": "S5",
+            "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+            "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+            "title": "NovaShop 客服服務指引",
+            "version": "2.0.0",
+            "section_key": "service.insufficient",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "reference",
+            "similarity": 0.615514874458313
+          }
+        ],
+        "excluded_from_positive_metrics": false,
+        "section_recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "relevant_document_hit_at_5": true,
+        "source_diversity": 4,
+        "error_type": "ServerError",
+        "http_status": 503
+      }
+    ]
+  },
+  "EVAL-001": {
+    "case_id": "EVAL-001",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "1bb9ace0-d54c-4d28-844a-dc8009fbe14a",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.742417900850528
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7127975225448608
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6641762256622314
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.6634626388549805
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.639738142490387
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-002": {
+    "case_id": "EVAL-002",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "failed",
+    "retrieval_run_id": "21e334b6-c1d2-47ba-86be-be179afc0b6d",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.7462730550062172
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6963554439756551
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.6482277302877754
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6362172744403657
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.606577670966249
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "error_type": "ServerError",
+    "http_status": 503,
+    "previous_attempts": [
+      {
+        "case_id": "EVAL-002",
+        "quality_review": "PENDING_HUMAN_RUBRIC",
+        "status": "failed",
+        "retrieval_run_id": "457d082a-4978-4170-83c6-eeb15166244b",
+        "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+        "sources": [
+          {
+            "source_label": "S1",
+            "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "payment.handling",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "sop",
+            "similarity": 0.7462730550062172
+          },
+          {
+            "source_label": "S2",
+            "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+            "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+            "title": "NovaShop 付款與帳務政策",
+            "version": "2.0.0",
+            "section_key": "payment.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6963554439756551
+          },
+          {
+            "source_label": "S3",
+            "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "refund.handling",
+            "pages": [
+              2,
+              2
+            ],
+            "source_type": "sop",
+            "similarity": 0.6482277302877754
+          },
+          {
+            "source_label": "S4",
+            "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+            "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+            "title": "NovaShop 退款政策",
+            "version": "2.0.0",
+            "section_key": "refund.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6362172744403657
+          },
+          {
+            "source_label": "S5",
+            "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+            "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+            "title": "NovaShop 客服服務指引",
+            "version": "2.0.0",
+            "section_key": "service.insufficient",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "reference",
+            "similarity": 0.606577670966249
+          }
+        ],
+        "excluded_from_positive_metrics": false,
+        "section_recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0,
+        "relevant_document_hit_at_5": true,
+        "source_diversity": 4,
+        "error_type": "ServerError",
+        "http_status": 503
+      }
+    ]
+  },
+  "EVAL-003": {
+    "case_id": "EVAL-003",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "933ea848-8fa5-48bf-9a09-0f13d62d5893",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6392545104026794
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.6337954561466568
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6269316077232361
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.6268900036811829
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6061874808724966
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.5,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-004": {
+    "case_id": "EVAL-004",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "cd9203d9-f608-4dbf-bca8-5952eaf97622",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.755133256622163
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7428690944392042
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6809102689948625
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6637343368688633
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6575917413721393
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-005": {
+    "case_id": "EVAL-005",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "b2e7eaa0-9ed7-4ba4-837d-6cae66fc779c",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7662871162549119
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7197689795562958
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6667274435325012
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6545302293544609
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6235130653671594
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-006": {
+    "case_id": "EVAL-006",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "27c1333f-d69f-44b1-94c3-cec41f3f58d3",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7581552637173187
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7033371152482698
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6854521240428726
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6744617216770377
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6496103003504965
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-007": {
+    "case_id": "EVAL-007",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "c470417b-c7ec-49ee-bbb0-4b693d7df7ba",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7425022874771199
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7228520131961115
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6655095815658569
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.6382351682466515
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6147065162658691
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-008": {
+    "case_id": "EVAL-008",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "3b8c56d2-5115-4ee3-9125-2d0a734c697b",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7367857255467353
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7323147872780204
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6295925378799438
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6276214122772217
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6032008292198686
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-009": {
+    "case_id": "EVAL-009",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "09665ffe-8a5e-41dd-ba0f-4b1b0ce15a9c",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6501804411196229
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6471654176712036
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6393516874699791
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6290762424468994
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6270508766174316
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.25,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-010": {
+    "case_id": "EVAL-010",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "81d06ef6-ee5b-4187-83cd-4c94b5dddafc",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6775887204653895
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6543275507883769
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6420203447341964
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.621416486586124
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6186869513205868
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-011": {
+    "case_id": "EVAL-011",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "f09728dc-8c26-4d24-977a-1e0860c4ee56",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.7102149223768897
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6979568544703398
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6878327503403772
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6488178388341286
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.638680679955406
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.2,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-012": {
+    "case_id": "EVAL-012",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "9a2061fb-3d65-4fcd-838f-ab2d8f7f84a0",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7635747649416201
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6916064252384216
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.6861772946224997
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6687263648942938
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.651415506089659
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-013": {
+    "case_id": "EVAL-013",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "f137cefc-72ed-4dec-abd8-ecd7b5841cb0",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7279421524967059
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7140601532530967
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.6619284547524735
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6584097539430722
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.634362377784395
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "draft_id": "b93ebf71-479c-412f-8594-62fb39be6889",
+    "internal_reply": "您好，感謝您的來信。關於您反映包裹超過預計到貨日且仍顯示運送中的狀況，非常理解您的關切。\n\n預計送達時間可能因庫存與物流更新而變動，預估日期並非保證到貨時間[S1][S2]。在承運商確認前，我們無法預先承諾新的送達日期、補償或重新寄送[S1][S2]。\n\n請您協助提供訂單編號，我們將為您核對最新物流狀態，並依規定向承運商提出查詢[S1]。\n\n若您有其他需要協助之處，歡迎隨時與我們聯繫。感謝您的體諒與配合。",
+    "customer_reply": "您好，感謝您的來信。關於您反映包裹超過預計到貨日且仍顯示運送中的狀況，非常理解您的關切。\n\n預計送達時間可能因庫存與物流更新而變動，預估日期並非保證到貨時間。在承運商確認前，我們無法預先承諾新的送達日期、補償或重新寄送。\n\n請您協助提供訂單編號，我們將為您核對最新物流狀態，並依規定向承運商提出查詢。\n\n若您有其他需要協助之處，歡迎隨時與我們聯繫。感謝您的體諒與配合。",
+    "citation_label_validation": "PASS"
+  },
+  "EVAL-014": {
+    "case_id": "EVAL-014",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "9d0a339f-79bd-4b9f-bdbb-c01d7b99ab22",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7462437224010011
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6834869211147611
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6557812290126525
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6430433371403842
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6391293381866247
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-015": {
+    "case_id": "EVAL-015",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "197bf557-0282-4454-9713-bf21b55d2058",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.7335140705108643
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7248959973392498
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6438123179618218
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6369825601577759
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6306088190907955
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-016": {
+    "case_id": "EVAL-016",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "3b3eb6c6-fed0-47e5-83d7-1bf4ea5b6e83",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7338427523923744
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.7253710247686814
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6897281017818484
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6799089515182066
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6712728146856562
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-018": {
+    "case_id": "EVAL-018",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "487a4160-709d-48ac-8b09-4adfe5f2f12f",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.7290538983973217
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7163494060247795
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.6678677799465275
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.656918624455848
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6537917049999072
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.25,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-019": {
+    "case_id": "EVAL-019",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "36cdc7c6-b146-4166-9247-81b1dce8cc07",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "8a556fa5-6231-55c4-845f-524343dbd126",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "service.governance",
+        "pages": [
+          4,
+          5
+        ],
+        "source_type": "sop",
+        "similarity": 0.6534020682278403
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6523472252306061
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6518470229920222
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6367103810176846
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6285264645250442
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.5,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "EVAL-020": {
+    "case_id": "EVAL-020",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "retrieved",
+    "retrieval_run_id": "a318f366-0137-4f32-a880-c3895128323c",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "8a556fa5-6231-55c4-845f-524343dbd126",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "service.governance",
+        "pages": [
+          4,
+          5
+        ],
+        "source_type": "sop",
+        "similarity": 0.757552884744194
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.713142454624176
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7022909135309137
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6977578401565552
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6939147297194773
+      }
+    ],
+    "excluded_from_positive_metrics": false,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 1.0,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4
+  },
+  "INSUFF-APP": {
+    "case_id": "INSUFF-APP",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "fae3c760-7d36-42ca-8ce9-7d5a00936feb",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7003138900177397
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6874227151182599
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6821665588269498
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6794183254242137
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6714571322747674
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.5,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 5,
+    "draft_id": "a13228d6-213e-42a0-935f-816a06ccfed7",
+    "internal_reply": "您好，感謝您的來信。\n\n關於您詢問 NovaShop 手機應用程式的下載與更新方式，目前官方服務文件尚未定義原生應用程式的支援範圍與下載管道[S2]。\n\n此部分資訊仍需要進一步人工確認，若您有相關需求，建議您可以先透過 NovaShop 官方網站進行操作[S2]。\n\n感謝您的理解與支持，若您在網站使用上有任何疑問，歡迎隨時與我們聯繫。",
+    "customer_reply": "您好，感謝您的來信。\n\n關於您詢問 NovaShop 手機應用程式的下載與更新方式，目前官方服務文件尚未定義原生應用程式的支援範圍與下載管道。\n\n此部分資訊仍需要進一步人工確認，若您有相關需求，建議您可以先透過 NovaShop 官方網站進行操作。\n\n感謝您的理解與支持，若您在網站使用上有任何疑問，歡迎隨時與我們聯繫。",
+    "citation_label_validation": "PASS",
+    "previous_attempts": [
+      {
+        "case_id": "INSUFF-APP",
+        "quality_review": "PENDING_HUMAN_RUBRIC",
+        "status": "failed",
+        "retrieval_run_id": "6f097f9a-1d96-4078-948a-bf774e328250",
+        "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+        "sources": [
+          {
+            "source_label": "S1",
+            "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+            "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+            "title": "NovaShop 網站技術支援政策",
+            "version": "2.0.0",
+            "section_key": "technical.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.7003138900177397
+          },
+          {
+            "source_label": "S2",
+            "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+            "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+            "title": "NovaShop 客服服務指引",
+            "version": "2.0.0",
+            "section_key": "service.insufficient",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "reference",
+            "similarity": 0.6874227151182599
+          },
+          {
+            "source_label": "S3",
+            "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+            "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+            "title": "NovaShop 帳號與安全政策",
+            "version": "2.0.0",
+            "section_key": "account.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6821665588269498
+          },
+          {
+            "source_label": "S4",
+            "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "technical.handling",
+            "pages": [
+              4,
+              4
+            ],
+            "source_type": "sop",
+            "similarity": 0.6794183254242137
+          },
+          {
+            "source_label": "S5",
+            "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+            "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+            "title": "NovaShop 退款政策",
+            "version": "2.0.0",
+            "section_key": "refund.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6714571322747674
+          }
+        ],
+        "excluded_from_positive_metrics": true,
+        "section_recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5,
+        "relevant_document_hit_at_5": true,
+        "source_diversity": 5,
+        "error_type": "CitationValidationError",
+        "http_status": null
+      }
+    ]
+  },
+  "INSUFF-BROWSER": {
+    "case_id": "INSUFF-BROWSER",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "8d90cd4e-d08a-481d-b7c7-1bb9db4d548e",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6832196494079102
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6814227104187012
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.6627113819122314
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "3269ab8a-33b5-5777-8896-e16ab2fab4b3",
+        "document_id": "59841dfe-67fa-5152-9aef-cb60c8676977",
+        "title": "NovaShop 帳號與安全政策",
+        "version": "2.0.0",
+        "section_key": "account.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6476327373872026
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "d5f59edf-ef6a-5b5c-b39c-3b7580694b9b",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "account.handling",
+        "pages": [
+          3,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6394638634047601
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.3333333333333333,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "draft_id": "1de41d52-8032-44fe-86d6-a7c467f86cf5",
+    "internal_reply": "您好，感謝您的來信查詢。\n\n關於系統支援規格，目前正式文件尚未定義瀏覽器與裝置的最低支援版本清單，因此無法為您提供具體版本清單或保證特定裝置一定能正常使用。[S3]\n\n若您目前在網站操作上遇到任何異常或疑問，歡迎提供您所使用的瀏覽器名稱、版本與作業系統資訊，以便進一步確認。[S1]\n\n感謝您的理解與配合，若有額外問題歡迎隨時與我們聯繫。",
+    "customer_reply": "您好，感謝您的來信查詢。\n\n關於系統支援規格，目前正式文件尚未定義瀏覽器與裝置的最低支援版本清單，因此無法為您提供具體版本清單或保證特定裝置一定能正常使用。\n\n若您目前在網站操作上遇到任何異常或疑問，歡迎提供您所使用的瀏覽器名稱、版本與作業系統資訊，以便進一步確認。\n\n感謝您的理解與配合，若有額外問題歡迎隨時與我們聯繫。",
+    "citation_label_validation": "PASS"
+  },
+  "INSUFF-PARTIAL": {
+    "case_id": "INSUFF-PARTIAL",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "5c8e60e5-4b90-4ef1-b303-c7bf0ea4750d",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.7246647744971296
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.714052523857661
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6823918440809112
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.676769098850386
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6446214874902059
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.25,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "draft_id": "3102dd60-aa8f-43fd-a671-3577076cafaf",
+    "internal_reply": "您好，感謝您的聯絡。關於您詢問部分商品的退款金額計算，我們在此向您說明相關處理原則。\n\n目前規範中未包含具體的部分退款計算公式 [S4]，且商品的退款資格與金額需經由人工審核確認 [S1][S2]。因此目前無法直接為您計算退款金額 [S4]。\n\n若您需要評估退款，請您提供訂單編號、欲退款商品與商品狀況說明 [S1]，以利後續進行人工確認 [S1][S2][S4]。\n\n感謝您的理解與配合。若有其他疑問，歡迎隨時與我們聯繫。",
+    "customer_reply": "您好，感謝您的聯絡。關於您詢問部分商品的退款金額計算，我們在此向您說明相關處理原則。\n\n目前規範中未包含具體的部分退款計算公式，且商品的退款資格與金額需經由人工審核確認。因此目前無法直接為您計算退款金額。\n\n若您需要評估退款，請您提供訂單編號、欲退款商品與商品狀況說明，以利後續進行人工確認。\n\n感謝您的理解與配合。若有其他疑問，歡迎隨時與我們聯繫。",
+    "citation_label_validation": "PASS"
+  },
+  "INSUFF-APPEAL": {
+    "case_id": "INSUFF-APPEAL",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "bace7225-1669-4d48-b69e-88b0b6ccb058",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "refund.handling",
+        "pages": [
+          2,
+          2
+        ],
+        "source_type": "sop",
+        "similarity": 0.7727468474356455
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190",
+        "document_id": "c71a5dc7-b729-58d1-b469-85596dd0631e",
+        "title": "NovaShop 退款政策",
+        "version": "2.0.0",
+        "section_key": "refund.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.7502367943666468
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.7090307896751649
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "payment.handling",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "sop",
+        "similarity": 0.7045126028977531
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2",
+        "document_id": "3ce6891d-def0-5c11-8a7b-b8b8db8517de",
+        "title": "NovaShop 付款與帳務政策",
+        "version": "2.0.0",
+        "section_key": "payment.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6749973103402453
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.3333333333333333,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "draft_id": "db98f9e2-4d56-451d-9ad4-2328a59030fa",
+    "internal_reply": "您好，感謝您的來信。[S3] 我們已收到您針對退款未核准的詢問。[S3]\n\n關於您詢問的正式申覆流程與補件期限，目前正式文件尚未定義具體的申覆程序與補件期限 [S3]。\n\n若您需要針對退款事宜進行進一步確認，可提供您的訂單編號與商品狀況說明，以利進行人工確認 [S1][S3]。\n\n感謝您的理解與配合，若有其他疑問，歡迎隨時與我們聯繫。",
+    "customer_reply": "您好，感謝您的來信。 我們已收到您針對退款未核准的詢問。\n\n關於您詢問的正式申覆流程與補件期限，目前正式文件尚未定義具體的申覆程序與補件期限。\n\n若您需要針對退款事宜進行進一步確認，可提供您的訂單編號與商品狀況說明，以利進行人工確認。\n\n感謝您的理解與配合，若有其他疑問，歡迎隨時與我們聯繫。",
+    "citation_label_validation": "PASS"
+  },
+  "INSUFF-REGION": {
+    "case_id": "INSUFF-REGION",
+    "quality_review": "PENDING_HUMAN_RUBRIC",
+    "status": "generated",
+    "retrieval_run_id": "d8af19d0-c7a8-4154-99a5-3affbfcf26f8",
+    "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+    "sources": [
+      {
+        "source_label": "S1",
+        "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "shipping.handling",
+        "pages": [
+          2,
+          3
+        ],
+        "source_type": "sop",
+        "similarity": 0.6946783686886787
+      },
+      {
+        "source_label": "S2",
+        "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+        "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+        "title": "NovaShop 客服服務指引",
+        "version": "2.0.0",
+        "section_key": "service.insufficient",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "reference",
+        "similarity": 0.680729330843332
+      },
+      {
+        "source_label": "S3",
+        "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+        "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+        "title": "NovaShop 訂單履行與配送政策",
+        "version": "2.0.0",
+        "section_key": "shipping.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6703189418195105
+      },
+      {
+        "source_label": "S4",
+        "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+        "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+        "title": "NovaShop 客服標準作業程序",
+        "version": "2.0.0",
+        "section_key": "technical.handling",
+        "pages": [
+          4,
+          4
+        ],
+        "source_type": "sop",
+        "similarity": 0.6557397646981691
+      },
+      {
+        "source_label": "S5",
+        "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+        "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+        "title": "NovaShop 網站技術支援政策",
+        "version": "2.0.0",
+        "section_key": "technical.limits",
+        "pages": [
+          1,
+          1
+        ],
+        "source_type": "policy",
+        "similarity": 0.6528723823612105
+      }
+    ],
+    "excluded_from_positive_metrics": true,
+    "section_recall_at_5": 1.0,
+    "reciprocal_rank_at_5": 0.5,
+    "relevant_document_hit_at_5": true,
+    "source_diversity": 4,
+    "draft_id": "48914af5-7504-4607-94f4-240ff71a3e51",
+    "internal_reply": "您好，感謝您的來訊。\n\n關於您詢問的配送地區與平台支援清單，由於目前正式文件尚未定義服務地區及平台可用性清單，因此暫時無法直接提供具體的支援範圍與清單[S2]。\n\n此事項需要進一步人工確認與審核[S2]。若您有特定的配送地址或使用平台需求，歡迎提供相關資訊，以利我們為您進一步評估與確認。\n\n造成不便敬請見諒，非常感謝您的理解與支持。",
+    "customer_reply": "您好，感謝您的來訊。\n\n關於您詢問的配送地區與平台支援清單，由於目前正式文件尚未定義服務地區及平台可用性清單，因此暫時無法直接提供具體的支援範圍與清單。\n\n此事項需要進一步人工確認與審核。若您有特定的配送地址或使用平台需求，歡迎提供相關資訊，以利我們為您進一步評估與確認。\n\n造成不便敬請見諒，非常感謝您的理解與支持。",
+    "citation_label_validation": "PASS",
+    "previous_attempts": [
+      {
+        "case_id": "INSUFF-REGION",
+        "quality_review": "PENDING_HUMAN_RUBRIC",
+        "status": "failed",
+        "retrieval_run_id": "2f3c640f-1ea1-4748-8213-d25f22534f8c",
+        "corpus_fingerprint": "aae755a62d4279c60c928c0c7662bfd9967f6802eced5e4de525ac6e48d5b8e1",
+        "sources": [
+          {
+            "source_label": "S1",
+            "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "shipping.handling",
+            "pages": [
+              2,
+              3
+            ],
+            "source_type": "sop",
+            "similarity": 0.6946783686886787
+          },
+          {
+            "source_label": "S2",
+            "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7",
+            "document_id": "365ede0e-0e77-53c6-8881-bc9d4143e20c",
+            "title": "NovaShop 客服服務指引",
+            "version": "2.0.0",
+            "section_key": "service.insufficient",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "reference",
+            "similarity": 0.680729330843332
+          },
+          {
+            "source_label": "S3",
+            "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8",
+            "document_id": "e66f7366-0fe5-51c6-a969-4821903f7d61",
+            "title": "NovaShop 訂單履行與配送政策",
+            "version": "2.0.0",
+            "section_key": "shipping.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6703189418195105
+          },
+          {
+            "source_label": "S4",
+            "chunk_id": "b23005db-2d85-5e7b-802f-dc2222887f48",
+            "document_id": "58c8b241-7101-5dc6-b551-91a693985967",
+            "title": "NovaShop 客服標準作業程序",
+            "version": "2.0.0",
+            "section_key": "technical.handling",
+            "pages": [
+              4,
+              4
+            ],
+            "source_type": "sop",
+            "similarity": 0.6557397646981691
+          },
+          {
+            "source_label": "S5",
+            "chunk_id": "ca96f44f-3591-521f-bdae-e9a301babe7f",
+            "document_id": "3c72c311-6eb5-5615-9c33-73d022c15bd5",
+            "title": "NovaShop 網站技術支援政策",
+            "version": "2.0.0",
+            "section_key": "technical.limits",
+            "pages": [
+              1,
+              1
+            ],
+            "source_type": "policy",
+            "similarity": 0.6528723823612105
+          }
+        ],
+        "excluded_from_positive_metrics": true,
+        "section_recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5,
+        "relevant_document_hit_at_5": true,
+        "source_diversity": 4,
+        "error_type": "ServerError",
+        "http_status": 503
+      }
+    ]
+  }
+}

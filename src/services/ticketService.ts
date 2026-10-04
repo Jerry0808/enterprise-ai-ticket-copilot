@@ -8,6 +8,13 @@ import { API_BASE_URL } from '../config/api'
 import type { ResponseOrigin } from '../utils/sessionReply'
 
 interface ApiTicket {
+  document_context?: {
+    mode: 'document'
+    internal_reply: string | null
+    generation_id: string | null
+    retrieval_run_id: string | null
+    sources: KnowledgeEntry[]
+  } | null
   id: number
 
   customer_name: string
@@ -71,6 +78,12 @@ function normalizeStatus(status: string): Ticket['status'] {
 
 function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
   return {
+    ...(apiTicket.document_context ? {
+      documentInternalReply: apiTicket.document_context.internal_reply ?? '',
+      documentGenerationId: apiTicket.document_context.generation_id ?? '',
+      documentRetrievalRunId: apiTicket.document_context.retrieval_run_id ?? '',
+      documentRagMode: true,
+    } : {}),
     backendId: apiTicket.id,
     id: `TK-${String(apiTicket.id).padStart(4, '0')}`,
 
@@ -88,7 +101,7 @@ function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
     status: normalizeStatus(apiTicket.status),
 
     aiSummary: apiTicket.ai_summary,
-    relevantKnowledge: [],
+    relevantKnowledge: apiTicket.document_context?.sources ?? [],
     aiSuggestedReply: apiTicket.ai_suggested_reply,
 
     finalResponse: apiTicket.final_response,
@@ -113,6 +126,7 @@ export async function loadTickets(): Promise<Ticket[]> {
   const tickets = await Promise.all(
     data.map(async (apiTicket) => {
       const ticket = apiTicketToTicket(apiTicket)
+      if (apiTicket.document_context) return ticket
 
       try {
         const relevantKnowledge =

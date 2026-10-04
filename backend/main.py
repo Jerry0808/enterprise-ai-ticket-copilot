@@ -7,6 +7,24 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 from database import create_db_and_tables, get_session
 from seed_knowledge import seed_knowledge
+from services.document_workflow_service import document_context, run_document_workflow, detached_ticket
+from models import DocumentSourcePublic
+
+
+def rag_mode():
+    mode = os.getenv("RAG_MODE", "legacy")
+    if mode not in {"legacy", "document"}:
+        raise ValueError("RAG_MODE must explicitly be legacy or document")
+    return mode
+
+
+def execute_ai_workflow(session, ticket_id):
+    if rag_mode() == "document":
+        engine = session.get_bind()
+        session.rollback()
+        return run_document_workflow(engine=engine, ticket_id=ticket_id, analyze=analyze_ticket)
+    return run_ticket_ai_workflow(session=session, ticket_id=ticket_id, analyze=analyze_ticket,
+        retrieval_service=semantic_retrieval_service, generate_reply=generate_suggested_reply)
 from services.llm_service import (
     analyze_ticket,
     generate_suggested_reply,
@@ -96,8 +114,14 @@ def get_cors_origins(configured_origins: str | None = None) -> list[str]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    mode = rag_mode()
+    if mode == "document":
+        from database import engine
+        if engine.dialect.name != "postgresql":
+            raise RuntimeError("Document mode requires PostgreSQL; SQLite fallback is prohibited")
     create_db_and_tables()
-    seed_knowledge()
+    if mode == "legacy":
+        seed_knowledge()
     yield
 
 
@@ -125,6 +149,7 @@ def health_check():
     return {
         "status": "ok",
         "service": "AI Customer Support Ticket Copilot API",
+        "rag_mode": rag_mode(),
     }
 
 
@@ -159,13 +184,7 @@ def sync_email_inbox(
         ) from error
 
     workflow_results = [
-        run_ticket_ai_workflow(
-            session=session,
-            ticket_id=ticket_id,
-            analyze=analyze_ticket,
-            retrieval_service=semantic_retrieval_service,
-            generate_reply=generate_suggested_reply,
-        )
+        execute_ai_workflow(session, ticket_id)
         for ticket_id in result.ticket_ids
     ]
 
@@ -196,6 +215,8 @@ def link_ticket_knowledge(
     request: TicketKnowledgeLinkRequest,
     session: SessionDep,
 ):
+    if rag_mode() == "document":
+        raise HTTPException(status_code=409, detail="Legacy article linking is disabled in document mode")
     ticket = session.get(Ticket, ticket_id)
 
     if not ticket:
@@ -268,6 +289,7 @@ def get_tickets(session: SessionDep):
             ticket,
             update={
                 "email_delivery_submitted": ticket.id in deliveries_by_ticket,
+                "document_context": document_context(session, ticket.id) if rag_mode() == "document" else None,
                 "email_delivery_submitted_at": (
                     deliveries_by_ticket[ticket.id].submitted_at
                     if ticket.id in deliveries_by_ticket
@@ -283,6 +305,8 @@ def get_knowledge(
     session: SessionDep,
     category: str | None = Query(default=None),
 ):
+    if rag_mode() == "document":
+        raise HTTPException(status_code=409, detail="Legacy knowledge catalog is disabled in document mode")
     statement = select(KnowledgeEntry)
 
     if category is not None:
@@ -294,7 +318,8 @@ def get_knowledge(
 
 @app.get(
     "/tickets/{ticket_id}/knowledge",
-    response_model=list[KnowledgeEntry],
+    response_model=list[DocumentSourcePublic],
+    response_model_exclude_none=True,
 )
 def get_ticket_knowledge(
     ticket_id: int,
@@ -308,6 +333,8 @@ def get_ticket_knowledge(
             detail="Ticket not found",
         )
 
+    if rag_mode() == "document":
+        return document_context(session, ticket_id)["sources"]
     return get_persisted_ticket_knowledge(
         session=session,
         ticket_id=ticket_id,
@@ -326,6 +353,8 @@ def retrieve_ticket_knowledge(
     ticket_id: int,
     session: SessionDep,
 ):
+    if rag_mode() == "document":
+        raise HTTPException(status_code=409, detail="Use document workflow; legacy retrieval is disabled")
     ticket = session.get(Ticket, ticket_id)
     if not ticket:
         raise HTTPException(status_code=404, detail="Ticket not found")
@@ -368,13 +397,7 @@ def run_ai_workflow(
     session: SessionDep,
 ):
     try:
-        return run_ticket_ai_workflow(
-            session=session,
-            ticket_id=ticket_id,
-            analyze=analyze_ticket,
-            retrieval_service=semantic_retrieval_service,
-            generate_reply=generate_suggested_reply,
-        )
+        return execute_ai_workflow(session, ticket_id)
     except ResolvedTicketAiConflict as error:
         raise HTTPException(status_code=409, detail="Resolved Tickets cannot be changed by AI") from error
     except TicketNotFoundError as error:
@@ -412,12 +435,15 @@ def resolve_ticket(
             ),
         )
     try:
-        return resolve_ticket_business(
+        resolved = resolve_ticket_business(
             session=session,
             ticket_id=ticket_id,
             final_response=request.final_response,
             response_origin=request.response_origin,
         )
+        return TicketPublic.model_validate(resolved, update={
+            "document_context": document_context(session, ticket_id) if rag_mode() == "document" else None,
+        })
     except ResolutionTicketNotFoundError as error:
         raise HTTPException(status_code=404, detail="Ticket not found") from error
     except TicketAlreadyResolvedError as error:
@@ -518,6 +544,7 @@ def send_email_and_resolve_ticket(
             update={
                 "email_delivery_submitted": True,
                 "email_delivery_submitted_at": delivery.submitted_at,
+                "document_context": document_context(session, ticket_id) if rag_mode() == "document" else None,
             },
         ),
         delivery=EmailOutboundDeliveryPublic.model_validate(delivery),
@@ -529,6 +556,21 @@ def run_ai_reply(
     ticket_id: int,
     session: SessionDep,
 ):
+    if rag_mode() == "document":
+        from services.document_workflow_service import reply_from_latest_run
+        engine = session.get_bind()
+        session.rollback()
+        try:
+            reply_from_latest_run(engine, ticket_id)
+            return TicketPublic.model_validate(session.get(Ticket, ticket_id), update={
+                "document_context": document_context(session, ticket_id),
+            })
+        except TicketNotFoundError:
+            raise HTTPException(status_code=404, detail="Ticket not found") from None
+        except ResolvedTicketAiConflict:
+            raise HTTPException(status_code=409, detail="Resolved Tickets cannot be changed by AI") from None
+        except Exception:
+            raise HTTPException(status_code=503, detail="Document reply unavailable; manual response remains available") from None
     # 1. 讀取 Ticket
     ticket = session.get(Ticket, ticket_id)
 

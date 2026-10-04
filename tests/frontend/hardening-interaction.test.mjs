@@ -45,6 +45,37 @@ async function fixture(sendResult) {
   return { context, page, sends }
 }
 
+test('document citation keyboard activation focuses the bound source without replacing human edits', async () => {
+  const { context, page } = await fixture()
+  try {
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [{ ...tickets[0],
+      ai_suggested_reply: '如核准才退款。', document_context: { mode: 'document', generation_id: 'fake-generation',
+        retrieval_run_id: 'fake-run', internal_reply: '如核准才退款。[S1]', sources: [{ id: 'fake-chunk',
+          title: '合成退款政策', category: 'Refund', content: '如核准才退款。', source_label: 'S1',
+          document_version: '2.0.0', section_title: '退款前提', page_start: 1, page_end: 2, source_type: 'policy' }] } }] }))
+    await page.reload()
+    await expect(page.locator('#agent-reply')).toHaveValue('如核准才退款。')
+    await page.locator('#agent-reply').fill('客服人工回覆，仍待核對。')
+    await page.getByText('查看 AI 原始草稿與內部來源引用（不寄送此版本）', { exact: true }).click()
+    const citation = page.getByRole('button', { name: '查閱來源 [S1]', exact: true })
+    await citation.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#source-S1')).toBeFocused()
+    await expect(page.locator('#agent-reply')).toHaveValue('客服人工回覆，仍待核對。')
+    await citation.focus()
+    await page.keyboard.press('Space')
+    await expect(page.locator('#source-S1')).toBeFocused()
+    for (const [width, height] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [800, 900], [375, 812]]) {
+      await page.setViewportSize({ width, height })
+      await expect(page.locator('#agent-reply')).toBeVisible()
+      const layout = await page.evaluate(() => ({ width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight, viewportWidth: innerWidth, viewportHeight: innerHeight }))
+      assert.ok(layout.width <= layout.viewportWidth + 1, `horizontal overflow at ${width}`)
+      assert.ok(layout.height <= layout.viewportHeight + 1, `whole-page scroll at ${width}`)
+    }
+  } finally { await context.close() }
+})
+
 test('search and filters never replace the active editor; explicit switching remains guarded', async () => {
   const { context, page } = await fixture()
   try {

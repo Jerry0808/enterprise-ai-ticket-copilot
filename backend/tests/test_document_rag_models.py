@@ -61,7 +61,7 @@ class DocumentRagModelTests(unittest.TestCase):
 
     def test_metadata_is_isolated_and_import_has_no_database_side_effects(self):
         new_tables = set(DocumentRagModel.metadata.tables)
-        self.assertEqual(len(new_tables), 4)
+        self.assertEqual(len(new_tables), 5)
         self.assertTrue(new_tables.isdisjoint(SQLModel.metadata.tables))
         result = subprocess.run([sys.executable, "-B", "-c",
             "import sys; from sqlmodel import SQLModel; import models; before=set(SQLModel.metadata.tables); import document_rag_models; assert before==set(SQLModel.metadata.tables); assert not {'database','main','google.genai'}.intersection(sys.modules)"],

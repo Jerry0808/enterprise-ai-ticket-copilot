@@ -3,7 +3,35 @@
 2026-10-04，依本機 working tree；不是 main branch 已提交功能清單。
 程式碼仍是事實來源。歷史測試通過數不能當作本輪最新執行結果。
 
+## 最新開發收尾結果
+
+文件回覆已增加一般性條件行動契約，版本為 `document_grounded_v1.1_citations_v2_conditions`。
+聚焦測試通過，但真實驗收未完成：EVAL-013 一次請求收到 HTTP 503；
+EVAL-017 一次生成成功且引用有效，終端中文擷取損壞，完整品質審查不能宣告通過。
+EVAL-002 沒有重跑，維持供應商可用性無法判定。
+沒有新檢索／向量 API（應用介面）呼叫、資料庫寫入、寄信或結案。
+既有兩案來源及工單快照不變；7 份啟用文件、12 個區塊、12 組有效向量不變。
+因此本輪不切換展示主版本、不宣告正式凍結、不提交；保留工作樹修正與失敗證據。
+`DOCUMENT_RAG_V2_FINAL_ACCEPTANCE.md` 的最新收尾段落優先於下方歷史快照。
+
 ## 執行中的正式路徑
+
+### 目前新增能力與切換邊界（2026-10-04）
+
+下方 Article-level RAG（文章型檢索）仍是預設 `RAG_MODE=legacy` 路徑。
+`RAG_MODE=document` 是獨立、明確選擇的文件路徑，不混合文章來源、不無聲回退。
+文件模式要求 PostgreSQL；SQLite 在啟動建表前被拒絕。
+
+- Phase 5：隔離 DB 已保存 7 份文件、12 個 chunks（切塊），12 個真實 Gemini 文件向量全部成功；重跑全數跳過，7 份版本已通過完整性檢查啟用。
+- Phase 6–9：精確餘弦檢索、追加檢索紀錄、草稿綁定檢索紀錄、引用驗證與分離客戶回覆已實作。
+- Phase 10：文件來源版本／章節／頁碼與內部引用按鈕已接入既有工作台；人工最終回覆不含系統加入的引用標記。
+- Phase 11：25 案真實查詢向量與 PostgreSQL 檢索已執行；16 案正向指標的文件 Hit@5=100%、必要章節 Recall@5=100%、MRR@5=0.96875。
+- 生成驗收未完成：目前最新結果有 6 個成功草稿；EVAL-017／EVAL-002 供應商 503 未取得可用新草稿；曾有引用驗證失敗，沒有放寬驗證。配送草稿仍需核對承運商查詢前置條件。
+- 最新受控驗收已結束：EVAL-017 新生成 1 次成功並通過本案有據性檢查；EVAL-002 新生成 1 次仍回 503／UNAVAILABLE，未接受；EVAL-013 未重生，既有稿因承運商查詢前提未保留而判有據性 FAIL。上述 6 個成功草稿與 503 描述是前次快照，不是本轮新結果。新受控紀錄另存 `backend/evaluation/document_rag_v2_controlled_acceptance_2026-10-04.json`，舊證據不覆寫。
+- 沒有正式 cutover（來源切換），沒有 Frozen（凍結）宣稱。舊指標不能當作新文件檢索成果。
+
+詳見 `DOCUMENT_RAG_V2_FINAL_ACCEPTANCE.md`、`OWNER_TECHNICAL_GUIDE.md`。
+下方「尚無持久化／檢索／引用」描述是 Phase 5 前歷史快照，不再代表最新工作樹。
 
 ```text
 React → FastAPI → 工單保存
@@ -42,10 +70,12 @@ Phase 4.5 已依使用者批准的限定範圍重組 canonical corpus：7 份文
 `backend/document_rag_models.py` 不接入既有 `database.py` 的 create_all。
 schema 文件描述的是可選模型，不是已啟用 PostgreSQL persistence。
 
-**尚無：pgvector persistence、document retrieval、RetrievalRun 寫入、Citation。**
-Phase 5-1 已做環境檢查：Docker 啟動後引擎無法保持可用，後續 named pipe 連線失敗，退出原因未確認。
-尚未建立容器／DB、匯入語料或呼叫 Gemini；沒有 PostgreSQL／pgvector 驗收證據。
-詳見 `CANONICAL_KNOWLEDGE_PHASE4_5.md` 的實際驗收與阻擋紀錄。
+**尚無：正式 corpus／embedding persistence、document retrieval、RetrievalRun 寫入、Citation。**
+Phase 5-1 已重新啟動 Docker，七次 engine check 跨 64 秒通過。
+隔離容器僅綁定 `127.0.0.1:5433`，DB 為 `ticket_copilot_rag_phase5`。
+PostgreSQL 17.11／pgvector 0.8.7、vector(3072) 真實提交讀回、模型讀回、跨 metadata FK 與約束已通過。
+僅建立隔離 schema；沒有匯入正式語料、保留測試資料或呼叫 Gemini。
+詳見 `DOCUMENT_RAG_PHASE5_1_ACCEPTANCE.md`。原 Windows PostgreSQL 不變。
 
 ## Pre-Phase-5：文件外送 contract（契約）
 
@@ -78,17 +108,17 @@ Article provider response 與 DocumentEmbedding 儲存適配器共用核心。
 ## 未實作與歷史文件
 
 - Authentication、RBAC、正式 production deployment 均未實作。
-- 沒有新增 queue、Docker、ANN index、Hybrid Search 或 Reranking。
+- 沒有新增 queue、ANN index、Hybrid Search 或 Reranking；Docker 僅用於隔離 Document RAG 驗證資料庫。
 - `ARCHITECTURE.md`、`TECH_EXPLAINER.md`、`DEMO_SCRIPT.md` 已標 Historical / Superseded；保留歷史，不作現況依據。
 - Phase 1–4 文件是各階段成果記錄；`backend/DEMO_DATASET.md` 仍描述可用種子工具，無需封存。
 
 ## Phase 5 尚需先決條件
 
-使用者已批准自主 Phase 5–11；仍須先在隔離 PostgreSQL 驗證 pgvector extension、權限、跨 metadata FK、vector(3072) 真實讀寫。
-前次查核未找到可用 vector extension，也沒有建立隔離 DB 的權限；本輪未重查或修復，不能聲稱已解除。
+使用者已批准自主 Phase 5–11；隔離 PostgreSQL／pgvector 的 Phase 5-1 先決條件現已通過。
+先前 Docker 引擎中止的原因未定；重新啟動後未重現，沒有據此推論 WSL／虛擬化／ACL 故障。
 尚須整合版本啟用／冪等匯入／embedding input hash 與 resume；這些不屬本輪完成項目。
 
-## 本輪驗證快照：Pre-Phase-5 Closeout
+## 歷史驗證快照：Pre-Phase-5 Closeout（不是目前 Phase 5-1 結果）
 
 - 後端完整隔離回歸：197 / 197；新增文件安全 6 項、共用向量驗證 4 項。
 - 前端呈現／安全回歸：21 / 21；實際瀏覽器互動回歸：3 / 3。

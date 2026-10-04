@@ -7,7 +7,7 @@ AI Customer Support Ticket Copilot
 **AI assists. Human decides.（AI 協助，人類決定。）**
 
 > 工作樹的階段現況與安全邊界見 [Current State（目前實作狀態）](docs/CURRENT_STATE.md)。
-> 正式路徑仍為 Article-level RAG（文章層級檢索）。Document RAG Phase 4.5 已重組限定範圍的合成正式文件：7 份文件、11 頁、12 個完整章節／切塊；來源登錄表只索引文件正文。持久化、文件檢索與引用尚未驗收，不沿用舊文章檢索數字宣稱文件 RAG 品質。詳見 `docs/CANONICAL_KNOWLEDGE_PHASE4_5.md`。
+> 預設路徑仍為 Article-level RAG（文章層級檢索），尚未完成正式切換。`RAG_MODE=document` 明確啟用文件模式：7 份正式合成文件、12 個章節／切塊已在隔離 PostgreSQL + pgvector（資料庫與向量擴充）持久化並完成真實 Gemini 向量生成。文件模式不退回舊文章或 SQLite（測試資料庫）。最終生成品質验收仍待完成，不宣稱已凍結。狀態、實測與交接見 [文件 RAG 驗收紀錄](docs/DOCUMENT_RAG_V2_FINAL_ACCEPTANCE.md)及 [維護者技術指南](docs/OWNER_TECHNICAL_GUIDE.md)。
 
 ## 1. Project Overview（專案概述）
 

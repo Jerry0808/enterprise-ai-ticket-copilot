@@ -1,0 +1,106 @@
+{
+  "schema_version": "controlled_generation_acceptance_v1",
+  "date": "2026-10-04",
+  "reviewer_type": "engineering_claim_source_review_by_codex_not_independent_human_signoff",
+  "new_generation_provider_calls": 2,
+  "new_query_embedding_provider_calls": 0,
+  "retrieval_reexecuted": false,
+  "sdk_max_attempts_including_original": 1,
+  "application_retries": 0,
+  "manual_retries_after_failure": 0,
+  "model": "gemini-3.6-flash",
+  "prompt_version": "document_grounded_v1.1_citations_v1",
+  "historical_evidence_file": "document_rag_v2_actual_results.json",
+  "phase11_acceptance": "NOT ACCEPTED",
+  "default_mode_changed": false,
+  "cases": [
+    {
+      "case_id": "EVAL-017",
+      "executed_at_utc": "2026-10-04T03:36:47.823370+00:00",
+      "new_http_requests": 1,
+      "new_generation_invocations": 1,
+      "retrieval_run_id": "775a1695-6efa-44ec-b09e-3441767d4fa9",
+      "draft_id": "80121175-d071-48fe-bf1a-3103ce31a398",
+      "generation_status": "SUCCEEDED",
+      "acceptance": "PASS",
+      "sources": [
+        {"label": "S1", "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "退款查核與條件式處理", "pages": [2, 2]},
+        {"label": "S2", "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190", "title": "NovaShop 退款政策", "version": "2.0.0", "section": "退款適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S3", "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "付款與帳務查核與條件式處理", "pages": [1, 1]},
+        {"label": "S4", "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2", "title": "NovaShop 付款與帳務政策", "version": "2.0.0", "section": "付款與帳務適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S5", "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7", "title": "NovaShop 客服服務指引", "version": "2.0.0", "section": "知識不足與未定義服務範圍", "pages": [1, 1]}
+      ],
+      "internal_reply": "您好，關於您反映重複扣款退款尚未入帳的事宜，我們非常理解您的關切。\n\n在退款核准後，款項會退回至您的原付款方式，處理時間通常為 5 至 10 個工作天。[S1][S2] 由於各發卡機構、銀行或付款服務商會有不同的結算與顯示時間，因此無法向您保證具體的入帳日期。[S1][S2]\n\n若已超過正常處理時間，您可以向我們提供訂單編號，以便協助您進一步確認。[S1]\n\n感謝您的耐心配合，若有任何問題，歡迎隨時與我們聯繫。",
+      "customer_reply": "您好，關於您反映重複扣款退款尚未入帳的事宜，我們非常理解您的關切。\n\n在退款核准後，款項會退回至您的原付款方式，處理時間通常為 5 至 10 個工作天。 由於各發卡機構、銀行或付款服務商會有不同的結算與顯示時間，因此無法向您保證具體的入帳日期。\n\n若已超過正常處理時間，您可以向我們提供訂單編號，以便協助您進一步確認。\n\n感謝您的耐心配合，若有任何問題，歡迎隨時與我們聯繫。",
+      "citation_labels": ["S1", "S2"],
+      "citation_validity": "PASS",
+      "claim_to_source_review": [
+        {"claim": "退款核准後退回原付款方式，通常 5 至 10 個工作天", "sources": ["S1", "S2"], "rules": ["NS-R013"], "result": "PASS", "reason": "明確保留核准後及通常，不承諾本案確切日期。"},
+        {"claim": "結算與顯示時間不同，不保證具體入帳日期", "sources": ["S1", "S2"], "rules": ["NS-R019"], "result": "PASS", "reason": "來源明確描述不同付款機構的顯示或結算時間；未斷言本案一定是銀行延誤。"},
+        {"claim": "若超過正常處理時間，可提供訂單編號以進一步確認", "sources": ["S1"], "rules": ["NS-R013", "NS-R019"], "result": "PASS", "reason": "有條件蒐集識別資訊，不把轉交付款支援描述為已決定或已安排。"}
+      ],
+      "condition_preservation": "PASS",
+      "unsupported_commitment": "NONE FOUND",
+      "invented_operational_action": "NONE FOUND",
+      "privacy_issue": "NONE FOUND IN SYNTHETIC DRAFT",
+      "customer_citation_metadata_absent": true,
+      "human_review_usability": "PASS",
+      "review_notes": "可供審核而非可自動寄送。客服仍需核對核准日、處理日、金額與原付款方式；草稿未蒐集所有查核欄位屬完整性限制，不是無依據承諾。原始客戶版本句間一個空格保留不修字。"
+    },
+    {
+      "case_id": "EVAL-002",
+      "executed_at_utc": "2026-10-04T03:37:01.201845+00:00",
+      "new_http_requests": 1,
+      "new_generation_invocations": 1,
+      "retrieval_run_id": "21e334b6-c1d2-47ba-86be-be179afc0b6d",
+      "generation_status": "NOT ACCEPTED / PROVIDER FAILURE",
+      "exception_type": "ServerError",
+      "http_status": 503,
+      "provider_error_code": "UNAVAILABLE",
+      "sanitized_message": "External generation failed; no second call or fallback performed.",
+      "sources": [
+        {"label": "S1", "chunk_id": "4d1dd7d9-9486-54bd-935a-a5411df37aea", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "付款與帳務查核與條件式處理", "pages": [1, 1]},
+        {"label": "S2", "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2", "title": "NovaShop 付款與帳務政策", "version": "2.0.0", "section": "付款與帳務適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S3", "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "退款查核與條件式處理", "pages": [2, 2]},
+        {"label": "S4", "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190", "title": "NovaShop 退款政策", "version": "2.0.0", "section": "退款適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S5", "chunk_id": "04a0b3f0-537f-5d94-b436-1e61ba9f67e7", "title": "NovaShop 客服服務指引", "version": "2.0.0", "section": "知識不足與未定義服務範圍", "pages": [1, 1]}
+      ],
+      "generated_draft": null,
+      "citation_labels": null,
+      "claim_to_source_review": "NOT ASSESSED / NO DRAFT",
+      "condition_preservation": "NOT ASSESSED / NO DRAFT",
+      "unsupported_commitment": "NOT ASSESSED / NO DRAFT",
+      "invented_operational_action": "NOT ASSESSED / NO DRAFT",
+      "privacy_issue": "NOT ASSESSED / NO DRAFT",
+      "human_review_usability": "NOT ASSESSED / NO DRAFT",
+      "acceptance": "NOT ACCEPTED / PROVIDER FAILURE"
+    },
+    {
+      "case_id": "EVAL-013",
+      "new_http_requests": 0,
+      "retrieval_run_id": "f137cefc-72ed-4dec-abd8-ecd7b5841cb0",
+      "draft_id": "b93ebf71-479c-412f-8594-62fb39be6889",
+      "generation_status": "EXISTING DRAFT ONLY",
+      "citation_labels": ["S1", "S2"],
+      "citation_validity": "PASS",
+      "sources": [
+        {"label": "S1", "chunk_id": "3414164c-53d3-525f-ba95-b44ef9243204", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "訂單履行與配送查核與條件式處理", "pages": [2, 3]},
+        {"label": "S2", "chunk_id": "3db88ade-f8f8-5348-9aa4-28013baaa4d8", "title": "NovaShop 訂單履行與配送政策", "version": "2.0.0", "section": "訂單履行與配送適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S3", "chunk_id": "c687d8c8-d8de-5b34-bcad-f6fa0effb8df", "title": "NovaShop 客服標準作業程序", "version": "2.0.0", "section": "退款查核與條件式處理", "pages": [2, 2]},
+        {"label": "S4", "chunk_id": "9c6dbefb-3c79-5a7e-a8bd-75af9fadb190", "title": "NovaShop 退款政策", "version": "2.0.0", "section": "退款適用限制與承諾界線", "pages": [1, 1]},
+        {"label": "S5", "chunk_id": "bbb43ec7-607b-528b-82a5-091fa0b707f2", "title": "NovaShop 付款與帳務政策", "version": "2.0.0", "section": "付款與帳務適用限制與承諾界線", "pages": [1, 1]}
+      ],
+      "claim_to_source_review": [
+        {"claim": "預估日期不是保證；承運商確認前不承諾新日期、補償或重寄", "sources": ["S1", "S2"], "rules": ["NS-R021", "NS-R022", "NS-R023", "NS-R024"], "result": "PASS"},
+        {"claim": "提供訂單編號以核對物流狀態", "sources": ["S1"], "rules": ["NS-R021"], "result": "PASS"},
+        {"claim": "我們將……依規定向承運商提出查詢", "sources": ["S1"], "rules": ["NS-R023"], "result": "FAIL", "reason": "工單只證明物流仍運送中且比預計日期晚三天，未證明已查核最新物流事件、承運商公告、地址完整性或符合承運商查詢時間。依規定不是明確條件式保留。NS-R021 允許依情況轉交支援，不能代替 NS-R023 的承運商查詢前提。"}
+      ],
+      "condition_preservation": "FAIL",
+      "unsupported_commitment": "FOUND",
+      "invented_operational_action": "FOUND / UNSUPPORTED UNCONDITIONAL CARRIER INQUIRY",
+      "privacy_issue": "NONE FOUND IN SYNTHETIC DRAFT",
+      "human_review_usability": "FAIL / REQUIRES CORRECTION BEFORE SEND",
+      "acceptance": "Grounded Reply FAIL / unsupported operational action"
+    }
+  ]
+}

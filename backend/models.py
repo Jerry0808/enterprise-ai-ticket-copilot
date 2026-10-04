@@ -99,11 +99,33 @@ class TicketResolveRequest(SQLModel):
         return normalized
 
 
+class DocumentSourcePublic(SQLModel):
+    id: str
+    title: str
+    category: str
+    content: str
+    source_label: str | None = None
+    document_version: str | None = None
+    section_title: str | None = None
+    page_start: int | None = None
+    page_end: int | None = None
+    source_type: str | None = None
+
+
+class DocumentContextPublic(SQLModel):
+    mode: Literal["document"] = "document"
+    generation_id: str | None = None
+    retrieval_run_id: str | None = None
+    internal_reply: str | None = None
+    sources: list[DocumentSourcePublic] = Field(default_factory=list)
+
+
 class TicketPublic(TicketBase):
     id: int
     created_at: datetime
     email_delivery_submitted: bool = False
     email_delivery_submitted_at: datetime | None = None
+    document_context: DocumentContextPublic | None = None
 
 
 class EmailMessage(SQLModel, table=True):
