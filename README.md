@@ -7,7 +7,7 @@ AI Customer Support Ticket Copilot
 **AI assists. Human decides.（AI 協助，人類決定。）**
 
 > 工作樹的階段現況與安全邊界見 [Current State（目前實作狀態）](docs/CURRENT_STATE.md)。
-> 正式路徑仍為 Article-level RAG（文章層級檢索）；Document RAG Phase 1–4 為離線成果與未啟用模型，Phase 5 尚未開始。
+> 正式路徑仍為 Article-level RAG（文章層級檢索）。Document RAG Phase 4.5 已重組限定範圍的合成正式文件：7 份文件、11 頁、12 個完整章節／切塊；來源登錄表只索引文件正文。持久化、文件檢索與引用尚未驗收，不沿用舊文章檢索數字宣稱文件 RAG 品質。詳見 `docs/CANONICAL_KNOWLEDGE_PHASE4_5.md`。
 
 ## 1. Project Overview（專案概述）
 

@@ -1,0 +1,1119 @@
+{
+  "classification": [
+    {
+      "knowledge_id": "KB-PAY-001",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-PAY-002",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-PAY-003",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-PAY-004",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-PAY-005",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ACC-001",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ACC-002",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-ACC-003",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-ACC-004",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ACC-005",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-TEC-001",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-TEC-002",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-TEC-003",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-TEC-004",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-TEC-005",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-ORD-001",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ORD-002",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ORD-003",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-ORD-004",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-REF-001",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-REF-002",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-REF-003",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-REF-004",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-GEN-001",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences.",
+      "status": "MIGRATE_WITH_REFRAMING"
+    },
+    {
+      "knowledge_id": "KB-GEN-002",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-GEN-003",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-GEN-004",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-OTH-001",
+      "reason": "Not defined within approved NovaShop scope; retain historical original.",
+      "status": "LEGACY_ONLY"
+    },
+    {
+      "knowledge_id": "KB-OTH-002",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    },
+    {
+      "knowledge_id": "KB-OTH-003",
+      "reason": "Retain source rules.",
+      "status": "MIGRATE"
+    }
+  ],
+  "rules": [
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/0/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/0/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-001"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R002",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "0cb859eabd18534db9fdf44af7d6b99a88f02b391a22afb669ac7f191c7a7650",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/1/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/1/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-002"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R004",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "5eb791c1651a95e967b36c9dcc5af238cdd3f3503a3606af34ea6a770bdd7811",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/2/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/2/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-002"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R005",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "6e944f3d6dc047872d8c6e968b87d3106877a5b7185ae89933a8f4eda97c3723",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/3/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/3/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-003"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R007",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/3/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "6a94b7f7a996c57e0c8c2e77237777e8c1ab0857ae54d8abfbb73834bddaa0cb",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/4/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/4/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/4/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-003"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R008",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/4/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/4/text",
+      "status": "approved_limited_scope",
+      "text_hash": "82ea660fccc4c13dc0e0c4ad32d53dd2f421babf4909140477ca59c603614f70",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/5/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/5/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/5/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-004"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R010",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/5/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/5/text",
+      "status": "approved_limited_scope",
+      "text_hash": "d674dbe6e938f38b313796760c8e188e735f690da39da661f889941427e5e3a6",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/0/sections/0/paragraphs/6/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/0/sections/0/paragraphs/6/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/0/sections/0/paragraphs/6/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-005"
+      ],
+      "owning_document": "payment_policy",
+      "owning_section": "payment.limits",
+      "policy_rule_id": "NS-R012",
+      "prohibited_action_ref": "/documents/0/sections/0/paragraphs/6/text",
+      "rule_text_ref": "/documents/0/sections/0/paragraphs/6/text",
+      "status": "approved_limited_scope",
+      "text_hash": "625b4b9b973a8cdf4ae80c1206f2281ed178c26754f22a7b8fed67c2d88addef",
+      "title": "付款與帳務適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/0/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/0/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R014",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "1a843afc26d9a3f037487c5f1f53dbe63c46cba3f4ddb2e2722e7092ea68af93",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/1/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/1/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R015",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "8b7d29397324216521ea769ac2d7e9bd840413caf39a8401cf57e4d75127cb05",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/2/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/2/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R016",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "c8658edd1eb87fb864eea4f6932f4e15023a108cb6cffc8a9aa42416a5e601e9",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/3/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/3/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R017",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/3/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "9598457009587b07d1746b6c146f040486251568cec74e2dd06509eb88c18c3d",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/4/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/4/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/4/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R018",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/4/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/4/text",
+      "status": "approved_limited_scope",
+      "text_hash": "1d2e31278fcfa84be03922991fa2b8ad67446dd0d6f795a6fe2895edd4427b05",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/1/sections/0/paragraphs/5/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/1/sections/0/paragraphs/5/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/1/sections/0/paragraphs/5/text",
+      "legacy_kb_mapping": [
+        "KB-REF-002"
+      ],
+      "owning_document": "refund_policy",
+      "owning_section": "refund.limits",
+      "policy_rule_id": "NS-R020",
+      "prohibited_action_ref": "/documents/1/sections/0/paragraphs/5/text",
+      "rule_text_ref": "/documents/1/sections/0/paragraphs/5/text",
+      "status": "approved_limited_scope",
+      "text_hash": "2c14ee5d9976b1f57699313ab3be4b0ec4d495c79c331afdbaf376d112c04331",
+      "title": "退款適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/2/sections/0/paragraphs/0/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/2/sections/0/paragraphs/0/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/2/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-001"
+      ],
+      "owning_document": "shipping_policy",
+      "owning_section": "shipping.limits",
+      "policy_rule_id": "NS-R022",
+      "prohibited_action_ref": "/documents/2/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/2/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "78666ef6abbcd50d1bd306842c7c8c67a86d6a600090f36cc42012b1a7dff3c4",
+      "title": "訂單履行與配送適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/2/sections/0/paragraphs/1/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/2/sections/0/paragraphs/1/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/2/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-002"
+      ],
+      "owning_document": "shipping_policy",
+      "owning_section": "shipping.limits",
+      "policy_rule_id": "NS-R024",
+      "prohibited_action_ref": "/documents/2/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/2/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "ad992a39f88b44ee41cf68c9ec352bdd459bb2307df25760fbb9c9a866664420",
+      "title": "訂單履行與配送適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/2/sections/0/paragraphs/2/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/2/sections/0/paragraphs/2/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/2/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-003"
+      ],
+      "owning_document": "shipping_policy",
+      "owning_section": "shipping.limits",
+      "policy_rule_id": "NS-R026",
+      "prohibited_action_ref": "/documents/2/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/2/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "43240f11a8407016a49a3f835e4eaf7c657d9dede91d24d9c27ea4b09ede69a1",
+      "title": "訂單履行與配送適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/2/sections/0/paragraphs/3/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/2/sections/0/paragraphs/3/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/2/sections/0/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-004"
+      ],
+      "owning_document": "shipping_policy",
+      "owning_section": "shipping.limits",
+      "policy_rule_id": "NS-R028",
+      "prohibited_action_ref": "/documents/2/sections/0/paragraphs/3/text",
+      "rule_text_ref": "/documents/2/sections/0/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "ee4b452761d12e0e855343e3db7dda01a2d99f904d86c502836a4b41d8039aef",
+      "title": "訂單履行與配送適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/0/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/0/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-001"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R030",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "2edfc215e35aee4edeec12cec734ebabf8e67604f04b24bd73285b64aa551863",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/1/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/1/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-002"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R032",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "0b91c2b12437298dcadd10f2582e17df9af5b2ea0c04a143121356722f0e1fb7",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/2/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/2/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-003"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R034",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "9badebb20bf2803386a38ba926cbe6db4364beab3a64054044aa607ed10aeac8",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/3/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/3/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-003"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R035",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/3/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "e4583506b2eb105183b7ad77e72f355de5b85ddb25b9feedc660410af9652dd1",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/4/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/4/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/4/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-004"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R037",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/4/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/4/text",
+      "status": "approved_limited_scope",
+      "text_hash": "b5bd324ceca244ae766e1cb5ab57c61ca870c80309ea2d164533545d650e51f3",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/3/sections/0/paragraphs/5/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/3/sections/0/paragraphs/5/text",
+      "domain": "Account",
+      "exception_ref": "/documents/3/sections/0/paragraphs/5/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-005"
+      ],
+      "owning_document": "account_policy",
+      "owning_section": "account.limits",
+      "policy_rule_id": "NS-R039",
+      "prohibited_action_ref": "/documents/3/sections/0/paragraphs/5/text",
+      "rule_text_ref": "/documents/3/sections/0/paragraphs/5/text",
+      "status": "approved_limited_scope",
+      "text_hash": "33d0cf8b9f091de46279d976b14f60f732611403e3448aba21cdfb6a9c85dcec",
+      "title": "帳號與安全適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/4/sections/0/paragraphs/0/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/4/sections/0/paragraphs/0/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/4/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-001"
+      ],
+      "owning_document": "technical_policy",
+      "owning_section": "technical.limits",
+      "policy_rule_id": "NS-R041",
+      "prohibited_action_ref": "/documents/4/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/4/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "34bd482dcee5d260d7f407df7817d05307ee2c73c460588156e107e6e8bdd3c2",
+      "title": "網站技術支援適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/4/sections/0/paragraphs/1/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/4/sections/0/paragraphs/1/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/4/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-003"
+      ],
+      "owning_document": "technical_policy",
+      "owning_section": "technical.limits",
+      "policy_rule_id": "NS-R043",
+      "prohibited_action_ref": "/documents/4/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/4/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "2e91a86742ca8e2b9f4d10c28a2b5545bb4b8a081f8485f2c85f7e3db4420a47",
+      "title": "網站技術支援適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/4/sections/0/paragraphs/2/text",
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "condition_ref": "/documents/4/sections/0/paragraphs/2/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/4/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-004"
+      ],
+      "owning_document": "technical_policy",
+      "owning_section": "technical.limits",
+      "policy_rule_id": "NS-R045",
+      "prohibited_action_ref": "/documents/4/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/4/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "37c7ffadb2c02efc5187c8da25bfb3c01add4d6412c13269da9531f8b1552b26",
+      "title": "網站技術支援適用限制與承諾界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/0/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/0/paragraphs/0/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/5/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "payment.handling",
+      "policy_rule_id": "NS-R001",
+      "prohibited_action_ref": "/documents/5/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "61e44633ba673063e3a2a0f28c1a6a1e3e1e3db1220fce705f80db7b2d3a36f4",
+      "title": "付款與帳務查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/0/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/0/paragraphs/1/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/5/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-002"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "payment.handling",
+      "policy_rule_id": "NS-R003",
+      "prohibited_action_ref": "/documents/5/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "8976ec13b78c6c2d92c4eb2439950fd61a0b1e8692755132a5c8eddd4d0b9872",
+      "title": "付款與帳務查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/0/paragraphs/2/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/0/paragraphs/2/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/5/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-003"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "payment.handling",
+      "policy_rule_id": "NS-R006",
+      "prohibited_action_ref": "/documents/5/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/5/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "4d56781835e8ddfb60d8c830f59baaa3710290dc326c4d067fc99f9550b39b41",
+      "title": "付款與帳務查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/0/paragraphs/3/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/0/paragraphs/3/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/5/sections/0/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-004"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "payment.handling",
+      "policy_rule_id": "NS-R009",
+      "prohibited_action_ref": "/documents/5/sections/0/paragraphs/3/text",
+      "rule_text_ref": "/documents/5/sections/0/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "86751a0efa8e9b847bc98b6079df8dab441105fba0ba7b3b2ad11bc4f8829225",
+      "title": "付款與帳務查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/0/paragraphs/4/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/0/paragraphs/4/text",
+      "domain": "Payment",
+      "exception_ref": "/documents/5/sections/0/paragraphs/4/text",
+      "legacy_kb_mapping": [
+        "KB-PAY-005"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "payment.handling",
+      "policy_rule_id": "NS-R011",
+      "prohibited_action_ref": "/documents/5/sections/0/paragraphs/4/text",
+      "rule_text_ref": "/documents/5/sections/0/paragraphs/4/text",
+      "status": "approved_limited_scope",
+      "text_hash": "8701ddc018994029476681e7e9bdb06d1d7fc3b34e1a34951f7e06de6eb19eb1",
+      "title": "付款與帳務查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/1/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/1/paragraphs/0/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/5/sections/1/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "refund.handling",
+      "policy_rule_id": "NS-R013",
+      "prohibited_action_ref": "/documents/5/sections/1/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/1/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "47a8a85d1495abdb5d0b2410a2a7fd48b4acce934fff696475ed7e5ce250e06a",
+      "title": "退款查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/1/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/1/paragraphs/1/text",
+      "domain": "Refund",
+      "exception_ref": "/documents/5/sections/1/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-REF-002"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "refund.handling",
+      "policy_rule_id": "NS-R019",
+      "prohibited_action_ref": "/documents/5/sections/1/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/1/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "6b61a4b309949c8f62250dac5bef7013ddebb7703d11549d7f9eac65fb75810c",
+      "title": "退款查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/2/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/2/paragraphs/0/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/5/sections/2/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "shipping.handling",
+      "policy_rule_id": "NS-R021",
+      "prohibited_action_ref": "/documents/5/sections/2/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/2/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "7ef9ef0419a281db452846c0e756940746e4034cf39f4ec7e339cda11086b071",
+      "title": "訂單履行與配送查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/2/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/2/paragraphs/1/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/5/sections/2/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-002"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "shipping.handling",
+      "policy_rule_id": "NS-R023",
+      "prohibited_action_ref": "/documents/5/sections/2/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/2/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "dfce6b476f4fd1e81fc2bce45196c327ef4678f2de3f20771828e6eb4b01493b",
+      "title": "訂單履行與配送查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/2/paragraphs/2/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/2/paragraphs/2/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/5/sections/2/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-003"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "shipping.handling",
+      "policy_rule_id": "NS-R025",
+      "prohibited_action_ref": "/documents/5/sections/2/paragraphs/2/text",
+      "rule_text_ref": "/documents/5/sections/2/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "61a7886c031be86b48ac5a7801f3e2957234fe04f70829ae577dcc475b426457",
+      "title": "訂單履行與配送查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/2/paragraphs/3/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/2/paragraphs/3/text",
+      "domain": "Order & Delivery",
+      "exception_ref": "/documents/5/sections/2/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-ORD-004"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "shipping.handling",
+      "policy_rule_id": "NS-R027",
+      "prohibited_action_ref": "/documents/5/sections/2/paragraphs/3/text",
+      "rule_text_ref": "/documents/5/sections/2/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "944613e504666556ae3cb2797842a9314daca59ce53d526c640fb4344e5081d0",
+      "title": "訂單履行與配送查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/3/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/3/paragraphs/0/text",
+      "domain": "Account",
+      "exception_ref": "/documents/5/sections/3/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "account.handling",
+      "policy_rule_id": "NS-R029",
+      "prohibited_action_ref": "/documents/5/sections/3/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/3/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "69e0977ebf9bf2eeb4b270ab8ca33d62ba1174c8d4689754f0d249a09526e84e",
+      "title": "帳號與安全查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/3/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/3/paragraphs/1/text",
+      "domain": "Account",
+      "exception_ref": "/documents/5/sections/3/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-002"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "account.handling",
+      "policy_rule_id": "NS-R031",
+      "prohibited_action_ref": "/documents/5/sections/3/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/3/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "1c48b748007880af3ea8218c43c062ad418e0939736abd3e8e9e0a634d09d4ac",
+      "title": "帳號與安全查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/3/paragraphs/2/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/3/paragraphs/2/text",
+      "domain": "Account",
+      "exception_ref": "/documents/5/sections/3/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-003"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "account.handling",
+      "policy_rule_id": "NS-R033",
+      "prohibited_action_ref": "/documents/5/sections/3/paragraphs/2/text",
+      "rule_text_ref": "/documents/5/sections/3/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "46a5e12f70c81f9af8fc1391cee2d8709b71694f1170e9684eb53137d08761de",
+      "title": "帳號與安全查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/3/paragraphs/3/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/3/paragraphs/3/text",
+      "domain": "Account",
+      "exception_ref": "/documents/5/sections/3/paragraphs/3/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-004"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "account.handling",
+      "policy_rule_id": "NS-R036",
+      "prohibited_action_ref": "/documents/5/sections/3/paragraphs/3/text",
+      "rule_text_ref": "/documents/5/sections/3/paragraphs/3/text",
+      "status": "approved_limited_scope",
+      "text_hash": "60bfce36ac99b6d73f8a7ac227f952d1e056536a110d93de03c2de705242e1a4",
+      "title": "帳號與安全查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/3/paragraphs/4/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/3/paragraphs/4/text",
+      "domain": "Account",
+      "exception_ref": "/documents/5/sections/3/paragraphs/4/text",
+      "legacy_kb_mapping": [
+        "KB-ACC-005"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "account.handling",
+      "policy_rule_id": "NS-R038",
+      "prohibited_action_ref": "/documents/5/sections/3/paragraphs/4/text",
+      "rule_text_ref": "/documents/5/sections/3/paragraphs/4/text",
+      "status": "approved_limited_scope",
+      "text_hash": "e9df2e34055cf2a0c19b9f4be3f6e41b383f1717a105a622c61132db05140a3e",
+      "title": "帳號與安全查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/4/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/4/paragraphs/0/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/5/sections/4/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "technical.handling",
+      "policy_rule_id": "NS-R040",
+      "prohibited_action_ref": "/documents/5/sections/4/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/4/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "67dc08118e53c02a778d665a671c946446ff84fc9b0494ab1a7752a8a7837d04",
+      "title": "網站技術支援查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/4/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/4/paragraphs/1/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/5/sections/4/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-003"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "technical.handling",
+      "policy_rule_id": "NS-R042",
+      "prohibited_action_ref": "/documents/5/sections/4/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/4/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "f3cd67b5c91eeed7d04e7034eed37400fc7723a0b4d0580ce240b64bf0284e1c",
+      "title": "網站技術支援查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/4/paragraphs/2/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/4/paragraphs/2/text",
+      "domain": "Technical",
+      "exception_ref": "/documents/5/sections/4/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-TEC-004"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "technical.handling",
+      "policy_rule_id": "NS-R044",
+      "prohibited_action_ref": "/documents/5/sections/4/paragraphs/2/text",
+      "rule_text_ref": "/documents/5/sections/4/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "8cb02cc935f75b8604fa0bc03f79bd6f4b52215a6546fd3af58fdfdc4a3196df",
+      "title": "網站技術支援查核與條件式處理",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/5/paragraphs/0/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/5/paragraphs/0/text",
+      "domain": "Other",
+      "exception_ref": "/documents/5/sections/5/paragraphs/0/text",
+      "legacy_kb_mapping": [
+        "KB-GEN-001"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "service.governance",
+      "policy_rule_id": "NS-R046",
+      "prohibited_action_ref": "/documents/5/sections/5/paragraphs/0/text",
+      "rule_text_ref": "/documents/5/sections/5/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "2b18e9e049da9f392809346b43422facaed570afc207133ce2bec240816fc4f5",
+      "title": "政策適用、法律請求與人工處理界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/5/paragraphs/1/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/5/paragraphs/1/text",
+      "domain": "Other",
+      "exception_ref": "/documents/5/sections/5/paragraphs/1/text",
+      "legacy_kb_mapping": [
+        "KB-OTH-002"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "service.governance",
+      "policy_rule_id": "NS-R047",
+      "prohibited_action_ref": "/documents/5/sections/5/paragraphs/1/text",
+      "rule_text_ref": "/documents/5/sections/5/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "e0630b97a968941fa14e70ebd31526c756aa7a917c5df481be4076d105189085",
+      "title": "政策適用、法律請求與人工處理界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/5/sections/5/paragraphs/2/text",
+      "authority_level": "INTERNAL_SOP",
+      "condition_ref": "/documents/5/sections/5/paragraphs/2/text",
+      "domain": "Other",
+      "exception_ref": "/documents/5/sections/5/paragraphs/2/text",
+      "legacy_kb_mapping": [
+        "KB-OTH-003"
+      ],
+      "owning_document": "customer_service_sop",
+      "owning_section": "service.governance",
+      "policy_rule_id": "NS-R048",
+      "prohibited_action_ref": "/documents/5/sections/5/paragraphs/2/text",
+      "rule_text_ref": "/documents/5/sections/5/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "37601fac2f2639391c2e8423c740c1f02ae853abc43aecb6154080d6ad354ba0",
+      "title": "政策適用、法律請求與人工處理界線",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/6/sections/0/paragraphs/0/text",
+      "authority_level": "DERIVED_GUIDANCE",
+      "condition_ref": "/documents/6/sections/0/paragraphs/0/text",
+      "domain": "General Inquiry",
+      "exception_ref": "/documents/6/sections/0/paragraphs/0/text",
+      "legacy_kb_mapping": [],
+      "owning_document": "service_guidance",
+      "owning_section": "service.insufficient",
+      "policy_rule_id": "NS-R049",
+      "prohibited_action_ref": "/documents/6/sections/0/paragraphs/0/text",
+      "rule_text_ref": "/documents/6/sections/0/paragraphs/0/text",
+      "status": "approved_limited_scope",
+      "text_hash": "82affdea2d226f818453e2e475fb4fcb67333590622a5c8287f2f4ebeb75a133",
+      "title": "知識不足與未定義服務範圍",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/6/sections/0/paragraphs/1/text",
+      "authority_level": "DERIVED_GUIDANCE",
+      "condition_ref": "/documents/6/sections/0/paragraphs/1/text",
+      "domain": "General Inquiry",
+      "exception_ref": "/documents/6/sections/0/paragraphs/1/text",
+      "legacy_kb_mapping": [],
+      "owning_document": "service_guidance",
+      "owning_section": "service.insufficient",
+      "policy_rule_id": "NS-R050",
+      "prohibited_action_ref": "/documents/6/sections/0/paragraphs/1/text",
+      "rule_text_ref": "/documents/6/sections/0/paragraphs/1/text",
+      "status": "approved_limited_scope",
+      "text_hash": "a875bb4c5b765d4cef76ddc9b0b08826e84daa005c821632df3b424e67fe6f42",
+      "title": "知識不足與未定義服務範圍",
+      "version": "2.0.0"
+    },
+    {
+      "allowed_action_ref": "/documents/6/sections/0/paragraphs/2/text",
+      "authority_level": "DERIVED_GUIDANCE",
+      "condition_ref": "/documents/6/sections/0/paragraphs/2/text",
+      "domain": "General Inquiry",
+      "exception_ref": "/documents/6/sections/0/paragraphs/2/text",
+      "legacy_kb_mapping": [],
+      "owning_document": "service_guidance",
+      "owning_section": "service.insufficient",
+      "policy_rule_id": "NS-R051",
+      "prohibited_action_ref": "/documents/6/sections/0/paragraphs/2/text",
+      "rule_text_ref": "/documents/6/sections/0/paragraphs/2/text",
+      "status": "approved_limited_scope",
+      "text_hash": "e2236977d7126793d88a570cbe98898dfdfea406f276422c0a723e78f9cbace1",
+      "title": "知識不足與未定義服務範圍",
+      "version": "2.0.0"
+    }
+  ]
+}

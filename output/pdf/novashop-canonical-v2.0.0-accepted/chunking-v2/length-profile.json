@@ -1,0 +1,21 @@
+{
+  "decision": "Observed first-build range 112-924 characters across 12 sections. 1000 retains intact sections; larger future sections use complete paragraphs/sentences, not a chunk-count target.",
+  "lengths": [
+    302,
+    201,
+    139,
+    188,
+    112,
+    924,
+    382,
+    639,
+    784,
+    537,
+    515,
+    287
+  ],
+  "max": 924,
+  "median": 342.0,
+  "min": 112,
+  "p90": 769.5
+}

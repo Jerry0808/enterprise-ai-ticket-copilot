@@ -1,0 +1,709 @@
+{
+  "schema_version": "novashop_canonical_documents_v1",
+  "company": "NovaShop",
+  "corpus_version": "2.0.0",
+  "effective_date": null,
+  "status": "synthetic_owner_approved_limited_scope",
+  "business_decision": "Option A approved 2026-10-04",
+  "source_precedence": [
+    "AUTHORITATIVE_POLICY",
+    "INTERNAL_SOP",
+    "DERIVED_GUIDANCE"
+  ],
+  "legacy_classification": [
+    {
+      "knowledge_id": "KB-PAY-001",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-PAY-002",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-PAY-003",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-PAY-004",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-PAY-005",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ACC-001",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ACC-002",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-ACC-003",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-ACC-004",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ACC-005",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-TEC-001",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-TEC-002",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-TEC-003",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-TEC-004",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-TEC-005",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-ORD-001",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ORD-002",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ORD-003",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-ORD-004",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-REF-001",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-REF-002",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-REF-003",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-REF-004",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-GEN-001",
+      "status": "MIGRATE_WITH_REFRAMING",
+      "reason": "Remove non-B2C context only; retained branches preserve conditions and consequences."
+    },
+    {
+      "knowledge_id": "KB-GEN-002",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-GEN-003",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-GEN-004",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-OTH-001",
+      "status": "LEGACY_ONLY",
+      "reason": "Not defined within approved NovaShop scope; retain historical original."
+    },
+    {
+      "knowledge_id": "KB-OTH-002",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    },
+    {
+      "knowledge_id": "KB-OTH-003",
+      "status": "MIGRATE",
+      "reason": "Retain source rules."
+    }
+  ],
+  "documents": [
+    {
+      "document_key": "payment_policy",
+      "filename": "payment_policy.pdf",
+      "title": "NovaShop 付款與帳務政策",
+      "document_type": "policy",
+      "sections": [
+        {
+          "section_key": "payment.limits",
+          "title": "付款與帳務適用限制與承諾界線",
+          "category": "Payment",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R002",
+              "text": "在原因尚未確認前，不得向客戶保證付款一定會成功，也不得自行承諾特定修復時間。",
+              "legacy_kb_ids": [
+                "KB-PAY-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R004",
+              "text": "不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證祕密；如需辨識卡片，只能使用系統允許的非敏感資訊。",
+              "legacy_kb_ids": [
+                "KB-PAY-002"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R005",
+              "text": "若驗證狀態不明、反覆失敗或疑似由付款服務商阻擋，應保留必要紀錄並轉交付款支援人員，不得自行宣稱交易已通過驗證。",
+              "legacy_kb_ids": [
+                "KB-PAY-002"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R007",
+              "text": "可告知客戶部分授權保留可能由發卡機構稍後解除，但不得保證解除時間或直接判定一定是重複扣款。",
+              "legacy_kb_ids": [
+                "KB-PAY-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R008",
+              "text": "不得索取完整卡號或安全碼。",
+              "legacy_kb_ids": [
+                "KB-PAY-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R010",
+              "text": "處理時間可能因付款方式與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。",
+              "legacy_kb_ids": [
+                "KB-PAY-004"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R012",
+              "text": "不得臆測未顯示的付款方式即將支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。",
+              "legacy_kb_ids": [
+                "KB-PAY-005"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "refund_policy",
+      "filename": "refund_policy.pdf",
+      "title": "NovaShop 退款政策",
+      "document_type": "policy",
+      "sections": [
+        {
+          "section_key": "refund.limits",
+          "title": "退款適用限制與承諾界線",
+          "category": "Refund",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R014",
+              "text": "商品若有損壞、缺件或收到錯誤商品，可提交退款申請，但退款資格必須經客服人工確認，不得在審核完成前向客戶保證退款一定核准。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R015",
+              "text": "不得要求客戶提供完整信用卡號或安全碼。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R016",
+              "text": "退款核准後，款項退回原付款方式。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R017",
+              "text": "退款核准後的處理時間通常為 5 至 10 個工作天。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R018",
+              "text": "若目前資訊不足以判斷退款資格，應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處理時間。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R020",
+              "text": "不得保證特定入帳日期；銀行、卡組織與付款方式可能有不同的顯示或結算時間。",
+              "legacy_kb_ids": [
+                "KB-REF-002"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "shipping_policy",
+      "filename": "shipping_policy.pdf",
+      "title": "NovaShop 訂單履行與配送政策",
+      "document_type": "policy",
+      "sections": [
+        {
+          "section_key": "shipping.limits",
+          "title": "訂單履行與配送適用限制與承諾界線",
+          "category": "Order & Delivery",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R022",
+              "text": "預計出貨或送達時間可能因庫存與物流更新而變動，不得把預估日期當成保證。",
+              "legacy_kb_ids": [
+                "KB-ORD-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R024",
+              "text": "不得在承運商確認前承諾新的送達日期、補償或重新寄送。",
+              "legacy_kb_ids": [
+                "KB-ORD-002"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R026",
+              "text": "不得承諾地址一定能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。",
+              "legacy_kb_ids": [
+                "KB-ORD-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R028",
+              "text": "不得要求客戶自行接觸陌生收件人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。",
+              "legacy_kb_ids": [
+                "KB-ORD-004"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "account_policy",
+      "filename": "account_policy.pdf",
+      "title": "NovaShop 帳號與安全政策",
+      "document_type": "policy",
+      "sections": [
+        {
+          "section_key": "account.limits",
+          "title": "帳號與安全適用限制與承諾界線",
+          "category": "Account",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R030",
+              "text": "不得要求客戶提供目前密碼或任何驗證碼。",
+              "legacy_kb_ids": [
+                "KB-ACC-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R032",
+              "text": "不得要求密碼、驗證碼或宣稱帳號已解鎖。",
+              "legacy_kb_ids": [
+                "KB-ACC-002"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R034",
+              "text": "不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件。",
+              "legacy_kb_ids": [
+                "KB-ACC-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R035",
+              "text": "若原信箱已無法存取，或自助流程不可用，應依帳號恢復程序轉交專責人員，且在驗證完成前不得直接變更信箱。",
+              "legacy_kb_ids": [
+                "KB-ACC-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R037",
+              "text": "不得要求客戶提供一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。",
+              "legacy_kb_ids": [
+                "KB-ACC-004"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R039",
+              "text": "不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。",
+              "legacy_kb_ids": [
+                "KB-ACC-005"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "technical_policy",
+      "filename": "technical_policy.pdf",
+      "title": "NovaShop 網站技術支援政策",
+      "document_type": "policy",
+      "sections": [
+        {
+          "section_key": "technical.limits",
+          "title": "網站技術支援適用限制與承諾界線",
+          "category": "Technical",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R041",
+              "text": "不得將功能限制或權限不足直接判定為系統故障，也不要要求客戶反覆執行可能產生重複資料的操作。",
+              "legacy_kb_ids": [
+                "KB-TEC-001"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R043",
+              "text": "不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。",
+              "legacy_kb_ids": [
+                "KB-TEC-003"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            },
+            {
+              "rule_id": "NS-R045",
+              "text": "不得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。",
+              "legacy_kb_ids": [
+                "KB-TEC-004"
+              ],
+              "authority_level": "AUTHORITATIVE_POLICY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "customer_service_sop",
+      "filename": "customer_service_sop.pdf",
+      "title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "sections": [
+        {
+          "section_key": "payment.handling",
+          "title": "付款與帳務查核與條件式處理",
+          "category": "Payment",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R001",
+              "text": "處理付款失敗時，先請客戶確認使用的付款方式仍有效，並確認輸入的付款資訊沒有明顯錯誤。若付款剛失敗，可稍後再嘗試一次，但不要要求客戶在短時間內反覆提交付款。若問題持續，應記錄付款時間、付款方式及畫面顯示的錯誤訊息，再交由付款系統支援人員進一步確認。在原因尚未確認前，不得向客戶保證付款一定會成功，也不得自行承諾特定修復時間。",
+              "legacy_kb_ids": [
+                "KB-PAY-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R003",
+              "text": "適用於付款被要求額外驗證、驗證未完成，或客服需要確認交易身分的情況。客服人員應先核對付款時間、訂單識別資訊、付款方式類型與畫面錯誤訊息，並引導客戶依付款頁面或發卡機構提供的正式流程完成驗證。不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證祕密；如需辨識卡片，只能使用系統允許的非敏感資訊。若驗證狀態不明、反覆失敗或疑似由付款服務商阻擋，應保留必要紀錄並轉交付款支援人員，不得自行宣稱交易已通過驗證。",
+              "legacy_kb_ids": [
+                "KB-PAY-002"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R006",
+              "text": "適用於客戶看到同一筆訂單出現兩筆以上相同或相近金額的扣款。客服人員應核對訂單編號、交易日期、金額及付款狀態，先區分實際入帳、授權保留與重複訂單。可告知客戶部分授權保留可能由發卡機構稍後解除，但不得保證解除時間或直接判定一定是重複扣款。不得索取完整卡號或安全碼。若確認有多筆實際入帳，或狀態在付款服務商的正常處理期間後仍不明，應將交易識別資訊交由付款支援人員調查並依退款流程處理。",
+              "legacy_kb_ids": [
+                "KB-PAY-003"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R009",
+              "text": "適用於付款畫面顯示處理中、待確認或 pending，且訂單尚未明確成功或失敗的情況。客服人員應先確認交易建立時間與目前狀態，提醒客戶暫勿重複付款，以免產生多筆授權或訂單。處理時間可能因付款方式與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。若狀態超過付款服務商公布的正常處理期間、訂單狀態互相矛盾，或客戶已看到實際入帳，應記錄交易資訊並轉交付款支援人員確認。",
+              "legacy_kb_ids": [
+                "KB-PAY-004"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R011",
+              "text": "適用於客戶選擇的卡別、電子錢包、幣別或付款管道不在目前支援範圍。客服人員應依客戶所在地區與結帳頁實際顯示，說明目前可使用的付款選項，並建議改用其中一種方式。不得臆測未顯示的付款方式即將支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。若結帳頁應有的付款方式未顯示，或支援範圍與正式文件不一致，應蒐集地區、幣別與畫面資訊後轉交付款支援人員。",
+              "legacy_kb_ids": [
+                "KB-PAY-005"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        },
+        {
+          "section_key": "refund.handling",
+          "title": "退款查核與條件式處理",
+          "category": "Refund",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R013",
+              "text": "退款申請需先確認訂單編號、商品問題描述與原付款方式。商品若有損壞、缺件或收到錯誤商品，可提交退款申請，但退款資格必須經客服人工確認，不得在審核完成前向客戶保證退款一定核准。如需確認商品問題，可請客戶提供必要的問題說明或照片。不得要求客戶提供完整信用卡號或安全碼。退款核准後，款項退回原付款方式。退款核准後的處理時間通常為 5 至 10 個工作天。若目前資訊不足以判斷退款資格，應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處理時間。",
+              "legacy_kb_ids": [
+                "KB-REF-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R019",
+              "text": "適用於退款已核准或系統顯示已處理，但客戶尚未在原付款方式看到款項。客服人員應確認退款核准日、處理日、金額與原付款方式，並依正式政策說明付款服務商可能需要的處理時間。不得保證特定入帳日期；銀行、卡組織與付款方式可能有不同的顯示或結算時間。若已超過正式說明的最長處理期間、退款狀態不一致或金額錯誤，應附上退款識別資訊轉交付款支援人員。",
+              "legacy_kb_ids": [
+                "KB-REF-002"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        },
+        {
+          "section_key": "shipping.handling",
+          "title": "訂單履行與配送查核與條件式處理",
+          "category": "Order & Delivery",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R021",
+              "text": "適用於客戶詢問訂單是否成立、目前處理階段或最新物流狀態。客服人員應以訂單編號查核付款、備貨、出貨與物流追蹤資訊，並向客戶說明系統中最新可確認的狀態。預計出貨或送達時間可能因庫存與物流更新而變動，不得把預估日期當成保證。若訂單狀態長時間未更新、系統與物流資訊矛盾，或已超過預計送達日期，應依情況轉交訂單或物流支援人員。",
+              "legacy_kb_ids": [
+                "KB-ORD-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R023",
+              "text": "適用於訂單已出貨，但追蹤資訊顯示延誤、停留在同一節點或超過預計送達日期。客服人員應確認最新物流事件、承運商公告與地址是否完整，並依承運商規定的查詢時間建立物流調查。不得在承運商確認前承諾新的送達日期、補償或重新寄送。若追蹤長時間沒有更新、配送影響有時效性的訂單，或承運商確認異常，應將案件升級給物流支援人員處理。",
+              "legacy_kb_ids": [
+                "KB-ORD-002"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R025",
+              "text": "適用於客戶在下單後發現收件地址錯誤，或希望變更配送地址。客服人員應先確認訂單是否尚未出貨；未出貨訂單可依正式流程評估變更，已交付承運商的訂單則需確認是否支援攔截或改址。不得承諾地址一定能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。若系統無法修改、包裹已在配送中或涉及身分與詐騙風險，應停止自行變更並轉交訂單或物流支援人員。",
+              "legacy_kb_ids": [
+                "KB-ORD-003"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R027",
+              "text": "適用於物流狀態顯示已送達，但客戶表示未收到包裹。可請客戶確認收件地址、管理室、家人代收與承運商留下的送達資訊；客服人員應核對簽收或投遞紀錄並依規定建立查件。不得要求客戶自行接觸陌生收件人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。若完成基本確認仍未找到、簽收資訊可疑或有高價商品風險，應立即轉交物流調查流程。",
+              "legacy_kb_ids": [
+                "KB-ORD-004"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        },
+        {
+          "section_key": "account.handling",
+          "title": "帳號與安全查核與條件式處理",
+          "category": "Account",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R029",
+              "text": "處理登入或密碼問題時，先確認客戶使用的是帳號所登記的登入信箱。若客戶忘記密碼，應引導使用忘記密碼流程重新設定。若未收到密碼重設郵件，請先檢查垃圾郵件匣或促銷郵件分類，並確認輸入的登入信箱是否正確。若客戶已完成密碼重設但仍出現 invalid credentials 或無法登入，不要持續要求客戶重複重設密碼，應進一步依帳號狀態與驗證方式排查。不得要求客戶提供目前密碼或任何驗證碼。",
+              "legacy_kb_ids": [
+                "KB-ACC-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R031",
+              "text": "適用於多次登入失敗後疑似暫時鎖定，或完成密碼重設後仍無法登入的情況。客服人員應確認登入信箱、帳號狀態與目前驗證方式。不得要求密碼、驗證碼或宣稱帳號已解鎖。若等待安全鎖定期間後仍失敗、帳號狀態異常，應將帳號識別資訊與錯誤訊息轉交帳號支援人員。",
+              "legacy_kb_ids": [
+                "KB-ACC-002"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R033",
+              "text": "適用於客戶要更新帳號的登入或聯絡信箱。客服人員應先說明可用的自助變更流程，並依現行身分驗證程序確認請求者有權管理該帳號。不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件。若原信箱已無法存取，或自助流程不可用，應依帳號恢復程序轉交專責人員，且在驗證完成前不得直接變更信箱。",
+              "legacy_kb_ids": [
+                "KB-ACC-003"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R036",
+              "text": "適用於客戶收不到雙因素驗證碼、驗證器代碼無效，或更換裝置後無法完成登入。客服人員應先確認裝置時間是否正確、使用的驗證方式與已核准的備援方式，並引導客戶使用官方恢復流程。不得要求客戶提供一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。若所有核准方式皆不可用、帳號疑似遭接管或恢復流程失敗，應暫停一般排查並轉交帳號安全人員。",
+              "legacy_kb_ids": [
+                "KB-ACC-004"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R038",
+              "text": "適用於客戶回報不認識的登入、裝置、地點、密碼變更通知或其他疑似未授權活動。可立即建議客戶從可信裝置更新密碼、檢查已登入工作階段並啟用雙因素驗證；客服人員應依內部程序標記安全事件並保留時間與通知內容。不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。若客戶已失去存取權、發現資料或付款異常，或可疑活動持續，應優先轉交帳號安全團隊。",
+              "legacy_kb_ids": [
+                "KB-ACC-005"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        },
+        {
+          "section_key": "technical.handling",
+          "title": "網站技術支援查核與條件式處理",
+          "category": "Technical",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R040",
+              "text": "適用於網站可正常開啟與登入，但特定按鈕、頁面流程或功能沒有預期反應。客服人員應確認功能名稱、操作步驟、發生時間、帳號權限、裝置與版本，並請客戶在不會遺失資料的前提下重新整理或重新登入。不得將功能限制或權限不足直接判定為系統故障，也不要要求客戶反覆執行可能產生重複資料的操作。若問題可穩定重現、影響多位使用者或基本排查無效，應附上重現步驟與非敏感錯誤資訊轉交技術支援。",
+              "legacy_kb_ids": [
+                "KB-TEC-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R042",
+              "text": "適用於登入頁面無法載入、按鈕無反應、出現 4xx／5xx 或導向錯誤，但不是密碼或鎖定問題。客服人員應記錄網址、錯誤碼、發生時間與瀏覽器版本，並可建議重新整理、使用無痕視窗或暫停可能干擾頁面的擴充功能。不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。若多個網路或瀏覽器均失敗、錯誤持續，或有多位客戶同時回報，應保留非敏感重現資料並轉交網站維運團隊。",
+              "legacy_kb_ids": [
+                "KB-TEC-003"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R044",
+              "text": "適用於網站顯示離線、連線逾時、請求反覆失敗，或更換網路後行為不同。客服人員應先確認服務公告，再請客戶檢查網路是否可用，並在可行時比較另一個可信網路或關閉會攔截連線的 VPN／Proxy。不得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。若多個網路皆無法連線、疑似區域性中斷或服務狀態異常，應記錄時間、地區與錯誤訊息後升級技術維運。",
+              "legacy_kb_ids": [
+                "KB-TEC-004"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        },
+        {
+          "section_key": "service.governance",
+          "title": "政策適用、法律請求與人工處理界線",
+          "category": "Other",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R046",
+              "text": "適用於客戶詢問使用條款、服務政策、作業規則或其他需要引用正式規範的問題。客服人員應先釐清適用的產品、地區與政策版本，再以目前已發布的內容回覆並提供可確認的下一步。不得把內部草案、過期文件或個人解讀當成正式政策，也應避免承諾尚未核准的例外或完成時間。若政策互相衝突、客戶要求例外，或問題涉及法律解釋，應轉交政策負責人或適當專責團隊。",
+              "legacy_kb_ids": [
+                "KB-GEN-001"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R047",
+              "text": "適用於客戶要求法律意見、監管解釋、訴訟回應、正式證明或主管機關相關資訊。客服人員可提供已核准公開文件與正式聯絡管道，並完整記錄請求者、組織、期限及文件範圍。一般客服不得提供法律判斷、承認責任、修改正式文件，或揭露未授權的客戶與公司資訊。收到法律函件、主管機關要求、保存通知或有明確期限的請求時，應停止自行回覆並立即轉交法務或合規團隊。",
+              "legacy_kb_ids": [
+                "KB-OTH-002"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            },
+            {
+              "rule_id": "NS-R048",
+              "text": "適用於既有知識不足、問題跨越多個領域、風險較高，或客服權限無法完成處理的情況。客服人員應整理客戶目標、已完成步驟、關鍵時間、非敏感錯誤資訊與仍待確認事項，再選擇最適合的負責團隊。不得把升級描述為問題已解決，也不得承諾回覆時間或處理結果，除非有正式服務標準可依據。若涉及帳號安全、敏感資料、法律要求、重大付款或多位客戶受影響，應依相應高風險流程優先升級並保留處理紀錄。",
+              "legacy_kb_ids": [
+                "KB-OTH-003"
+              ],
+              "authority_level": "INTERNAL_SOP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document_key": "service_guidance",
+      "filename": "service_guidance.pdf",
+      "title": "NovaShop 客服服務指引",
+      "document_type": "reference",
+      "sections": [
+        {
+          "section_key": "service.insufficient",
+          "title": "知識不足與未定義服務範圍",
+          "category": "General Inquiry",
+          "paragraphs": [
+            {
+              "rule_id": "NS-R049",
+              "text": "目前正式文件未定義原生應用程式、瀏覽器或裝置最低支援版本、部分退款計算公式、正式申覆或補件程序，以及服務地區或平台可用性清單。不得據此自行回答具體支援範圍、退款計算結果或可申覆資格。",
+              "legacy_kb_ids": [],
+              "authority_level": "DERIVED_GUIDANCE"
+            },
+            {
+              "rule_id": "NS-R050",
+              "text": "若正式來源沒有足夠依據，應清楚保留不確定部分，不自行補政策、時間、金額、支援清單或轉交流程，由客服人工審核決定最終處理。人工確認不代表某團隊一定會聯絡、一定轉交、固定處理時間、一定可申覆或一定可退款。",
+              "legacy_kb_ids": [],
+              "authority_level": "DERIVED_GUIDANCE"
+            },
+            {
+              "rule_id": "NS-R051",
+              "text": "正式政策優先於內部操作程序，內部操作程序優先於衍生服務指引。操作程序只能說明如何執行政策，不能新增退款、補償、期限或權限；服務指引不能覆蓋正式政策。引用標籤僅協助追溯來源，不代表事實已被驗證。",
+              "legacy_kb_ids": [],
+              "authority_level": "DERIVED_GUIDANCE"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

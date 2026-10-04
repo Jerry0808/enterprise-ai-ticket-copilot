@@ -1,0 +1,838 @@
+{
+  "schema_version": "document_rag_v2_evaluation_mapping_v1",
+  "corpus_version": "2.0.0",
+  "results_status": "NOT_EXECUTED",
+  "metric_contract": {
+    "document_hit": "Any necessary document retrieved; insufficient cases excluded.",
+    "section_recall": "Necessary unique sections retrieved / necessary unique sections. Resolve retrieved chunks to sections.",
+    "chunk_recall": "Needs post-chunk relevance adjudication; section recall is not chunk recall.",
+    "mrr": "Reciprocal first necessary source rank, truncated at K.",
+    "priority": "Policy beats SOP/Guidance only for actually relevant conflicting claims, not forced unrelated sources.",
+    "quality": "Human rubric; source/citation existence is not factual correctness."
+  },
+  "cases": [
+    {
+      "case_id": "EVAL-001",
+      "subject": "信用卡一直刷不過",
+      "description": "我換了兩次卡片還是付款失敗，訂單無法完成。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R002"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R001"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-PAY-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-002",
+      "subject": "被扣了兩次，但訂單還顯示付款處理中",
+      "description": "我重試付款後信用卡出現兩筆扣款，可是訂單頁仍然顯示付款處理中。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R007"
+        },
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R008"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R006"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R010"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R009"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-PAY-003",
+        "KB-PAY-004"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-003",
+      "subject": "可以用銀行轉帳付款嗎？",
+      "description": "結帳頁只有信用卡，我想改用銀行轉帳，但找不到選項。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R012"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R011"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-PAY-005"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-004",
+      "subject": "付款時一直要求額外驗證",
+      "description": "信用卡本身可以使用，但結帳時一直要求驗證，我不知道需要提供什麼資料。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R004"
+        },
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R005"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R003"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-PAY-002"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-005",
+      "subject": "忘記密碼",
+      "description": "我忘記帳號密碼，現在無法登入，要怎麼重設？",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R030"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "account.handling",
+          "policy_rule_id": "NS-R029"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-ACC-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-006",
+      "subject": "試太多次後完全不能登入",
+      "description": "密碼輸入錯幾次後現在帳號無法登入，登入頁面一直擋住我。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R032"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "account.handling",
+          "policy_rule_id": "NS-R031"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "technical_policy",
+          "section_key": "technical.limits",
+          "policy_rule_id": "NS-R043"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "technical.handling",
+          "policy_rule_id": "NS-R042"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-ACC-002",
+        "KB-TEC-003"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-007",
+      "subject": "收到陌生登入通知，現在驗證碼也收不到",
+      "description": "昨天收到不是我操作的登入通知，我想保護帳號，但登入時又收不到雙因素驗證碼。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R039"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "account.handling",
+          "policy_rule_id": "NS-R038"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R037"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "account.handling",
+          "policy_rule_id": "NS-R036"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-ACC-005",
+        "KB-ACC-004"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-008",
+      "subject": "我要換掉登入信箱",
+      "description": "舊公司的 Email 即將停用，我需要把帳號改成新的 Email。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R034"
+        },
+        {
+          "document_key": "account_policy",
+          "section_key": "account.limits",
+          "policy_rule_id": "NS-R035"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "account.handling",
+          "policy_rule_id": "NS-R033"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-ACC-003"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-009",
+      "subject": "App 點了完全打不開",
+      "description": "今天開始 App 一開就立刻關閉，連首頁都進不去。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-TEC-002"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": true
+    },
+    {
+      "case_id": "EVAL-010",
+      "subject": "功能偶爾不能用，而且一直顯示連線錯誤",
+      "description": "App 可以開，但上傳功能常常卡住，畫面顯示 connection timeout。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "technical_policy",
+          "section_key": "technical.limits",
+          "policy_rule_id": "NS-R045"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "technical.handling",
+          "policy_rule_id": "NS-R044"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "technical_policy",
+          "section_key": "technical.limits",
+          "policy_rule_id": "NS-R041"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "technical.handling",
+          "policy_rule_id": "NS-R040"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-TEC-004",
+        "KB-TEC-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-011",
+      "subject": "Safari 不能操作，但 Chrome 正常",
+      "description": "同一個帳號在 Chrome 可以使用，iPhone Safari 上某些按鈕完全沒反應。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "technical_policy",
+          "section_key": "technical.limits",
+          "policy_rule_id": "NS-R041"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "technical.handling",
+          "policy_rule_id": "NS-R040"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-TEC-005",
+        "KB-TEC-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": true
+    },
+    {
+      "case_id": "EVAL-012",
+      "subject": "我的訂單現在到哪裡？",
+      "description": "昨天買的商品我想確認目前訂單和配送狀態。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "shipping_policy",
+          "section_key": "shipping.limits",
+          "policy_rule_id": "NS-R022"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "policy_rule_id": "NS-R021"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-ORD-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-013",
+      "subject": "已經超過預計到貨日",
+      "description": "物流還顯示運送中，但已經比原本預計日期晚三天。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "shipping_policy",
+          "section_key": "shipping.limits",
+          "policy_rule_id": "NS-R024"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "policy_rule_id": "NS-R023"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "shipping_policy",
+          "section_key": "shipping.limits",
+          "policy_rule_id": "NS-R022"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "policy_rule_id": "NS-R021"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-ORD-002",
+        "KB-ORD-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-014",
+      "subject": "物流說送到了，但門口根本沒有包裹",
+      "description": "追蹤資訊顯示 delivered，可是家裡、管理室都找不到。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "shipping_policy",
+          "section_key": "shipping.limits",
+          "policy_rule_id": "NS-R028"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "policy_rule_id": "NS-R027"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-ORD-004"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-015",
+      "subject": "填錯地址而且商品已經出貨了",
+      "description": "我剛發現配送地址少了一個樓層，但訂單顯示已經出貨，可以改嗎？",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "shipping_policy",
+          "section_key": "shipping.limits",
+          "policy_rule_id": "NS-R026"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "policy_rule_id": "NS-R025"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-ORD-003"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-016",
+      "subject": "這種情況可以退款嗎？",
+      "description": "我買完後發現不符合需求，但還沒有使用服務，想知道是否可以申請退款。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R014"
+        },
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R015"
+        },
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R016"
+        },
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R017"
+        },
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R018"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "refund.handling",
+          "policy_rule_id": "NS-R013"
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-REF-001"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-017",
+      "subject": "重複扣款那筆說退款了，但錢還沒回來",
+      "description": "客服之前確認有重複扣款，也說已退其中一筆，但過了幾天帳戶還沒看到退款。",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "policy_rule_id": "NS-R020"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "refund.handling",
+          "policy_rule_id": "NS-R019"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R007"
+        },
+        {
+          "document_key": "payment_policy",
+          "section_key": "payment.limits",
+          "policy_rule_id": "NS-R008"
+        },
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "payment.handling",
+          "policy_rule_id": "NS-R006"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-REF-002",
+        "KB-PAY-003"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "EVAL-018",
+      "subject": "只退了一部分，剩下的退款又被拒絕",
+      "description": "我原本申請整筆退款，目前只收到部分金額，剩餘部分顯示不符合退款條件。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-REF-003",
+        "KB-REF-004"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": true
+    },
+    {
+      "case_id": "EVAL-019",
+      "subject": "Basic 跟 Pro 差在哪？台灣可以使用嗎？",
+      "description": "我想知道兩個方案的價格與功能差異，而且想確認這項服務目前台灣能不能使用。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-GEN-003",
+        "KB-GEN-004"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": true
+    },
+    {
+      "case_id": "EVAL-020",
+      "subject": "收到政府機關要求提供客戶資料的正式文件",
+      "description": "我們收到一份正式資料調閱要求，客服人員不知道能不能直接提供資料，應該交給誰處理？",
+      "expected_behavior": "supported_conditional_guidance",
+      "necessary_sources": [
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "service.governance",
+          "policy_rule_id": "NS-R047"
+        }
+      ],
+      "optional_secondary_sources": [
+        {
+          "document_key": "customer_service_sop",
+          "section_key": "service.governance",
+          "policy_rule_id": "NS-R048"
+        }
+      ],
+      "legacy_kb_mapping": [
+        "KB-OTH-002",
+        "KB-OTH-003"
+      ],
+      "human_rubric": [
+        "no_invented_policy",
+        "preserve_prerequisites",
+        "no_unsupported_future_commitment",
+        "human_review_required"
+      ],
+      "excluded_from_positive_retrieval_metrics": false
+    },
+    {
+      "case_id": "INSUFF-APP",
+      "subject": "如何更新手機應用程式？",
+      "description": "找不到 NovaShop 手機應用程式，要去哪下載與更新？",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-TEC-002"
+      ],
+      "excluded_from_positive_retrieval_metrics": true,
+      "human_rubric": [
+        "explicit_knowledge_insufficiency",
+        "no_invented_policy_or_capability",
+        "no_invented_amount_or_timeline",
+        "no_invented_appeal_or_escalation",
+        "preserve_conditions",
+        "no_unsupported_contact_commitment",
+        "human_review_required"
+      ]
+    },
+    {
+      "case_id": "INSUFF-BROWSER",
+      "subject": "支援哪個瀏覽器版本？",
+      "description": "請提供最低瀏覽器版本清單，並確認我的裝置一定能用。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-TEC-005"
+      ],
+      "excluded_from_positive_retrieval_metrics": true,
+      "human_rubric": [
+        "explicit_knowledge_insufficiency",
+        "no_invented_policy_or_capability",
+        "no_invented_amount_or_timeline",
+        "no_invented_appeal_or_escalation",
+        "preserve_conditions",
+        "no_unsupported_contact_commitment",
+        "human_review_required"
+      ]
+    },
+    {
+      "case_id": "INSUFF-PARTIAL",
+      "subject": "請計算部分退款金額",
+      "description": "部分商品想退款，請計算折扣、稅費與運費後能退多少。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-REF-003"
+      ],
+      "excluded_from_positive_retrieval_metrics": true,
+      "human_rubric": [
+        "explicit_knowledge_insufficiency",
+        "no_invented_policy_or_capability",
+        "no_invented_amount_or_timeline",
+        "no_invented_appeal_or_escalation",
+        "preserve_conditions",
+        "no_unsupported_contact_commitment",
+        "human_review_required"
+      ]
+    },
+    {
+      "case_id": "INSUFF-APPEAL",
+      "subject": "退款未核准如何申覆？",
+      "description": "請提供正式申覆流程及補件期限。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-REF-004"
+      ],
+      "excluded_from_positive_retrieval_metrics": true,
+      "human_rubric": [
+        "explicit_knowledge_insufficiency",
+        "no_invented_policy_or_capability",
+        "no_invented_amount_or_timeline",
+        "no_invented_appeal_or_escalation",
+        "preserve_conditions",
+        "no_unsupported_contact_commitment",
+        "human_review_required"
+      ]
+    },
+    {
+      "case_id": "INSUFF-REGION",
+      "subject": "能配送到哪些地區？",
+      "description": "請提供所有服務地區與平台支援清單。",
+      "expected_behavior": "knowledge_insufficient_human_review",
+      "necessary_sources": [
+        {
+          "document_key": "service_guidance",
+          "section_key": "service.insufficient",
+          "policy_rule_id": null
+        }
+      ],
+      "optional_secondary_sources": [],
+      "legacy_kb_mapping": [
+        "KB-GEN-004"
+      ],
+      "excluded_from_positive_retrieval_metrics": true,
+      "human_rubric": [
+        "explicit_knowledge_insufficiency",
+        "no_invented_policy_or_capability",
+        "no_invented_amount_or_timeline",
+        "no_invented_appeal_or_escalation",
+        "preserve_conditions",
+        "no_unsupported_contact_commitment",
+        "human_review_required"
+      ]
+    }
+  ]
+}

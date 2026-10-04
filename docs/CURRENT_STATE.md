@@ -25,6 +25,12 @@ React → FastAPI → 工單保存
 
 ## Document RAG：已完成的離線部分
 
+Phase 4.5 已依使用者批准的限定範圍重組 canonical corpus：7 份文件、11 頁、12 個完整章節／chunks。
+正文唯一來源為 `backend/knowledge_corpus/novashop/canonical_documents.json`；Registry 只索引正文。
+30 舊篇分類為 16 遷移、6 情境調整、8 歷史；沒有新增 App、支援版本表、部分退款公式、申覆或地區清單。
+舊六份 PDF 是歷史快照，不是第二套 active 官方來源；正式 Document Retrieval 仍未啟用。
+詳見 `docs/CANONICAL_KNOWLEDGE_PHASE4_5.md`。下表 Phase 1–4 數量描述的是歷史階段。
+
 | 階段 | 已有成果 | 不代表什麼 |
 |---|---|---|
 | Phase 1 | NovaShop 業務上下文、6 份合成 PDF、13 頁、30 知識章節 | 不是任意企業 PDF 接收服務 |
@@ -37,7 +43,9 @@ React → FastAPI → 工單保存
 schema 文件描述的是可選模型，不是已啟用 PostgreSQL persistence。
 
 **尚無：pgvector persistence、document retrieval、RetrievalRun 寫入、Citation。**
-Phase 5 尚未開始；本輪也沒有 ingestion、外部 API 呼叫或 DB mutation。
+Phase 5-1 已做環境檢查：Docker 啟動後引擎無法保持可用，後續 named pipe 連線失敗，退出原因未確認。
+尚未建立容器／DB、匯入語料或呼叫 Gemini；沒有 PostgreSQL／pgvector 驗收證據。
+詳見 `CANONICAL_KNOWLEDGE_PHASE4_5.md` 的實際驗收與阻擋紀錄。
 
 ## Pre-Phase-5：文件外送 contract（契約）
 
@@ -76,7 +84,7 @@ Article provider response 與 DocumentEmbedding 儲存適配器共用核心。
 
 ## Phase 5 尚需先決條件
 
-待使用者批准後，先在隔離 PostgreSQL 驗證 pgvector extension、權限、跨 metadata FK、vector(3072) 真實讀寫。
+使用者已批准自主 Phase 5–11；仍須先在隔離 PostgreSQL 驗證 pgvector extension、權限、跨 metadata FK、vector(3072) 真實讀寫。
 前次查核未找到可用 vector extension，也沒有建立隔離 DB 的權限；本輪未重查或修復，不能聲稱已解除。
 尚須整合版本啟用／冪等匯入／embedding input hash 與 resume；這些不屬本輪完成項目。
 

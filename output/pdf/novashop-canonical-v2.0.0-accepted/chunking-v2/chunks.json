@@ -1,0 +1,654 @@
+{
+  "chunking_version": "canonical_section_v2",
+  "chunks": [
+    {
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "chunk_id": "ee0e79efad82b85ec014dbd6c6b15b4e56d55d2e986a5781c1fddc8b24f42735",
+      "content": "在原因尚未確認前，不得向客戶保證付款一定會成功，也不得自行承諾特定修復時間。\n不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證祕密；如需辨識\n卡片，只能使用系統允許的非敏感資訊。\n若驗證狀態不明、反覆失敗或疑似由付款服務商阻擋，應保留必要紀錄並轉交付款支援人員，不得自\n行宣稱交易已通過驗證。\n可告知客戶部分授權保留可能由發卡機構稍後解除，但不得保證解除時間或直接判定一定是重複扣款。\n不得索取完整卡號或安全碼。\n處理時間可能因付款方式與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。\n不得臆測未顯示的付款方式即將支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。",
+      "content_length": 302,
+      "content_sha256": "ad483c8df25cb1834cc424297faf08861c9814fb76a593b8b646ca338868ab7a",
+      "core_end": 310,
+      "core_length": 302,
+      "core_sha256": "ad483c8df25cb1834cc424297faf08861c9814fb76a593b8b646ca338868ab7a",
+      "core_start": 0,
+      "document_key": "payment_policy",
+      "document_title": "NovaShop 付款與帳務政策",
+      "document_type": "policy",
+      "filename": "payment_policy.pdf",
+      "legacy_kb_ids": [
+        "KB-PAY-001",
+        "KB-PAY-002",
+        "KB-PAY-003",
+        "KB-PAY-004",
+        "KB-PAY-005"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "5bb1cbf4a96593cb3a7b06bd0da22a468c2aab35407aee2bb2abddc809e42ed2",
+      "rule_ids": [
+        "NS-R002",
+        "NS-R004",
+        "NS-R005",
+        "NS-R007",
+        "NS-R008",
+        "NS-R010",
+        "NS-R012"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "ad483c8df25cb1834cc424297faf08861c9814fb76a593b8b646ca338868ab7a",
+      "section_key": "payment.limits",
+      "section_title": "付款與帳務適用限制與承諾界線",
+      "source_end": 310,
+      "source_spans": [
+        {
+          "body_end": 310,
+          "body_start": 0,
+          "end": 433,
+          "page": 1,
+          "start": 123
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "chunk_id": "55c9d3f7977ed33891faea9e58a1d0b84fc640db94e9aabfeaba829d3505f5ad",
+      "content": "商品若有損壞、缺件或收到錯誤商品，可提交退款申請，但退款資格必須經客服人工確認，不得在審\n核完成前向客戶保證退款一定核准。\n不得要求客戶提供完整信用卡號或安全碼。\n退款核准後，款項退回原付款方式。\n退款核准後的處理時間通常為 5 至 10 個工作天。\n若目前資訊不足以判斷退款資格，應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處\n理時間。\n不得保證特定入帳日期；銀行、卡組織與付款方式可能有不同的顯示或結算時間。",
+      "content_length": 201,
+      "content_sha256": "ed6109ac8bb05d6fe79ca4fe7263021539dd6ef1aa13b7bbad551f945f3ab649",
+      "core_end": 212,
+      "core_length": 201,
+      "core_sha256": "ed6109ac8bb05d6fe79ca4fe7263021539dd6ef1aa13b7bbad551f945f3ab649",
+      "core_start": 0,
+      "document_key": "refund_policy",
+      "document_title": "NovaShop 退款政策",
+      "document_type": "policy",
+      "filename": "refund_policy.pdf",
+      "legacy_kb_ids": [
+        "KB-REF-001",
+        "KB-REF-002"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "97730aec0eb463f3816c1cfbe0237866e445119866727ff647fd9e6dbeb272b1",
+      "rule_ids": [
+        "NS-R014",
+        "NS-R015",
+        "NS-R016",
+        "NS-R017",
+        "NS-R018",
+        "NS-R020"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "ed6109ac8bb05d6fe79ca4fe7263021539dd6ef1aa13b7bbad551f945f3ab649",
+      "section_key": "refund.limits",
+      "section_title": "退款適用限制與承諾界線",
+      "source_end": 212,
+      "source_spans": [
+        {
+          "body_end": 212,
+          "body_start": 0,
+          "end": 327,
+          "page": 1,
+          "start": 115
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "chunk_id": "4bdd56d0db5335850fe2c0a2b8dd68d8bb0d63139b13d512293fceee0e1de6c3",
+      "content": "預計出貨或送達時間可能因庫存與物流更新而變動，不得把預估日期當成保證。\n不得在承運商確認前承諾新的送達日期、補償或重新寄送。\n不得承諾地址一定能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。\n不得要求客戶自行接觸陌生收件人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。",
+      "content_length": 139,
+      "content_sha256": "6570e6f290b2223df3ec768445fea93ba4d4ed955803c2914536528cd8b75e41",
+      "core_end": 142,
+      "core_length": 139,
+      "core_sha256": "6570e6f290b2223df3ec768445fea93ba4d4ed955803c2914536528cd8b75e41",
+      "core_start": 0,
+      "document_key": "shipping_policy",
+      "document_title": "NovaShop 訂單履行與配送政策",
+      "document_type": "policy",
+      "filename": "shipping_policy.pdf",
+      "legacy_kb_ids": [
+        "KB-ORD-001",
+        "KB-ORD-002",
+        "KB-ORD-003",
+        "KB-ORD-004"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "754bc645a551929914d4fa428d9947877ce6fac3eb197a357a8b945a37a9de54",
+      "rule_ids": [
+        "NS-R022",
+        "NS-R024",
+        "NS-R026",
+        "NS-R028"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "6570e6f290b2223df3ec768445fea93ba4d4ed955803c2914536528cd8b75e41",
+      "section_key": "shipping.limits",
+      "section_title": "訂單履行與配送適用限制與承諾界線",
+      "source_end": 142,
+      "source_spans": [
+        {
+          "body_end": 142,
+          "body_start": 0,
+          "end": 271,
+          "page": 1,
+          "start": 129
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "chunk_id": "5cb6d8bd0347c88cc60f64ee64ea621917bf440a5186f11468329c71d120ec8b",
+      "content": "不得要求客戶提供目前密碼或任何驗證碼。\n不得要求密碼、驗證碼或宣稱帳號已解鎖。\n不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件。\n若原信箱已無法存取，或自助流程不可用，應依帳號恢復程序轉交專責人員，且在驗證完成前不得直\n接變更信箱。\n不得要求客戶提供一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。\n不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。",
+      "content_length": 188,
+      "content_sha256": "346b112a8add7212a9d6716b6337ca0b5a303b588a9539e51263afc8ffa9ec01",
+      "core_end": 194,
+      "core_length": 188,
+      "core_sha256": "346b112a8add7212a9d6716b6337ca0b5a303b588a9539e51263afc8ffa9ec01",
+      "core_start": 0,
+      "document_key": "account_policy",
+      "document_title": "NovaShop 帳號與安全政策",
+      "document_type": "policy",
+      "filename": "account_policy.pdf",
+      "legacy_kb_ids": [
+        "KB-ACC-001",
+        "KB-ACC-002",
+        "KB-ACC-003",
+        "KB-ACC-004",
+        "KB-ACC-005"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "31b63408ddf30073de9f5505faace886ce9f2dee9a25b6349c2dcb341a8cf872",
+      "rule_ids": [
+        "NS-R030",
+        "NS-R032",
+        "NS-R034",
+        "NS-R035",
+        "NS-R037",
+        "NS-R039"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "346b112a8add7212a9d6716b6337ca0b5a303b588a9539e51263afc8ffa9ec01",
+      "section_key": "account.limits",
+      "section_title": "帳號與安全適用限制與承諾界線",
+      "source_end": 194,
+      "source_spans": [
+        {
+          "body_end": 194,
+          "body_start": 0,
+          "end": 317,
+          "page": 1,
+          "start": 123
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "AUTHORITATIVE_POLICY",
+      "chunk_id": "69dc5ea601a59916d08ce4cfd389ce95bb97d4ee018f1d45fa247833ad0d9d93",
+      "content": "不得將功能限制或權限不足直接判定為系統故障，也不要要求客戶反覆執行可能產生重複資料的操作。\n不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。\n不得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。",
+      "content_length": 112,
+      "content_sha256": "6ea0075c09fb0e6e05ed529d9a0a1d6d3668a16ddda4658f9b26f88bfcb867c1",
+      "core_end": 116,
+      "core_length": 112,
+      "core_sha256": "6ea0075c09fb0e6e05ed529d9a0a1d6d3668a16ddda4658f9b26f88bfcb867c1",
+      "core_start": 0,
+      "document_key": "technical_policy",
+      "document_title": "NovaShop 網站技術支援政策",
+      "document_type": "policy",
+      "filename": "technical_policy.pdf",
+      "legacy_kb_ids": [
+        "KB-TEC-001",
+        "KB-TEC-003",
+        "KB-TEC-004"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "7ee570776da6e2a16ad07d6c9d91af5dfba8f8204f3a678300ac17920e24eaba",
+      "rule_ids": [
+        "NS-R041",
+        "NS-R043",
+        "NS-R045"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "6ea0075c09fb0e6e05ed529d9a0a1d6d3668a16ddda4658f9b26f88bfcb867c1",
+      "section_key": "technical.limits",
+      "section_title": "網站技術支援適用限制與承諾界線",
+      "source_end": 116,
+      "source_spans": [
+        {
+          "body_end": 116,
+          "body_start": 0,
+          "end": 245,
+          "page": 1,
+          "start": 129
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "fbe6ed4abc5dc918c9b71d21d5e1683e8c9fb2713bca1b0cbadf9d573589f960",
+      "content": "處理付款失敗時，先請客戶確認使用的付款方式仍有效，並確認輸入的付款資訊沒有明顯錯誤。若付\n款剛失敗，可稍後再嘗試一次，但不要要求客戶在短時間內反覆提交付款。若問題持續，應記錄付款\n時間、付款方式及畫面顯示的錯誤訊息，再交由付款系統支援人員進一步確認。在原因尚未確認前，\n不得向客戶保證付款一定會成功，也不得自行承諾特定修復時間。\n適用於付款被要求額外驗證、驗證未完成，或客服需要確認交易身分的情況。客服人員應先核對付款\n時間、訂單識別資訊、付款方式類型與畫面錯誤訊息，並引導客戶依付款頁面或發卡機構提供的正式\n流程完成驗證。不得要求客戶提供完整卡號、CVV／安全碼、PIN、密碼、一次性驗證碼或其他驗證\n祕密；如需辨識卡片，只能使用系統允許的非敏感資訊。若驗證狀態不明、反覆失敗或疑似由付款服\n務商阻擋，應保留必要紀錄並轉交付款支援人員，不得自行宣稱交易已通過驗證。\n適用於客戶看到同一筆訂單出現兩筆以上相同或相近金額的扣款。客服人員應核對訂單編號、交易日\n期、金額及付款狀態，先區分實際入帳、授權保留與重複訂單。可告知客戶部分授權保留可能由發卡\n機構稍後解除，但不得保證解除時間或直接判定一定是重複扣款。不得索取完整卡號或安全碼。若確\n認有多筆實際入帳，或狀態在付款服務商的正常處理期間後仍不明，應將交易識別資訊交由付款支援\n人員調查並依退款流程處理。\n適用於付款畫面顯示處理中、待確認或 pending，且訂單尚未明確成功或失敗的情況。客服人員應先\n確認交易建立時間與目前狀態，提醒客戶暫勿重複付款，以免產生多筆授權或訂單。處理時間可能因\n付款方式與服務商而異，不得將處理中解讀為已扣款成功，也不得承諾確切完成時間。若狀態超過付\n款服務商公布的正常處理期間、訂單狀態互相矛盾，或客戶已看到實際入帳，應記錄交易資訊並轉交\n付款支援人員確認。\n適用於客戶選擇的卡別、電子錢包、幣別或付款管道不在目前支援範圍。客服人員應依客戶所在地區\n與結帳頁實際顯示，說明目前可使用的付款選項，並建議改用其中一種方式。不得臆測未顯示的付款\n方式即將支援，也不得要求客戶以非官方管道付款或提供敏感付款資料。若結帳頁應有的付款方式未\n顯示，或支援範圍與正式文件不一致，應蒐集地區、幣別與畫面資訊後轉交付款支援人員。",
+      "content_length": 924,
+      "content_sha256": "49067926c991400df9aa9b1df09c50e16175cb9b05876433af7bdfbd27ed6fef",
+      "core_end": 947,
+      "core_length": 924,
+      "core_sha256": "49067926c991400df9aa9b1df09c50e16175cb9b05876433af7bdfbd27ed6fef",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-PAY-001",
+        "KB-PAY-002",
+        "KB-PAY-003",
+        "KB-PAY-004",
+        "KB-PAY-005"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R001",
+        "NS-R003",
+        "NS-R006",
+        "NS-R009",
+        "NS-R011"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "49067926c991400df9aa9b1df09c50e16175cb9b05876433af7bdfbd27ed6fef",
+      "section_key": "payment.handling",
+      "section_title": "付款與帳務查核與條件式處理",
+      "source_end": 947,
+      "source_spans": [
+        {
+          "body_end": 947,
+          "body_start": 0,
+          "end": 1078,
+          "page": 1,
+          "start": 131
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "c2de5a9cde217efb2122ef628d80f52da445e193d6b805fd11c05621eedcadac",
+      "content": "退款申請需先確認訂單編號、商品問題描述與原付款方式。商品若有損壞、缺件或收到錯誤商品，可\n提交退款申請，但退款資格必須經客服人工確認，不得在審核完成前向客戶保證退款一定核准。如需\n確認商品問題，可請客戶提供必要的問題說明或照片。不得要求客戶提供完整信用卡號或安全碼。退\n款核准後，款項退回原付款方式。退款核准後的處理時間通常為 5 至 10 個工作天。若目前資訊不足\n以判斷退款資格，應告知客戶需要進一步人工確認，不得自行承諾退款結果或縮短處理時間。\n適用於退款已核准或系統顯示已處理，但客戶尚未在原付款方式看到款項。客服人員應確認退款核准\n日、處理日、金額與原付款方式，並依正式政策說明付款服務商可能需要的處理時間。不得保證特定\n入帳日期；銀行、卡組織與付款方式可能有不同的顯示或結算時間。若已超過正式說明的最長處理期\n間、退款狀態不一致或金額錯誤，應附上退款識別資訊轉交付款支援人員。",
+      "content_length": 382,
+      "content_sha256": "3cbd0e87f3d0d543bc443f485a4b0b408993f6939f83bcf2151f289a60c78ba3",
+      "core_end": 394,
+      "core_length": 382,
+      "core_sha256": "3cbd0e87f3d0d543bc443f485a4b0b408993f6939f83bcf2151f289a60c78ba3",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-REF-001",
+        "KB-REF-002"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 2,
+      "page_start": 2,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R013",
+        "NS-R019"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "3cbd0e87f3d0d543bc443f485a4b0b408993f6939f83bcf2151f289a60c78ba3",
+      "section_key": "refund.handling",
+      "section_title": "退款查核與條件式處理",
+      "source_end": 394,
+      "source_spans": [
+        {
+          "body_end": 394,
+          "body_start": 0,
+          "end": 472,
+          "page": 2,
+          "start": 78
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "ed355130a63de6706f3a27e8f617d8e00d22f0308f84b30653bda4c41ceec80a",
+      "content": "適用於客戶詢問訂單是否成立、目前處理階段或最新物流狀態。客服人員應以訂單編號查核付款、備\n貨、出貨與物流追蹤資訊，並向客戶說明系統中最新可確認的狀態。預計出貨或送達時間可能因庫存\n與物流更新而變動，不得把預估日期當成保證。若訂單狀態長時間未更新、系統與物流資訊矛盾，或\n已超過預計送達日期，應依情況轉交訂單或物流支援人員。\n適用於訂單已出貨，但追蹤資訊顯示延誤、停留在同一節點或超過預計送達日期。客服人員應確認最\n新物流事件、承運商公告與地址是否完整，並依承運商規定的查詢時間建立物流調查。不得在承運商\n確認前承諾新的送達日期、補償或重新寄送。若追蹤長時間沒有更新、配送影響有時效性的訂單，或\n承運商確認異常，應將案件升級給物流支援人員處理。\n適用於客戶在下單後發現收件地址錯誤，或希望變更配送地址。客服人員應先確認訂單是否尚未出貨\n；未出貨訂單可依正式流程評估變更，已交付承運商的訂單則需確認是否支援攔截或改址。不得承諾\n地址一定能修改，也不得將包裹改送至未經驗證的地址或揭露其他收件資訊。若系統無法修改、包裹\n已在配送中或涉及身分與詐騙風險，應停止自行變更並轉交訂單或物流支援人員。\n適用於物流狀態顯示已送達，但客戶表示未收到包裹。可請客戶確認收件地址、管理室、家人代收與\n承運商留下的送達資訊；客服人員應核對簽收或投遞紀錄並依規定建立查件。不得要求客戶自行接觸\n陌生收件人，也不得在調查完成前認定包裹遺失、承諾退款或補寄。若完成基本確認仍未找到、簽收\n資訊可疑或有高價商品風險，應立即轉交物流調查流程。",
+      "content_length": 639,
+      "content_sha256": "475e498f0884681e0cf54b803b25510346fe133e51c342629950cb1d2605c1ab",
+      "core_end": 654,
+      "core_length": 639,
+      "core_sha256": "475e498f0884681e0cf54b803b25510346fe133e51c342629950cb1d2605c1ab",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-ORD-001",
+        "KB-ORD-002",
+        "KB-ORD-003",
+        "KB-ORD-004"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 3,
+      "page_start": 2,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R021",
+        "NS-R023",
+        "NS-R025",
+        "NS-R027"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "475e498f0884681e0cf54b803b25510346fe133e51c342629950cb1d2605c1ab",
+      "section_key": "shipping.handling",
+      "section_title": "訂單履行與配送查核與條件式處理",
+      "source_end": 654,
+      "source_spans": [
+        {
+          "body_end": 583,
+          "body_start": 0,
+          "end": 1117,
+          "page": 2,
+          "start": 534
+        },
+        {
+          "body_end": 654,
+          "body_start": 584,
+          "end": 116,
+          "page": 3,
+          "start": 46
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "2dee4a7c6ec51abb4eff5f23c4e33804f91e429ca45cd33a8f68a1fb97186b50",
+      "content": "處理登入或密碼問題時，先確認客戶使用的是帳號所登記的登入信箱。若客戶忘記密碼，應引導使用\n忘記密碼流程重新設定。若未收到密碼重設郵件，請先檢查垃圾郵件匣或促銷郵件分類，並確認輸入\n的登入信箱是否正確。若客戶已完成密碼重設但仍出現 invalid credentials 或無法登入，不要持續要\n求客戶重複重設密碼，應進一步依帳號狀態與驗證方式排查。不得要求客戶提供目前密碼或任何驗證\n碼。\n適用於多次登入失敗後疑似暫時鎖定，或完成密碼重設後仍無法登入的情況。客服人員應確認登入信\n箱、帳號狀態與目前驗證方式。不得要求密碼、驗證碼或宣稱帳號已解鎖。若等待安全鎖定期間後仍\n失敗、帳號狀態異常，應將帳號識別資訊與錯誤訊息轉交帳號支援人員。\n適用於客戶要更新帳號的登入或聯絡信箱。客服人員應先說明可用的自助變更流程，並依現行身分驗\n證程序確認請求者有權管理該帳號。不得透過一般客服訊息索取密碼、一次性驗證碼或完整身分證件。\n若原信箱已無法存取，或自助流程不可用，應依帳號恢復程序轉交專責人員，且在驗證完成前不得直\n接變更信箱。\n適用於客戶收不到雙因素驗證碼、驗證器代碼無效，或更換裝置後無法完成登入。客服人員應先確認\n裝置時間是否正確、使用的驗證方式與已核准的備援方式，並引導客戶使用官方恢復流程。不得要求\n客戶提供一次性驗證碼、備援碼或驗證器祕密，也不得繞過既有身分驗證。若所有核准方式皆不可用、\n帳號疑似遭接管或恢復流程失敗，應暫停一般排查並轉交帳號安全人員。\n適用於客戶回報不認識的登入、裝置、地點、密碼變更通知或其他疑似未授權活動。可立即建議客戶\n從可信裝置更新密碼、檢查已登入工作階段並啟用雙因素驗證；客服人員應依內部程序標記安全事件\n並保留時間與通知內容。不得要求客戶轉傳密碼或驗證碼，也不得保證僅靠改密碼即可排除所有風險。\n若客戶已失去存取權、發現資料或付款異常，或可疑活動持續，應優先轉交帳號安全團隊。",
+      "content_length": 784,
+      "content_sha256": "414b5f954c5d2cf0f21e434a0d3a956ecf568f26bea743145fab782c289cfa0c",
+      "core_end": 806,
+      "core_length": 784,
+      "core_sha256": "414b5f954c5d2cf0f21e434a0d3a956ecf568f26bea743145fab782c289cfa0c",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-ACC-001",
+        "KB-ACC-002",
+        "KB-ACC-003",
+        "KB-ACC-004",
+        "KB-ACC-005"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 3,
+      "page_start": 3,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R029",
+        "NS-R031",
+        "NS-R033",
+        "NS-R036",
+        "NS-R038"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "414b5f954c5d2cf0f21e434a0d3a956ecf568f26bea743145fab782c289cfa0c",
+      "section_key": "account.handling",
+      "section_title": "帳號與安全查核與條件式處理",
+      "source_end": 806,
+      "source_spans": [
+        {
+          "body_end": 806,
+          "body_start": 0,
+          "end": 983,
+          "page": 3,
+          "start": 177
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "67fed7f096354692b8a89d841e17d276dbde5c4c320894a6606cc9413546459a",
+      "content": "適用於網站可正常開啟與登入，但特定按鈕、頁面流程或功能沒有預期反應。客服人員應確認功能名\n稱、操作步驟、發生時間、帳號權限、裝置與版本，並請客戶在不會遺失資料的前提下重新整理或重\n新登入。不得將功能限制或權限不足直接判定為系統故障，也不要要求客戶反覆執行可能產生重複資\n料的操作。若問題可穩定重現、影響多位使用者或基本排查無效，應附上重現步驟與非敏感錯誤資訊\n轉交技術支援。\n適用於登入頁面無法載入、按鈕無反應、出現 4xx／5xx 或導向錯誤，但不是密碼或鎖定問題。客服\n人員應記錄網址、錯誤碼、發生時間與瀏覽器版本，並可建議重新整理、使用無痕視窗或暫停可能干\n擾頁面的擴充功能。不得要求客戶傳送密碼、驗證碼或含敏感資訊的完整畫面。若多個網路或瀏覽器\n均失敗、錯誤持續，或有多位客戶同時回報，應保留非敏感重現資料並轉交網站維運團隊。\n適用於網站顯示離線、連線逾時、請求反覆失敗，或更換網路後行為不同。客服人員應先確認服務公\n告，再請客戶檢查網路是否可用，並在可行時比較另一個可信網路或關閉會攔截連線的 VPN／Proxy。\n不得要求客戶降低企業安全設定或停用必要防護；公司網路限制應由客戶的 IT 管理員評估。若多個\n網路皆無法連線、疑似區域性中斷或服務狀態異常，應記錄時間、地區與錯誤訊息後升級技術維運。",
+      "content_length": 537,
+      "content_sha256": "69a02fbc1b8c1b2a2d28c222f5a6fd1af3f0180b29ba53395078847c171fda39",
+      "core_end": 554,
+      "core_length": 537,
+      "core_sha256": "69a02fbc1b8c1b2a2d28c222f5a6fd1af3f0180b29ba53395078847c171fda39",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-TEC-001",
+        "KB-TEC-003",
+        "KB-TEC-004"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 4,
+      "page_start": 4,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R040",
+        "NS-R042",
+        "NS-R044"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "69a02fbc1b8c1b2a2d28c222f5a6fd1af3f0180b29ba53395078847c171fda39",
+      "section_key": "technical.handling",
+      "section_title": "網站技術支援查核與條件式處理",
+      "source_end": 554,
+      "source_spans": [
+        {
+          "body_end": 554,
+          "body_start": 0,
+          "end": 639,
+          "page": 4,
+          "start": 85
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "INTERNAL_SOP",
+      "chunk_id": "6ffed1e92781c6b6c1df9223fb2bd119aff676e45ebdb0a6d5b1002b9f5609f6",
+      "content": "適用於客戶詢問使用條款、服務政策、作業規則或其他需要引用正式規範的問題。客服人員應先釐清\n適用的產品、地區與政策版本，再以目前已發布的內容回覆並提供可確認的下一步。不得把內部草案、\n過期文件或個人解讀當成正式政策，也應避免承諾尚未核准的例外或完成時間。若政策互相衝突、客\n戶要求例外，或問題涉及法律解釋，應轉交政策負責人或適當專責團隊。\n適用於客戶要求法律意見、監管解釋、訴訟回應、正式證明或主管機關相關資訊。客服人員可提供已\n核准公開文件與正式聯絡管道，並完整記錄請求者、組織、期限及文件範圍。一般客服不得提供法律\n判斷、承認責任、修改正式文件，或揭露未授權的客戶與公司資訊。收到法律函件、主管機關要求、\n保存通知或有明確期限的請求時，應停止自行回覆並立即轉交法務或合規團隊。\n適用於既有知識不足、問題跨越多個領域、風險較高，或客服權限無法完成處理的情況。客服人員應\n整理客戶目標、已完成步驟、關鍵時間、非敏感錯誤資訊與仍待確認事項，再選擇最適合的負責團隊。\n不得把升級描述為問題已解決，也不得承諾回覆時間或處理結果，除非有正式服務標準可依據。若涉\n及帳號安全、敏感資料、法律要求、重大付款或多位客戶受影響，應依相應高風險流程優先升級並保\n留處理紀錄。",
+      "content_length": 515,
+      "content_sha256": "31345eb82eeb8698295603a016b6a93f7839a16ae40b93659111fa9a9bcbb2f7",
+      "core_end": 527,
+      "core_length": 515,
+      "core_sha256": "31345eb82eeb8698295603a016b6a93f7839a16ae40b93659111fa9a9bcbb2f7",
+      "core_start": 0,
+      "document_key": "customer_service_sop",
+      "document_title": "NovaShop 客服標準作業程序",
+      "document_type": "sop",
+      "filename": "customer_service_sop.pdf",
+      "legacy_kb_ids": [
+        "KB-GEN-001",
+        "KB-OTH-002",
+        "KB-OTH-003"
+      ],
+      "oversize_atomic_unit": false,
+      "page_end": 5,
+      "page_start": 4,
+      "pdf_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "rule_ids": [
+        "NS-R046",
+        "NS-R047",
+        "NS-R048"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "31345eb82eeb8698295603a016b6a93f7839a16ae40b93659111fa9a9bcbb2f7",
+      "section_key": "service.governance",
+      "section_title": "政策適用、法律請求與人工處理界線",
+      "source_end": 527,
+      "source_spans": [
+        {
+          "body_end": 430,
+          "body_start": 0,
+          "end": 1136,
+          "page": 4,
+          "start": 706
+        },
+        {
+          "body_end": 527,
+          "body_start": 431,
+          "end": 142,
+          "page": 5,
+          "start": 46
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    },
+    {
+      "authority_level": "DERIVED_GUIDANCE",
+      "chunk_id": "42d8fbe69737c62486c5c025f55be3b7e7a91a9ad19c350a685d9ef2a9963a5e",
+      "content": "目前正式文件未定義原生應用程式、瀏覽器或裝置最低支援版本、部分退款計算公式、正式申覆或補\n件程序，以及服務地區或平台可用性清單。不得據此自行回答具體支援範圍、退款計算結果或可申覆\n資格。\n若正式來源沒有足夠依據，應清楚保留不確定部分，不自行補政策、時間、金額、支援清單或轉交流\n程，由客服人工審核決定最終處理。人工確認不代表某團隊一定會聯絡、一定轉交、固定處理時間、\n一定可申覆或一定可退款。\n正式政策優先於內部操作程序，內部操作程序優先於衍生服務指引。操作程序只能說明如何執行政策\n，不能新增退款、補償、期限或權限；服務指引不能覆蓋正式政策。引用標籤僅協助追溯來源，不代\n表事實已被驗證。",
+      "content_length": 287,
+      "content_sha256": "ecac61a18b450a2f55c7fbe8f00b6a740c4d57e59876fce13f57b15a9e0e38d9",
+      "core_end": 295,
+      "core_length": 287,
+      "core_sha256": "ecac61a18b450a2f55c7fbe8f00b6a740c4d57e59876fce13f57b15a9e0e38d9",
+      "core_start": 0,
+      "document_key": "service_guidance",
+      "document_title": "NovaShop 客服服務指引",
+      "document_type": "reference",
+      "filename": "service_guidance.pdf",
+      "legacy_kb_ids": [],
+      "oversize_atomic_unit": false,
+      "page_end": 1,
+      "page_start": 1,
+      "pdf_hash": "375ebae8787896d2a8cd31a25b95515f97aa708e960ef8a726587ccfdb36d2a0",
+      "rule_ids": [
+        "NS-R049",
+        "NS-R050",
+        "NS-R051"
+      ],
+      "section_chunk_index": 0,
+      "section_hash": "ecac61a18b450a2f55c7fbe8f00b6a740c4d57e59876fce13f57b15a9e0e38d9",
+      "section_key": "service.insufficient",
+      "section_title": "知識不足與未定義服務範圍",
+      "source_end": 295,
+      "source_spans": [
+        {
+          "body_end": 295,
+          "body_start": 0,
+          "end": 423,
+          "page": 1,
+          "start": 128
+        }
+      ],
+      "source_start": 0,
+      "split_section": false,
+      "version": "2.0.0"
+    }
+  ],
+  "company": "NovaShop",
+  "documents": [
+    {
+      "document_key": "payment_policy",
+      "document_type": "policy",
+      "file_hash": "5bb1cbf4a96593cb3a7b06bd0da22a468c2aab35407aee2bb2abddc809e42ed2",
+      "filename": "payment_policy.pdf",
+      "title": "NovaShop 付款與帳務政策",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "refund_policy",
+      "document_type": "policy",
+      "file_hash": "97730aec0eb463f3816c1cfbe0237866e445119866727ff647fd9e6dbeb272b1",
+      "filename": "refund_policy.pdf",
+      "title": "NovaShop 退款政策",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "shipping_policy",
+      "document_type": "policy",
+      "file_hash": "754bc645a551929914d4fa428d9947877ce6fac3eb197a357a8b945a37a9de54",
+      "filename": "shipping_policy.pdf",
+      "title": "NovaShop 訂單履行與配送政策",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "account_policy",
+      "document_type": "policy",
+      "file_hash": "31b63408ddf30073de9f5505faace886ce9f2dee9a25b6349c2dcb341a8cf872",
+      "filename": "account_policy.pdf",
+      "title": "NovaShop 帳號與安全政策",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "technical_policy",
+      "document_type": "policy",
+      "file_hash": "7ee570776da6e2a16ad07d6c9d91af5dfba8f8204f3a678300ac17920e24eaba",
+      "filename": "technical_policy.pdf",
+      "title": "NovaShop 網站技術支援政策",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "customer_service_sop",
+      "document_type": "sop",
+      "file_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "filename": "customer_service_sop.pdf",
+      "title": "NovaShop 客服標準作業程序",
+      "version": "2.0.0"
+    },
+    {
+      "document_key": "service_guidance",
+      "document_type": "reference",
+      "file_hash": "375ebae8787896d2a8cd31a25b95515f97aa708e960ef8a726587ccfdb36d2a0",
+      "filename": "service_guidance.pdf",
+      "title": "NovaShop 客服服務指引",
+      "version": "2.0.0"
+    }
+  ],
+  "extraction_hash": "653eb6caea1b845f409c57cec23b45ea8d73071d31e3db64fd6e2e5e4f1cb68b",
+  "overlap_limit": 120,
+  "schema_version": "canonical_chunks_v2",
+  "split_threshold": 1000,
+  "version": "2.0.0"
+}

@@ -1,0 +1,66 @@
+{
+  "all_core_spans_exact": true,
+  "chunk_count": 12,
+  "sections": [
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "payment.limits"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "refund.limits"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "shipping.limits"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "account.limits"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "technical.limits"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "payment.handling"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "refund.handling"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "shipping.handling"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "account.handling"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "technical.handling"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "service.governance"
+    },
+    {
+      "chunk_count": 1,
+      "exact_core_coverage": true,
+      "section_key": "service.insufficient"
+    }
+  ]
+}

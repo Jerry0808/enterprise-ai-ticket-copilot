@@ -1,0 +1,7 @@
+# Canonical corpus byte hashes must survive Windows checkout with core.autocrlf.
+# Do not normalize historical corpus artifacts or unrelated source files here.
+backend/knowledge_corpus/novashop/canonical_documents.json text eol=lf
+backend/evaluation/document_rag_v2_cases.json text eol=lf
+output/pdf/novashop-canonical-v2.0.0-accepted/*.json text eol=lf
+output/pdf/novashop-canonical-v2.0.0-accepted/chunking-v2/*.json text eol=lf
+output/pdf/novashop-canonical-v2.0.0-accepted/*.pdf -text

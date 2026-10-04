@@ -1,0 +1,149 @@
+{
+  "company": "NovaShop",
+  "documents": [
+    {
+      "document_key": "payment_policy",
+      "file_hash": "5bb1cbf4a96593cb3a7b06bd0da22a468c2aab35407aee2bb2abddc809e42ed2",
+      "filename": "payment_policy.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "676d5b844d141642fc5d6c25a346e55e63651a37f5034170c2b82c799fcf35fb",
+          "normalized_hash": "e5bd9a05e43a047d9d13512345e4d3daa9599021355b739fb9b3c00bb6626360",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "payment.limits"
+        }
+      ]
+    },
+    {
+      "document_key": "refund_policy",
+      "file_hash": "97730aec0eb463f3816c1cfbe0237866e445119866727ff647fd9e6dbeb272b1",
+      "filename": "refund_policy.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "4e760e5f67601ca523c67a092c91a11177fe80d22fb829081cc761b4866af5ee",
+          "normalized_hash": "5da67d428045481c6848d5861923502c31dc084d3de6145355a257b559a6e91b",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "refund.limits"
+        }
+      ]
+    },
+    {
+      "document_key": "shipping_policy",
+      "file_hash": "754bc645a551929914d4fa428d9947877ce6fac3eb197a357a8b945a37a9de54",
+      "filename": "shipping_policy.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "fa218382e598abccf1d5c88b8297abf31575396617688806e6096353aa78a5cd",
+          "normalized_hash": "062b557be605deb8da2366ea179e7ca506fac309c3722e728b891df775680a45",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "shipping.limits"
+        }
+      ]
+    },
+    {
+      "document_key": "account_policy",
+      "file_hash": "31b63408ddf30073de9f5505faace886ce9f2dee9a25b6349c2dcb341a8cf872",
+      "filename": "account_policy.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "730cfb61c4a53a702cbc3d9b3282cee7d017d1c2be4206db00e6b8825dd54c47",
+          "normalized_hash": "ac8ddfab30066e2dc65c27e6bda292f986fa917128543b87ca83bba6f3240a7b",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "account.limits"
+        }
+      ]
+    },
+    {
+      "document_key": "technical_policy",
+      "file_hash": "7ee570776da6e2a16ad07d6c9d91af5dfba8f8204f3a678300ac17920e24eaba",
+      "filename": "technical_policy.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "1b201d62760a6e6ca76966a25e56fa4d6f60a59241fc676d54d192c36757d71c",
+          "normalized_hash": "29f65e46d3ba57c0a14377375b51947de9698049e99fcfa2c018910c87cb4738",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "technical.limits"
+        }
+      ]
+    },
+    {
+      "document_key": "customer_service_sop",
+      "file_hash": "26da12b9657ee43852bc9126ea37b08df2bff08ee8866b5a3caf62b82985db91",
+      "filename": "customer_service_sop.pdf",
+      "page_count": 5,
+      "sections": [
+        {
+          "canonical_hash": "ce066a31a95b0ee5524464393c8bf5886c703082984df2ab942f9b574d4f761d",
+          "normalized_hash": "b8afbcba04651281c63a9fb297464ddda03ff38bdbd6edd8629015e5fc7105e1",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "payment.handling"
+        },
+        {
+          "canonical_hash": "570f83b43735cdbc22646a8aa1453157a35143aba5aca35faebc28a6df3bf63e",
+          "normalized_hash": "8014e004f8d90ac9ec43efb5b623729cea0f5a478a063fb4cd43906d928afdaa",
+          "page_end": 2,
+          "page_start": 2,
+          "section_key": "refund.handling"
+        },
+        {
+          "canonical_hash": "d3f2042fba12c8acba9ef541c6a880f3e94c3c6cedbdaf9d613df2d5d0fc2560",
+          "normalized_hash": "7d43c786667328901062a2605826f2a6728f343f8f18dd16ea281a96ee821621",
+          "page_end": 3,
+          "page_start": 2,
+          "section_key": "shipping.handling"
+        },
+        {
+          "canonical_hash": "a1bac22e79b837bf4d0abbd29a02154cc38f0e6a7dd523c57fa793b626c8b5f8",
+          "normalized_hash": "ede26983015897cad01d0e797693a17a418f2e6da6d5beb112adf26ee6a6f315",
+          "page_end": 3,
+          "page_start": 3,
+          "section_key": "account.handling"
+        },
+        {
+          "canonical_hash": "752c2e319b32c72796c6afaa77ac38df9f36b74d4bcf3c18e25099dc011867e4",
+          "normalized_hash": "268eb4635b47b2ddbd65a5ce61cd80be67fe3eb4065d95dabcdfffaf43a869b9",
+          "page_end": 4,
+          "page_start": 4,
+          "section_key": "technical.handling"
+        },
+        {
+          "canonical_hash": "14f3e5159b9357a859111544fd3eb5bbac8768d8f35309f4799f76af6d6c7f45",
+          "normalized_hash": "896d8533b222f1ac21316452e01a07f2847b14e0a4faaeecda690a8ab28080c2",
+          "page_end": 5,
+          "page_start": 4,
+          "section_key": "service.governance"
+        }
+      ]
+    },
+    {
+      "document_key": "service_guidance",
+      "file_hash": "375ebae8787896d2a8cd31a25b95515f97aa708e960ef8a726587ccfdb36d2a0",
+      "filename": "service_guidance.pdf",
+      "page_count": 1,
+      "sections": [
+        {
+          "canonical_hash": "63d0dc2933c4b020fcce3a2b6c6e8c876917cbc968f6bb583e2c254b5e5120e2",
+          "normalized_hash": "49017391adef394f23a476b8cc2f6b70a3c807bfd1fa783e19eccd437b8548fe",
+          "page_end": 1,
+          "page_start": 1,
+          "section_key": "service.insufficient"
+        }
+      ]
+    }
+  ],
+  "font_hash": "1fd5fc7046e0eea753988ee06d1a5a731df68475614e2174fbba9b4800f392ac",
+  "schema_version": "canonical_manifest_v2",
+  "source_hash": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc",
+  "version": "2.0.0"
+}
