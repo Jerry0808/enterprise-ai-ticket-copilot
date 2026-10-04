@@ -9,15 +9,11 @@ import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
 import {
   createTicketApi,
-  getTicketApi,
-  getTicketKnowledgeApi,
   loadTickets,
   resolveTicketApi,
-  runTicketAiWorkflowApi,
   sendEmailReplyAndResolveApi,
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
-import type { AiPipelineState } from './types/ui'
 import { editReply, hasUnsavedReply, replyOrigin, type SessionReplies } from './utils/sessionReply'
 import { useGuardedNavigation } from './hooks/useGuardedNavigation'
 
@@ -75,7 +71,6 @@ function App() {
   const [isLoadingTickets, setIsLoadingTickets] = useState(true)
   const [loadError, setLoadError] = useState('')
   const [reloadCount, setReloadCount] = useState(0)
-  const [aiPipelineStates, setAiPipelineStates] = useState<Record<string, AiPipelineState>>({})
   // Memory-only drafts survive module navigation, but are never claimed as saved.
   const [sessionReplies, setSessionReplies] = useState<SessionReplies>({})
 
@@ -160,79 +155,10 @@ const createTicket = async (rawInput: TicketInput) => {
     channel: input.channel.toLowerCase(),
   })
 
-  // Ticket persistence is independent from AI availability. Show the saved
-  // ticket immediately, then progressively merge only real AI results.
+  // Creating a case only persists and opens it; AI is not an implicit side effect.
   setTickets((current) => [savedTicket, ...current.filter((ticket) => ticket.id !== savedTicket.id)])
   openTicket(savedTicket)
 
-  setAiPipelineStates((current) => ({
-    ...current,
-    [savedTicket.id]: { stage: 'analysis', status: 'processing', message: '正在分析工單並準備相關知識與建議回覆…' },
-  }))
-
-  void continueAiPipeline(savedTicket)
-}
-
-const mergeTicket = (ticketId: string, changes: Partial<Ticket>) => {
-  setTickets((current) => current.map((ticket) =>
-    ticket.id === ticketId ? { ...ticket, ...changes } : ticket))
-}
-
-const setPipelineError = (ticketId: string, stage: AiPipelineState['stage'], message: string) => {
-  setAiPipelineStates((current) => ({
-    ...current,
-    [ticketId]: { stage, status: 'error', message },
-  }))
-}
-
-const continueAiPipeline = async (savedTicket: Ticket) => {
-  let workflow
-  try {
-    workflow = await runTicketAiWorkflowApi(savedTicket.backendId)
-  } catch (error) {
-    console.error('Failed to run Ticket AI workflow:', error)
-    setPipelineError(savedTicket.id, 'analysis', 'AI 輔助流程目前無法完成。工單已保存，你仍可人工處理。')
-    return
-  }
-
-  let persistedResult: [Ticket, Ticket['relevantKnowledge']]
-  try {
-    persistedResult = await Promise.all([
-      getTicketApi(savedTicket.backendId),
-      getTicketKnowledgeApi(savedTicket.backendId),
-    ])
-  } catch (error) {
-    console.error('Failed to refresh persisted AI workflow result:', error)
-    setPipelineError(savedTicket.id, 'knowledge', 'AI 輔助內容已處理，但目前無法重新載入完整結果。請重新整理後確認。')
-    return
-  }
-
-  const [persistedTicket, persistedKnowledge] = persistedResult
-
-  mergeTicket(savedTicket.id, {
-    aiSummary: persistedTicket.aiSummary,
-    category: persistedTicket.category,
-    priority: persistedTicket.priority,
-    aiSuggestedReply: persistedTicket.aiSuggestedReply,
-    relevantKnowledge: persistedKnowledge,
-    knowledgeLoadError: false,
-  })
-
-  if (workflow.retrieval.status === 'failed') {
-    setPipelineError(savedTicket.id, 'knowledge', '知識檢索或保存目前無法完成。工單已保存，你仍可人工處理。')
-  } else if (!workflow.retrieval.knowledge_ids.length) {
-    setPipelineError(savedTicket.id, 'knowledge', '未找到可用的相關知識，請人工確認。')
-  } else if (workflow.reply.status !== 'succeeded') {
-    setPipelineError(savedTicket.id, 'reply', 'AI 建議回覆目前無法產生。你仍可人工撰寫最終回覆。')
-  } else if (workflow.analysis.status === 'failed') {
-    setPipelineError(savedTicket.id, 'analysis', 'AI 分析目前無法取得。工單已保存，你仍可依客戶原始訊息人工處理。')
-  } else {
-    setAiPipelineStates((current) => {
-      const next = { ...current }
-      delete next[savedTicket.id]
-      return next
-    })
-  }
 }
 const resolveTicket = async (
   ticketId: string,
@@ -287,7 +213,7 @@ const resolveTicket = async (
           onRetry={() => setReloadCount((count) => count + 1)}
           isLoading={isLoadingTickets}
           loadError={loadError}
-          aiPipelineStates={aiPipelineStates}
+          aiPipelineStates={{}}
           sessionReplies={sessionReplies}
           onEditReply={(ticket, text) => setSessionReplies((current) => editReply(ticket, current, text))}
           onMarkManualReply={(ticket) => setSessionReplies(current => ({ ...current, [ticket.id]: {

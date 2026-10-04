@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { chromium, expect } from '@playwright/test'
 import { createServer } from 'vite'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 let server, browser, baseURL
@@ -275,10 +275,10 @@ test('four-page navigation preserves the dirty editor and catalogue disclosures 
     assert.equal((await context.request.get(new URL(await pdf.getAttribute('href'), baseURL).href)).status(), 200)
     await expect(pdf).toHaveAttribute('rel', 'noopener noreferrer')
     await page.getByRole('button', { name: '統計', exact: true }).click()
-    await expect(page.getByRole('heading', { name: '案件與輔助使用概況', exact: true })).toBeVisible()
-    await expect(page.getByText(/尚無已保存的結案回覆/)).toBeVisible()
+    await expect(page.getByRole('heading', { name: '案件與 Copilot 使用概況', exact: true })).toBeVisible()
+    await expect(page.getByText(/尚無已結案回覆可供分析/)).toBeVisible()
     await page.getByRole('button', { name: '儀表板', exact: true }).click()
-    await expect(page.getByRole('heading', { name: '現在，待我處理', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: '客服營運總覽', exact: true })).toBeVisible()
     await expect(page.locator('.work-metrics')).toContainText('待人工核對2')
     await expect(page.getByText('高優先待處理', { exact: true })).toHaveCount(0)
     await page.locator('.work-row').filter({ hasText: '付款問題' }).click()
@@ -292,7 +292,7 @@ test('Dashboard, Knowledge and Analytics fit all target viewports without page o
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   try {
-    for (const [route, heading, ready] of [['/', '現在，待我處理', '.work-row'], ['/knowledge', '企業知識庫', '.document-item'], ['/analytics', '案件與輔助使用概況', '.analytics-grid']]) {
+    for (const [route, heading, ready] of [['/', '客服營運總覽', '.work-row'], ['/knowledge', '企業知識庫', '.document-item'], ['/analytics', '案件與 Copilot 使用概況', '.analytics-grid']]) {
       await page.goto(`${baseURL}${route}`)
       await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
       await expect(page.locator(ready).first()).toBeVisible()
@@ -322,7 +322,7 @@ test('empty and unavailable API data differ; catalogue stays available without a
   try {
     await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [] }))
     await page.goto(`${baseURL}/`)
-    await expect(page.getByText('目前沒有待處理案件', { exact: true })).toBeVisible()
+    await expect(page.getByText('目前沒有等待人工處理的案件', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: '統計', exact: true }).click()
     await expect(page.getByText('尚無工單可統計', { exact: true })).toBeVisible()
     await context.route(`${apiURL}/tickets`, route => route.fulfill({ status: 503, json: { detail: 'Synthetic unavailable' } }))
@@ -339,10 +339,169 @@ test('catalogue load failure is visible, safely retryable, and never becomes a f
   try {
     await context.route('**/canonical_documents.json*', route => route.abort())
     await page.getByRole('button', { name: '知識庫', exact: true }).click()
-    await expect(page.getByRole('alert')).toContainText('無法讀取文件快照')
-    await expect(page.getByText('目前快照沒有文件', { exact: true })).toHaveCount(0)
+    await expect(page.getByRole('alert')).toContainText('無法讀取知識文件')
+    await expect(page.getByText('目前沒有可檢視的知識文件', { exact: true })).toHaveCount(0)
     await context.unroute('**/canonical_documents.json*')
     await page.getByRole('button', { name: '重新讀取', exact: true }).click()
     await expect(page.locator('.document-item')).toHaveCount(7)
+  } finally { await context.close() }
+})
+
+test('create form matches optional identity, validates whitespace, traps focus and fits six viewports', async () => {
+  const { context, page } = await fixture()
+  try {
+    await page.getByRole('button', { name: '建立工單', exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: '建立新工單' })
+    await expect(page.locator('#create-name')).toBeFocused()
+    for (const selector of ['#create-email', '#create-channel', '#create-subject', '#create-message']) {
+      await page.keyboard.press('Tab')
+      await expect(page.locator(selector)).toBeFocused()
+    }
+    await page.keyboard.press('Tab')
+    await expect(dialog.getByRole('button', { name: '取消', exact: true })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(dialog.getByRole('button', { name: '建立並開啟', exact: true })).toBeFocused()
+    await expect(page.locator('#create-name')).not.toHaveAttribute('required')
+    await expect(page.locator('#create-email')).not.toHaveAttribute('required')
+    await page.locator('#create-subject').fill('   ')
+    await page.locator('#create-message').fill('   ')
+    await dialog.getByRole('button', { name: '建立並開啟', exact: true }).click()
+    await expect(dialog.getByRole('alert')).toContainText('不能只輸入空白')
+    await expect(page.locator('#create-subject')).toBeFocused()
+    await expect(page.locator('#create-subject')).toHaveAttribute('aria-describedby', 'create-error')
+    await page.locator('#create-email').fill('invalid-email')
+    assert.equal(await page.locator('#create-email').evaluate(input => input.validity.typeMismatch), true)
+    await page.locator('#create-email').fill('')
+    await dialog.getByRole('button', { name: '載入示範資料', exact: true }).click()
+    await expect(page.locator('#create-email')).toHaveValue('wang@example.com')
+    for (const [width, height] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [800, 900], [375, 812]]) {
+      await page.setViewportSize({ width, height })
+      await expect(dialog.getByRole('button', { name: '建立並開啟', exact: true })).toBeInViewport({ ratio: 1 })
+      const bounds = await dialog.boundingBox()
+      assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width && bounds.y + bounds.height <= height)
+      if (process.env.UI_CAPTURE_DIR) {
+        await mkdir(process.env.UI_CAPTURE_DIR, { recursive: true })
+        await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `create-${width}.png`) })
+      }
+    }
+    await dialog.getByRole('button', { name: '載入示範資料', exact: true }).focus()
+    await page.keyboard.press('Tab')
+    await expect(dialog.getByRole('button', { name: '關閉', exact: true })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+  } finally { await context.close() }
+})
+
+test('create submits once, opens the saved case, and never implicitly calls AI or send endpoints', async () => {
+  const { context, page } = await fixture()
+  const posts = []
+  let finish
+  try {
+    await context.route(`${apiURL}/**`, async route => {
+      if (route.request().method() !== 'POST') return route.fallback()
+      posts.push({ path: new URL(route.request().url()).pathname, input: route.request().postDataJSON() })
+      if (!route.request().url().endsWith('/tickets')) return route.abort()
+      await new Promise(resolve => { finish = resolve })
+      return route.fulfill({ status: 201, json: { ...tickets[0], id: 3, customer_name: '', customer_email: '',
+        subject: '新客服案件', description: '請確認訂單狀態', channel: 'web form', ai_suggested_reply: '' } })
+    })
+    await page.getByRole('button', { name: '建立工單', exact: true }).click()
+    await page.locator('#create-subject').fill('新客服案件')
+    await page.locator('#create-message').fill('請確認訂單狀態')
+    await page.getByRole('button', { name: '建立並開啟', exact: true }).click()
+    await expect(page.getByRole('button', { name: '建立工單中…', exact: true })).toBeDisabled()
+    await expect(page.locator('#create-message')).toBeDisabled()
+    assert.equal(posts.length, 1)
+    finish()
+    await expect(page).toHaveURL(/\/tickets\/3$/)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('#agent-reply')).toHaveValue('')
+    await expect(page.getByText('人工撰寫回覆', { exact: true })).toBeVisible()
+    await expect(page.locator('.pipeline-notice')).toHaveCount(0)
+    assert.deepEqual(posts.map(post => post.path), ['/tickets'])
+    assert.equal(posts[0].input.customer_email, '')
+    await expect(page.getByRole('heading', { name: '新客服案件', exact: true })).toBeVisible()
+  } finally { finish?.(); await context.close() }
+})
+
+test('failed create preserves inputs with associated error and supports deliberate resubmission', async () => {
+  const { context, page } = await fixture()
+  let calls = 0
+  try {
+    await context.route(`${apiURL}/tickets`, route => {
+      if (route.request().method() !== 'POST') return route.fallback()
+      calls++
+      return route.fulfill({ status: 503, json: { detail: 'Synthetic unavailable' } })
+    })
+    await page.getByRole('button', { name: '建立工單', exact: true }).click()
+    await page.locator('#create-subject').fill('保留案件內容')
+    await page.locator('#create-message').fill('<script>alert(1)</script>')
+    await page.getByRole('button', { name: '建立並開啟', exact: true }).click()
+    await expect(page.getByRole('alert')).toContainText('建立工單失敗')
+    await expect(page.locator('#create-message')).toHaveValue('<script>alert(1)</script>')
+    await expect(page.getByRole('button', { name: '建立並開啟', exact: true })).toBeEnabled()
+    assert.equal(calls, 1)
+  } finally { await context.close() }
+})
+
+test('historical accepted refund replay keeps exact saved text and sources, with five-surface Chrome visual QA', async () => {
+  // Browser-only replay of existing evidence, not a DB seed or new model acceptance.
+  const readJson = async file => JSON.parse(await readFile(new URL(`../../${file}`, import.meta.url), 'utf8'))
+  const acceptance = await readJson('backend/evaluation/document_rag_v2_controlled_acceptance_2026-10-04.json')
+  const corpus = await readJson('backend/knowledge_corpus/novashop/canonical_documents.json')
+  const mapping = await readJson('backend/evaluation/document_rag_v2_cases.json')
+  const saved = acceptance.cases.find(item => item.case_id === 'EVAL-017')
+  const sources = saved.sources.map(source => {
+    const document = corpus.documents.find(item => item.title === source.title)
+    const section = document.sections.find(item => item.title === source.section)
+    return { id: source.chunk_id, source_label: source.label, title: source.title, document_version: source.version,
+      section_title: source.section, page_start: source.pages[0], page_end: source.pages[1], source_type: document.document_type,
+      category: section.category, content: section.paragraphs.map(paragraph => paragraph.text).join('\n\n') }
+  })
+  const replay = mapping.cases.map((item, index) => ({ ...tickets[0], id: index + 1, subject: item.subject,
+    description: item.description, channel: 'web form', created_at: '2026-10-04T00:00:00Z', ai_suggested_reply: item.case_id === 'EVAL-017' ? saved.customer_reply : '',
+    document_context: { mode: 'document', generation_id: item.case_id === 'EVAL-017' ? saved.draft_id : null,
+      retrieval_run_id: item.case_id === 'EVAL-017' ? saved.retrieval_run_id : null,
+      internal_reply: item.case_id === 'EVAL-017' ? saved.internal_reply : null, sources: item.case_id === 'EVAL-017' ? sources : [] } }))
+  const refund = replay.find(item => item.ai_suggested_reply)
+  const { context, page } = await fixture()
+  const posts = []
+  try {
+    await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: replay }))
+    await context.route(`${apiURL}/**`, route => {
+      if (route.request().method() === 'POST') { posts.push(route.request().url()); return route.abort() }
+      return route.fallback()
+    })
+    for (const [name, route, ready] of [['dashboard', '/', '.work-row'], ['ticket', `/tickets/${refund.id}`, '#agent-reply'],
+      ['knowledge', '/knowledge', '.document-item'], ['analytics', '/analytics', '.analytics-grid']]) {
+      await page.goto(`${baseURL}${route}`)
+      await expect(page.locator(ready).first()).toBeVisible()
+      if (name === 'ticket') {
+        await expect(page.locator('#agent-reply')).toHaveValue(saved.customer_reply)
+        await expect(page.locator('.sources-disclosure')).not.toHaveAttribute('open')
+        assert.doesNotMatch(await page.locator('#agent-reply').inputValue(), /\[S\d+\]/)
+      }
+      for (const [width, height] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [800, 900], [375, 812]]) {
+        await page.setViewportSize({ width, height })
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+        if (name === 'ticket') await expect(page.getByRole('button', { name: '確認回覆並結案', exact: true })).toBeInViewport()
+        if (process.env.UI_CAPTURE_DIR) {
+          await mkdir(process.env.UI_CAPTURE_DIR, { recursive: true })
+          await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `replay-${name}-${width}.png`) })
+        }
+      }
+      if (name === 'ticket') {
+        await page.setViewportSize({ width: 1366, height: 768 })
+        await page.getByRole('button', { name: /參考知識：5 段來源/ }).click()
+        await page.locator('#source-S2 summary').click()
+        await expect(page.locator('#source-S2')).toContainText('NovaShop 退款政策')
+        await page.getByRole('button', { name: '檢視回覆', exact: true }).click()
+        await expect(page.locator('#agent-reply')).toBeFocused()
+        await page.locator('#agent-reply').fill(`${saved.customer_reply}\n客服人工補充，尚未保存。`)
+        await expect(page.getByText(/人工修改尚未送出/)).toBeVisible()
+        page.once('dialog', dialog => dialog.accept())
+      }
+    }
+    assert.equal(posts.length, 0)
   } finally { await context.close() }
 })

@@ -61,9 +61,9 @@ test('origins require resolved final response; multiple chunks count once per ti
 })
 
 test('empty, loading, and error data states remain distinct, not fake zero KPIs', () => {
-  assert.match(render('DashboardPage', { ...props, tickets: [] }), /目前沒有待處理案件/)
+  assert.match(render('DashboardPage', { ...props, tickets: [] }), /目前沒有等待人工處理的案件/)
   assert.match(render('AnalyticsPage', { ...props, tickets: [] }), /尚無工單可統計/)
-  assert.match(render('AnalyticsPage', props), /尚無已保存的結案回覆/)
+  assert.match(render('AnalyticsPage', props), /尚無已結案回覆可供分析/)
   for (const name of ['DashboardPage', 'AnalyticsPage']) {
     assert.match(render(name, { ...props, isLoading: true }), /role="status"/)
     const failure = render(name, { ...props, loadError: '無法連線' })
@@ -106,5 +106,15 @@ test('catalogue native disclosures and PDF links remain safe; malicious text nev
   assert.match(html, /rel="noopener noreferrer"/)
   assert.doesNotMatch(html, /<script\b|<img\b|href="javascript:/)
   assert.match(html, /&lt;script/)
-  assert.match(render('KnowledgeCatalog', { documents: [] }), /目前快照沒有文件/)
+  assert.match(render('KnowledgeCatalog', { documents: [] }), /目前沒有可檢視的知識文件/)
+})
+
+test('sparse analytics uses compact counts, no zero bars, and honest response empty state', () => {
+  const html = render('AnalyticsPage', props)
+  assert.match(html, /compact-count/)
+  assert.doesNotMatch(html, />0 件</)
+  assert.match(html, /尚無已結案回覆可供分析/)
+  assert.match(html, /合成評估案件/)
+  assert.doesNotMatch(html, /Document RAG V2|Canonical|Embedding|RetrievalRun/)
+  assert.match(render('DashboardPage', props), /客服營運總覽|需要人工處理/)
 })

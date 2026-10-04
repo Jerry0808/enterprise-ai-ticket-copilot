@@ -2,6 +2,7 @@
 .product-page-inner { max-width: 1120px; margin: 0 auto; }
 .product-page .page-header { margin-bottom: 24px; align-items: flex-start; }
 .product-page h1 { font-size: 24px; }
+.product-page .page-header > div > p:last-child { max-width: 640px; line-height: 1.6; }
 .product-page h2 { font-size: 15px; margin: 0; font-weight: 600; }
 .work-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--border); background: var(--surface); border-radius: var(--radius-medium); margin-bottom: 24px; }
 .work-metrics article { min-width: 0; padding: 20px 24px; }
@@ -33,13 +34,17 @@
 .count-track { height: 5px; background: var(--surface-muted); border-radius: 2px; overflow: hidden; }
 .count-track i { display: block; height: 100%; background: #628ba6; border-radius: 2px; }
 .chart-empty { margin: 0; padding: 8px 24px 28px; color: var(--muted); font-size: 13px; }
-.catalog-scope { margin: 0; font-size: 12px; color: var(--muted); }
+.catalog-scope { margin: 20px 0 0; font-size: 12px; color: var(--muted); }
+.catalog-scope summary { cursor: pointer; width: fit-content; }
+.catalog-scope p { max-width: 760px; line-height: 1.8; margin: 8px 0 0; }
+.compact-count li > div:first-child { margin: 0; font-size: 14px; }
+.compact-count li strong { color: var(--ink); font-size: 20px; font-weight: 600; }
 .authority-order { margin: 12px 0 0; font-size: 12px; color: var(--navy); }
-.catalog-summary { padding: 16px 0; border-top: var(--border); border-bottom: var(--border); }
+.catalog-summary { padding: 14px 0; margin: 16px 0; border-top: var(--border); border-bottom: var(--border); }
 .catalog-summary strong { color: var(--ink); font-weight: 600; }
-.document-list { display: grid; gap: 10px; }
+.document-list { display: grid; gap: 8px; }
 .document-item { background: var(--surface); border: var(--border); border-radius: var(--radius-medium); }
-.document-item > summary { display: flex; gap: 16px; align-items: center; padding: 18px 20px; cursor: pointer; list-style: none; }
+.document-item > summary { display: flex; gap: 16px; align-items: center; padding: 10px 20px; cursor: pointer; list-style: none; }
 .document-item > summary::-webkit-details-marker { display: none; }
 .document-item > summary > svg { color: var(--muted); flex-shrink: 0; }
 .document-item > summary > div { flex: 1; min-width: 0; }

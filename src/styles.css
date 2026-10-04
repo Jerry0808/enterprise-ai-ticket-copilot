@@ -107,6 +107,20 @@ button, input, textarea, select, summary, a { -webkit-tap-highlight-color: trans
 .form-error { padding: 12px; color: var(--red); background: var(--danger-soft); border-radius: 4px; font-size: 13px; }
 .modal-actions { display: flex; justify-content: space-between; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: var(--border); }
 .modal-actions > div { display: flex; gap: 8px; }
+.create-ticket-modal { display: flex; flex-direction: column; overflow: hidden; padding: 24px 24px 0; }
+.create-ticket-modal form { display: flex; flex-direction: column; min-height: 0; }
+.create-form-body { overflow-y: auto; padding: 20px 2px 2px; }
+.create-ticket-modal fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.create-ticket-modal fieldset + fieldset { margin-top: 20px; }
+.create-ticket-modal legend { font-size: 13px; font-weight: 600; padding: 0; }
+.create-ticket-modal legend small { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 11px; }
+.create-ticket-modal .form-grid { margin-top: 10px; gap: 10px 16px; }
+.create-ticket-modal .form-grid input, .create-ticket-modal .form-grid select, .create-ticket-modal .form-grid textarea { margin-top: 5px; }
+.create-ticket-modal .form-grid textarea { max-height: 200px; }
+.create-ticket-modal label > small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; font-weight: 400; }
+.create-ticket-modal .modal-actions { flex-shrink: 0; align-items: center; margin-top: 16px; padding: 16px 0; }
+.create-ticket-modal .modal-actions > div { margin-left: auto; order: 1; }
+.create-demo-utility { color: var(--muted); }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 1100px) and (min-width: 761px) { .app-shell { --sidebar-width: 176px; }.nav-collapsed { --sidebar-width: 64px; }.brand { padding-inline: 0; gap: 8px; }.brand-copy strong { font-size: 13px; }.agent small { font-size: 9px; } }
