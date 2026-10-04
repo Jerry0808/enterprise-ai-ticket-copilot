@@ -27,9 +27,10 @@ interface Props {
   sessionReplies: SessionReplies
   onEditReply: (ticket: Ticket, text: string) => void
   onMarkManualReply?: (ticket: Ticket) => void
+  onGenerate?: (ticket: Ticket) => void
 }
 
-export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statusFilter, onSearchChange, onFilterChange, onSelectTicket, onCreate, onResolve, onRetry, isLoading, loadError, aiPipelineStates, sessionReplies, onEditReply, onMarkManualReply }: Props) {
+export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statusFilter, onSearchChange, onFilterChange, onSelectTicket, onCreate, onResolve, onRetry, isLoading, loadError, aiPipelineStates, sessionReplies, onEditReply, onMarkManualReply, onGenerate }: Props) {
   const [busy, setBusy] = useState<Record<string, boolean>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [uncertain, setUncertain] = useState<Record<string, boolean>>({})
@@ -40,6 +41,7 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
   const knowledgeArea = useRef<HTMLElement>(null)
   const draft = ticket ? replyText(ticket, sessionReplies) : ''
   const pipeline = ticket ? aiPipelineStates[ticket.id] : undefined
+  const generatingDraft = pipeline?.status === 'processing' && pipeline.stage === 'reply'
   const setDraft = (value: string) => {
     if (!ticket) return
     onEditReply(ticket, value)
@@ -86,17 +88,20 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
       <TicketHeader ticket={ticket} pipeline={pipeline} />
       <div className="work-scroll" ref={scrollArea} key={ticket.backendId} tabIndex={0} role="region" aria-label="原文、知識與回覆查證區">
         <div className="workspace-content">
-          {pipeline && <div className={`pipeline-notice ${pipeline.status}`} role="status" aria-live="polite">{pipeline.status === 'processing' ? <LoaderCircle size={17} className="spin" /> : <AlertTriangle size={17} />}<div><strong>{pipeline.status === 'processing' ? 'AI 工作流程執行中' : 'AI 輔助未完整完成'}</strong><span>{pipeline.message}</span>{pipeline.status === 'processing' && <small>各階段以已儲存的結果顯示；你可直接人工撰寫，不需等待 AI。</small>}</div></div>}
           <div className="verification-grid">
               <CustomerMessage ticket={ticket} />
-            <div ref={editorArea} className="draft-anchor"><DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} isBusy={Boolean(busy[ticket.id])} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={viewKnowledge} /></div>
+            <div ref={editorArea} className="draft-anchor">
+              {pipeline && <div className={`pipeline-notice ${pipeline.status}`} role={pipeline.status === 'error' ? 'alert' : 'status'} aria-live="polite"><span>{pipeline.status === 'processing' ? <LoaderCircle size={17} className="spin" /> : <AlertTriangle size={17} />}</span><div><strong>{pipeline.status === 'processing' ? 'AI 正在準備回覆' : '暫時無法產生 AI 建議'}</strong><span>{pipeline.message}</span>{pipeline.status === 'processing' && <small>可能需要一些時間，請勿重複提交。</small>}</div></div>}
+              {onGenerate && ticket.status === 'Open' && !ticket.aiSuggestedReply.trim() && <div className="generation-action"><p>可根據此案件與企業知識庫產生建議回覆，寄送前仍需人工確認。</p>{pipeline?.status === 'error' && pipeline.retryAllowed === false ? <button className="button secondary" onClick={onRetry}>重新載入工單</button> : <button className="button primary" disabled={pipeline?.status === 'processing' || Boolean(busy[ticket.id])} onClick={() => onGenerate(ticket)}>{pipeline?.status === 'processing' ? '正在產生 AI 建議…' : pipeline?.status === 'error' ? '重新嘗試' : '產生 AI 建議'}</button>}</div>}
+              <DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} isBusy={Boolean(busy[ticket.id]) || generatingDraft} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={ticket.relevantKnowledge.length || !onGenerate ? viewKnowledge : undefined} />
+            </div>
             {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
-            <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />
+            {(ticket.relevantKnowledge.length > 0 || !onGenerate) && <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />}
             {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>AI 案件摘要（輔助資訊）</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>}
           </div>
         </div>
       </div>
-      <HumanReviewAction ticket={ticket} draft={draft} isBusy={Boolean(busy[ticket.id])} sendUncertain={Boolean(uncertain[ticket.id])} onConfirmUnsent={() => {
+      <HumanReviewAction ticket={ticket} draft={draft} isBusy={Boolean(busy[ticket.id])} generationPending={generatingDraft} sendUncertain={Boolean(uncertain[ticket.id])} onConfirmUnsent={() => {
         if (window.confirm('只有人工確認郵件未寄出，且後端沒有提交紀錄，才可解除本次工作階段的重寄暫停。若仍不確定請取消；系統並未自動驗證寄件匣。')) {
           setUncertain((current) => ({ ...current, [ticket.id]: false }))
           setErrors((current) => ({ ...current, [ticket.id]: '' }))

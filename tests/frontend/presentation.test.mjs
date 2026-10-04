@@ -60,7 +60,7 @@ test('open non-email Ticket keeps editable manual response and internal Resolve 
   assert.match(html, /待處理/)
   assert.match(html, /確認回覆並結案/)
   assert.match(html, /不會對外傳送訊息/)
-  assert.match(html, /人工撰寫回覆/)
+  assert.match(html, /尚未產生 AI 建議草稿/)
   assert.doesNotMatch(html, /readonly=""/i)
 })
 test('Email human action explicitly sends; no automatic send claim', () => {

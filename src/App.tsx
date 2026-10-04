@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, Inbox } from 'lucide-react'
 import { AppShell, type ProductView } from './components/AppShell'
 import { DashboardPage } from './components/DashboardPage'
@@ -9,11 +9,15 @@ import { TicketWorkspace } from './components/TicketWorkspace'
 import { normalizeChannelInput } from './services/channelAdapterService'
 import {
   createTicketApi,
+  AiWorkflowRequestError,
+  getTicketApi,
   loadTickets,
+  runTicketAiWorkflowApi,
   resolveTicketApi,
   sendEmailReplyAndResolveApi,
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
+import type { AiPipelineState } from './types/ui'
 import { editReply, hasUnsavedReply, replyOrigin, type SessionReplies } from './utils/sessionReply'
 import { useGuardedNavigation } from './hooks/useGuardedNavigation'
 
@@ -73,6 +77,8 @@ function App() {
   const [reloadCount, setReloadCount] = useState(0)
   // Memory-only drafts survive module navigation, but are never claimed as saved.
   const [sessionReplies, setSessionReplies] = useState<SessionReplies>({})
+  const [aiPipelineStates, setAiPipelineStates] = useState<Record<string, AiPipelineState>>({})
+  const generationRequests = useRef(new Set<number>())
 
   useEffect(() => {
     let cancelled = false
@@ -187,6 +193,53 @@ const resolveTicket = async (
   )
 }
 
+  const generateDraft = async (ticket: Ticket) => {
+    if (ticket.status === 'Resolved' || ticket.aiSuggestedReply.trim() || generationRequests.current.has(ticket.backendId)) return
+    const previousReply = sessionReplies[ticket.id]
+    if (previousReply?.text.trim() && !window.confirm('產生 AI 建議會取代目前人工文字；是否繼續？')) return
+    generationRequests.current.add(ticket.backendId)
+    setAiPipelineStates(current => ({ ...current, [ticket.id]: {
+      stage: 'reply', status: 'processing', message: '正在檢索相關企業知識並產生建議草稿…',
+    } }))
+    let completed = false
+    let retryAllowed = true
+    try {
+      const result = await runTicketAiWorkflowApi(ticket.backendId)
+      completed = result.reply.status === 'succeeded'
+    } catch (error) {
+      // Keep provider payloads out of the UI. No automatic workflow retry.
+      retryAllowed = error instanceof AiWorkflowRequestError && error.retryAllowed
+    }
+    try {
+      // Refresh persisted partial progress too; this GET never generates anything.
+      const refreshed = await getTicketApi(ticket.backendId)
+      setTickets(current => current.map(item => item.backendId === ticket.backendId ? refreshed : item))
+      if (completed && refreshed.aiSuggestedReply.trim()) {
+        setSessionReplies(current => {
+          if (current[ticket.id] !== previousReply) return current
+          const next = { ...current }
+          delete next[ticket.id]
+          return next
+        })
+        setAiPipelineStates(current => {
+          const next = { ...current }
+          delete next[ticket.id]
+          return next
+        })
+        return
+      }
+    } catch {
+      // An unavailable refresh is not evidence that generation succeeded.
+      retryAllowed = false
+    } finally {
+      generationRequests.current.delete(ticket.backendId)
+    }
+    setAiPipelineStates(current => ({ ...current, [ticket.id]: {
+      stage: 'reply', status: 'error', retryAllowed,
+      message: retryAllowed ? '外部 AI 或知識服務目前無法完成請求。案件已保存，可以稍後再試。' : '連線中斷或等待逾時，無法確認生成是否已完成。案件已保存；請重新載入確認結果，勿立即再次產生。也可切換到已保存的案例繼續展示。',
+    } }))
+  }
+
   return (
     <AppShell view={view} navigate={navigate} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
       {view === 'tickets' && route.page === 'ticket' && (
@@ -213,7 +266,8 @@ const resolveTicket = async (
           onRetry={() => setReloadCount((count) => count + 1)}
           isLoading={isLoadingTickets}
           loadError={loadError}
-          aiPipelineStates={{}}
+          aiPipelineStates={aiPipelineStates}
+          onGenerate={ticket => void generateDraft(ticket)}
           sessionReplies={sessionReplies}
           onEditReply={(ticket, text) => setSessionReplies((current) => editReply(ticket, current, text))}
           onMarkManualReply={(ticket) => setSessionReplies(current => ({ ...current, [ticket.id]: {

@@ -130,8 +130,7 @@ test('resolved document reply remains read-only, with sources available and no s
     await expect(page.locator('.ticket-workflow')).toContainText('已結案')
     await expect(page.getByRole('button', { name: '傳送回覆並結案', exact: true })).toHaveCount(0)
     await expect(page.getByText('Email 已提交傳送', { exact: true })).toBeVisible()
-    await page.getByRole('button', { name: /參考知識：尚無關聯知識/ }).click()
-    await expect(page.locator('#knowledge-sources')).toBeFocused()
+    await expect(page.getByRole('button', { name: /參考知識：尚無關聯知識/ })).toHaveCount(0)
     assert.equal(sends.length, 0)
   } finally { await context.close() }
 })
@@ -373,7 +372,7 @@ test('create form matches optional identity, validates whitespace, traps focus a
     assert.equal(await page.locator('#create-email').evaluate(input => input.validity.typeMismatch), true)
     await page.locator('#create-email').fill('')
     await dialog.getByRole('button', { name: '載入示範資料', exact: true }).click()
-    await expect(page.locator('#create-email')).toHaveValue('wang@example.com')
+    await expect(page.locator('#create-email')).toHaveValue('demo.customer@example.com')
     for (const [width, height] of [[1366, 768], [1440, 900], [1600, 900], [1920, 1080], [800, 900], [375, 812]]) {
       await page.setViewportSize({ width, height })
       await expect(dialog.getByRole('button', { name: '建立並開啟', exact: true })).toBeInViewport({ ratio: 1 })
@@ -416,7 +415,7 @@ test('create submits once, opens the saved case, and never implicitly calls AI o
     await expect(page).toHaveURL(/\/tickets\/3$/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(page.locator('#agent-reply')).toHaveValue('')
-    await expect(page.getByText('人工撰寫回覆', { exact: true })).toBeVisible()
+    await expect(page.getByText('尚未產生 AI 建議草稿；也可直接人工撰寫回覆。', { exact: true })).toBeVisible()
     await expect(page.locator('.pipeline-notice')).toHaveCount(0)
     assert.deepEqual(posts.map(post => post.path), ['/tickets'])
     assert.equal(posts[0].input.customer_email, '')

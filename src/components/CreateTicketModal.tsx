@@ -8,10 +8,10 @@ interface Props {
 }
 
 const demoInput: TicketInput = {
-  customerName: '王先生',
-  customerEmail: 'wang@example.com',
-  subject: '付款一直失敗',
-  message: '今天付款一直失敗，我已經試了三次，非常急，請問該怎麼處理？',
+  customerName: '林先生',
+  customerEmail: 'demo.customer@example.com',
+  subject: '退款核准後仍未收到退款',
+  message: '您好，我的訂單已經收到退款核准通知，\n目前已經第 8 個工作天，\n但信用卡帳單上還沒有看到退款。\n\n請問大約還需要多久才能收到退款？',
   channel: 'Web Form',
 }
 
@@ -19,6 +19,7 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   const [form, setForm] = useState<TicketInput>({ customerName: '', customerEmail: '', subject: '', message: '', channel: 'Web Form' })
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const submitting = useRef(false)
   const dialogRef = useRef<HTMLElement>(null)
   const returnFocus = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null)
 
@@ -33,7 +34,7 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   const submit = async (event: React.FormEvent) => {
   event.preventDefault()
 
-  if (isSubmitting) {
+  if (submitting.current) {
     return
   }
 
@@ -44,6 +45,7 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
   }
 
   setError('')
+  submitting.current = true
   setIsSubmitting(true)
 
   try {
@@ -53,6 +55,7 @@ export function CreateTicketModal({ onClose, onCreate }: Props) {
     console.error('Failed to create ticket:', error)
     setError('建立工單失敗，請稍後再試。')
     setIsSubmitting(false)
+    submitting.current = false
   }
 }
 

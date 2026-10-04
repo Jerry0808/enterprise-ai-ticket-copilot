@@ -24,7 +24,7 @@ export function DraftEditor({ ticket, draft, onChange, isBusy, unsaved = false, 
   const knowledgeLabel = ticket.knowledgeLoadError ? '參考知識：目前無法讀取' : knowledgeLoading ? '參考知識：載入中…' : ticket.relevantKnowledge.length ? `參考知識：${ticket.relevantKnowledge.length} ${ticket.documentRagMode ? '段來源' : '篇'}` : '參考知識：尚無關聯知識'
   const guidance = !resolved && unsaved ? '人工修改尚未送出；只保留於本次工作階段，重新整理會遺失。' : ticket.documentRagMode ? '請核對回覆、來源與適用條件。引用不是事實驗證；人工修改後需重新確認。' : resolved ? '參考知識顯示目前已關聯文章，不代表逐句引用或自動有據性驗證。' : hasDraft ? 'AI 草稿尚待人工確認；生成成功不代表內容正確。' : '可直接人工撰寫，不需等待 AI。修改只暫存於工作階段。'
   return <section className="reply-workspace" aria-label="人工回覆工作區">
-      {!resolved && <div className={`ai-draft-banner ${hasDraft ? '' : 'unavailable'}`}><div><Sparkles size={16} aria-hidden="true" /><span><strong>{hasDraft ? 'AI 建議草稿' : '人工撰寫回覆'}</strong><small>{hasDraft ? '由 AI 產生，寄送前請人工確認。' : '尚無 AI 草稿，你仍可人工撰寫最終回覆。'}</small></span></div><span className="draft-state">{hasDraft ? edited ? '客服編輯中' : '待人工確認' : '人工回覆'}</span></div>}
+      {!resolved && <div className={`ai-draft-banner ${hasDraft ? '' : 'unavailable'}`}><div><Sparkles size={16} aria-hidden="true" /><span><strong>{hasDraft ? 'AI 建議草稿' : 'AI 建議'}</strong><small>{hasDraft ? '由 AI 產生，寄送前請人工確認。' : '尚未產生 AI 建議草稿；也可直接人工撰寫回覆。'}</small></span></div><span className="draft-state">{hasDraft ? edited ? '客服編輯中' : '待人工確認' : '尚未產生'}</span></div>}
       <div className="editor-shell"><label htmlFor="agent-reply" className="editor-label">{resolved ? '已儲存的最終回覆' : '最終回覆（可編輯）'}</label><textarea id="agent-reply" value={draft} placeholder="閱讀客戶訊息與知識來源後，輸入最終回覆…" onChange={(event) => onChange(event.target.value)} readOnly={resolved || isBusy} aria-describedby="draft-guidance" /></div>
       <div className="reply-source-meta"><p>草稿來源：{attribution}</p>{onViewKnowledge ? <button type="button" className="text-button" aria-controls="knowledge-sources" aria-label={`${knowledgeLabel}；前往知識來源區，核對文章全文與適用條件`} onClick={onViewKnowledge}>{knowledgeLabel}</button> : <p>{knowledgeLabel}</p>}</div>
       <div className="editor-bottom"><p id="draft-guidance">{guidance}</p>{!resolved && hasDraft && edited && <button className="text-button" disabled={isBusy} onClick={() => { if (window.confirm('還原 AI 草稿會取代目前人工修改，是否繼續？')) onChange(ticket.aiSuggestedReply) }}><RotateCcw size={14} />還原 AI 草稿</button>}</div>
@@ -41,7 +41,7 @@ export function DraftEditor({ ticket, draft, onChange, isBusy, unsaved = false, 
   </section>
 }
 
-export function HumanReviewAction({ ticket, draft, isBusy, error, onSubmit, onReview, sendUncertain = false, onConfirmUnsent }: { ticket: Ticket; draft: string; isBusy: boolean; error: string; onSubmit: () => void; onReview: () => void; sendUncertain?: boolean; onConfirmUnsent?: () => void }) {
+export function HumanReviewAction({ ticket, draft, isBusy, generationPending = false, error, onSubmit, onReview, sendUncertain = false, onConfirmUnsent }: { ticket: Ticket; draft: string; isBusy: boolean; generationPending?: boolean; error: string; onSubmit: () => void; onReview: () => void; sendUncertain?: boolean; onConfirmUnsent?: () => void }) {
   const resolved = ticket.status === 'Resolved'
   const email = ticket.channel === 'Email'
   if (resolved) return null
@@ -54,6 +54,6 @@ export function HumanReviewAction({ ticket, draft, isBusy, error, onSubmit, onRe
       <div><dt>可寄</dt><dd>收件人、個資、尚未處理的占位符與語氣是否適合？</dd></div>
     </dl></details>
     <div className="review-notice"><span>{email ? `人工確認後寄至 ${ticket.customerEmail || '未提供收件地址'}；提交傳送成功後才結案。` : '只儲存最終回覆並結案，不會對外傳送訊息。'}</span></div>
-    {!resolved && <div className="composer-actions"><button className="button secondary" onClick={onReview}>檢視回覆</button><button className="button primary" disabled={!draft.trim() || isBusy || sendUncertain} onClick={onSubmit}>{isBusy ? <LoaderCircle size={16} className="spin" /> : email ? <Send size={16} /> : <CheckCircle2 size={16} />}{isBusy ? email ? '傳送並結案中…' : '儲存結案中…' : email ? '傳送回覆並結案' : '確認回覆並結案'}</button></div>}
+    {!resolved && <div className="composer-actions"><button className="button secondary" onClick={onReview}>檢視回覆</button><button className="button primary" disabled={!draft.trim() || isBusy || generationPending || sendUncertain} onClick={onSubmit}>{isBusy ? <LoaderCircle size={16} className="spin" /> : email ? <Send size={16} /> : <CheckCircle2 size={16} />}{isBusy ? email ? '傳送並結案中…' : '儲存結案中…' : email ? '傳送回覆並結案' : '確認回覆並結案'}</button></div>}
   </footer>
 }

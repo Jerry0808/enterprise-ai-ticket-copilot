@@ -151,7 +151,7 @@ export async function loadTickets(): Promise<Ticket[]> {
 }
 
 export async function getTicketApi(backendId: number): Promise<Ticket> {
-  const response = await fetch(`${API_BASE_URL}/tickets`)
+  const response = await fetch(`${API_BASE_URL}/tickets`, { signal: AbortSignal.timeout(15000) })
 
   if (!response.ok) {
     throw new Error(`Failed to load ticket: ${response.status}`)
@@ -364,19 +364,24 @@ export async function retrieveSemanticKnowledgeApi(
   return data
 }
 
+export class AiWorkflowRequestError extends Error {
+  constructor(public readonly retryAllowed: boolean) {
+    super('AI workflow request could not be confirmed')
+  }
+}
+
 export async function runTicketAiWorkflowApi(
   backendId: number
 ): Promise<TicketAiWorkflowResponse> {
-  const response = await fetch(
+  let response: Response
+  try { response = await fetch(
     `${API_BASE_URL}/tickets/${backendId}/ai-workflow`,
-    { method: 'POST' }
-  )
+    { method: 'POST', signal: AbortSignal.timeout(180000) }
+  ) } catch { throw new AiWorkflowRequestError(false) }
 
   if (!response.ok) {
-    throw new Error(
-      `Failed to run Ticket AI workflow: ${response.status}`
-    )
+    throw new AiWorkflowRequestError([400, 404, 409, 422, 503].includes(response.status))
   }
 
-  return response.json()
+  try { return await response.json() } catch { throw new AiWorkflowRequestError(false) }
 }
