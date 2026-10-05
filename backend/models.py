@@ -127,6 +127,15 @@ class TicketPublic(TicketBase):
     email_delivery_submitted_at: datetime | None = None
     document_context: DocumentContextPublic | None = None
 
+    @field_validator("created_at")
+    @classmethod
+    def normalize_created_at_utc(cls, value: datetime) -> datetime:
+        # Ticket writes UTC, but its historical timestamp column drops tzinfo.
+        # Restore the timezone at the response boundary, not by shifting DB data.
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
+
 
 class EmailMessage(SQLModel, table=True):
     """Inbound provider metadata kept separate from the canonical Ticket."""

@@ -106,7 +106,10 @@ factual verification; the human reviewer must verify claim versus source.
         config={"system_instruction": policy, "response_mime_type": "application/json", "response_schema": InternalReply})
     if not isinstance(response.parsed, InternalReply):
         raise CitationValidationError("invalid_structured_output")
-    representations = validate_citations(response.parsed.internal_reply, [s.source_label for s in sources])
+    # Structured output can contain double-escaped paragraph separators.
+    # Decode only newlines, never arbitrary Unicode/HTML or other escapes.
+    reply = response.parsed.internal_reply.replace("\\r\\n", "\n").replace("\\n", "\n")
+    representations = validate_citations(reply, [s.source_label for s in sources])
     return DraftRepresentations(protected.rehydrate_safe(representations.internal_reply),
                                 protected.rehydrate_safe(representations.customer_reply))
 

@@ -15,6 +15,7 @@ before(async () => {
     ...await server.ssrLoadModule('/src/components/TicketHeader.tsx'),
     ...await server.ssrLoadModule('/src/components/TicketContext.tsx'),
     ...await server.ssrLoadModule('/src/utils/sessionReply.ts'),
+    ...await server.ssrLoadModule('/src/utils/aiReplyFormatting.ts'),
   }
 })
 after(async () => { await server?.close() })
@@ -24,6 +25,17 @@ const ticket = {
 }
 const render = (name, props) => renderToStaticMarkup(createElement(components[name], props))
 const workspaceProps = (value = ticket) => ({ tickets: [value], selectedTicket: value, search: '', statusFilter: 'All', onSearchChange() {}, onFilterChange() {}, onSelectTicket() {}, onCreate() {}, onResolve() {}, onRetry() {}, isLoading: false, loadError: '', aiPipelineStates: {}, sessionReplies: {}, onEditReply() {} })
+
+test('saved AI paragraph escapes become newlines without decoding HTML or other escapes', () => {
+  const normalize = components.normalizeAiReplyNewlines
+  assert.equal(normalize('第一段\\n\\n第二段[S1]'), '第一段\n\n第二段[S1]')
+  assert.equal(normalize('第一段\\r\\n第二段'), '第一段\n第二段')
+  assert.equal(normalize('第一段\n\n第二段'), '第一段\n\n第二段')
+  assert.equal(normalize('<script>\\u0041\\t</script>'), '<script>\\u0041\\t</script>')
+  const html = render('TicketWorkspace', workspaceProps({ ...ticket,
+    aiSuggestedReply: normalize('第一段\\n\\n第二段') }))
+  assert.doesNotMatch(html, /\\n/)
+})
 
 test('document sources expose version/page/section and internal citations never enter final editor', () => {
   const value = { ...ticket, documentRagMode: true, documentInternalReply: '如核准才退款。[S1] <script>alert(1)</script>',
@@ -148,6 +160,22 @@ test('analysis is optional and never a missing workflow prerequisite', () => {
   assert.ok(workspace.indexOf('id="agent-reply"') < workspace.indexOf('id="knowledge-sources"'))
   assert.match(workspace, /知識已檢索/)
   assert.match(workspace, /草稿已產生/)
+})
+
+test('optional insights retain summary or category but never priority or missing-data warnings', () => {
+  const empty = { ...ticket, category: 'Other', priority: 'High' }
+  assert.equal(render('AIAnalysisPanel', { ticket: empty }), '')
+  for (const value of [
+    { ...ticket, aiSummary: '退款已核准，客戶詢問時程。', priority: 'High' },
+    { ...ticket, aiSummary: '', category: 'Refund', priority: 'High' },
+    { ...ticket, aiSummary: '客戶詢問時程。', category: 'Other', priority: 'Medium' },
+  ]) {
+    const html = render('TicketWorkspace', workspaceProps(value))
+    assert.match(html, /案件輔助資訊/)
+    assert.doesNotMatch(html, /優先級|高優先|queue-priority|分析失敗|尚未取得/)
+    if (value.aiSummary) assert.ok(html.includes(value.aiSummary))
+    if (value.category === 'Refund') assert.match(html, /<dt>分類<\/dt><dd>Refund<\/dd>/)
+  }
 })
 test('Knowledge read failure is distinct from no matches and offers read-only retry', () => {
   const html = render('KnowledgeMatches', { ticket: { ...ticket, knowledgeLoadError: true }, onRetry() {}, isReloading: false })

@@ -26,26 +26,29 @@ def detached_ticket(engine, ticket_id):
 
 
 @observe_operation("ai_workflow")
-def run_document_workflow(*, engine, ticket_id, analyze):
+def run_document_workflow(*, engine, ticket_id, analyze=None):
     from services.ticket_ai_workflow_service import redact_ticket_for_external_ai
     ticket = detached_ticket(engine, ticket_id)
-    analysis = TicketAiWorkflowStageResult(status="failed", detail="AI analysis unavailable; manual reply remains available")
+    analysis = TicketAiWorkflowStageResult(status="skipped", detail="Optional case insights are not required for document drafts")
     retrieval = TicketAiWorkflowRetrievalResult(status="failed", detail="Document retrieval unavailable; no legacy fallback")
     reply = TicketAiWorkflowStageResult(status="skipped", detail="Reply requires persisted document evidence")
-    try:
-        protected = redact_ticket_for_external_ai(ticket=ticket)
-        result = document_analysis(ticket=ticket, analyze=analyze, protected=protected)
-        with Session(engine) as session, session.begin():
-            current = session.exec(select(Ticket).where(Ticket.id == ticket_id).with_for_update()).one()
-            if current.status.lower() == "resolved":
-                raise ResolvedTicketAiConflict("Ticket closed during analysis")
-            current.ai_summary, current.category, current.priority = result.summary, result.category, result.priority.lower()
-            session.add(current)
-        analysis = TicketAiWorkflowStageResult(status="succeeded")
-    except ResolvedTicketAiConflict:
-        raise
-    except Exception:
-        pass  # Explicit failed stage; persisted ticket remains usable manually.
+    # Analysis is opt-in for explicit callers, never an automatic demo dependency.
+    if analyze is not None:
+        analysis = TicketAiWorkflowStageResult(status="failed", detail="Optional case insights unavailable")
+        try:
+            protected = redact_ticket_for_external_ai(ticket=ticket)
+            result = document_analysis(ticket=ticket, analyze=analyze, protected=protected)
+            with Session(engine) as session, session.begin():
+                current = session.exec(select(Ticket).where(Ticket.id == ticket_id).with_for_update()).one()
+                if current.status.lower() == "resolved":
+                    raise ResolvedTicketAiConflict("Ticket closed during analysis")
+                current.ai_summary, current.category, current.priority = result.summary, result.category, result.priority.lower()
+                session.add(current)
+            analysis = TicketAiWorkflowStageResult(status="succeeded")
+        except ResolvedTicketAiConflict:
+            raise
+        except Exception:
+            pass  # Explicit failed stage; persisted ticket remains usable manually.
     try:
         batch = retrieve_document_chunks(engine=engine, ticket=detached_ticket(engine, ticket_id))
         run_id = persist_retrieval(engine, ticket_id, batch.results, batch.corpus_fingerprint, batch.query_input_hash)

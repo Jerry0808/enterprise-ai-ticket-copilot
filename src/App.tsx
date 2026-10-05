@@ -70,7 +70,7 @@ function App() {
   const [queueTicketId, setQueueTicketId] = useState<number | null>(null)
   const [showCreate, setShowCreate] = useState(false)
   const [search, setSearch] = useState('')
-  const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status'] | 'High'>('All')
+  const [statusFilter, setStatusFilter] = useState<'All' | Ticket['status']>('All')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [isLoadingTickets, setIsLoadingTickets] = useState(true)
   const [loadError, setLoadError] = useState('')

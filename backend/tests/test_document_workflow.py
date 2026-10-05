@@ -1,18 +1,83 @@
 import asyncio
+import json
 import os
 import unittest
 from unittest.mock import Mock, patch
+from types import SimpleNamespace
 
 from sqlmodel import Session, create_engine
 
 import main
-from document_rag_models import DocumentRagModel
+from document_rag_models import DocumentRagModel, KnowledgeDocument, KnowledgeChunk
+from services.document_reply_service import DraftRepresentations, generate_and_save_document_draft
+from services.document_retrieval_service import RetrievedChunk
 from models import Ticket
 from services.document_workflow_service import run_document_workflow
 from services.ticket_ai_workflow_service import ResolvedTicketAiConflict
 
 
 class DocumentWorkflowTests(unittest.TestCase):
+    def test_no_insights_workflow_persists_evidence_and_draft_using_fake_generation(self):
+        with Session(self.engine) as session:
+            doc = KnowledgeDocument(company='NovaShop', document_key='refund', title='退款政策',
+                document_type='policy', filename='refund.pdf', version='test', file_hash='a' * 64)
+            session.add(doc)
+            session.commit()
+            chunk = KnowledgeChunk(document_id=doc.id, chunk_index=0, page_start=1, page_end=1,
+                section_title='退款時程', content='核准後通常 5–10 個工作天。', content_hash='b' * 64,
+                applicability='core', scope_note='synthetic')
+            session.add(chunk)
+            session.commit()
+            source = RetrievedChunk(str(chunk.id), str(doc.id), doc.title, doc.version,
+                chunk.section_title, 1, 1, 'policy', .9, 'S1', chunk.content)
+        def fake_generate(ticket, sources):
+            self.assertEqual(ticket.ai_summary, '')
+            self.assertEqual(sources[0].chunk_id, source.chunk_id)
+            return DraftRepresentations('核准後通常 5–10 個工作天。[S1]', '核准後通常 5–10 個工作天。')
+        def save(**kwargs):
+            return generate_and_save_document_draft(**kwargs, generate=fake_generate)
+        with patch('services.document_workflow_service.document_analysis') as analysis, \
+             patch('services.document_workflow_service.retrieve_document_chunks',
+                   return_value=SimpleNamespace(results=[source], corpus_fingerprint='a' * 64, query_input_hash='b' * 64)), \
+             patch('services.document_workflow_service.generate_and_save_document_draft', side_effect=save):
+            result = run_document_workflow(engine=self.engine, ticket_id=self.ticket_id)
+        analysis.assert_not_called()
+        self.assertEqual(result.reply.status, 'succeeded')
+        with Session(self.engine) as session:
+            self.assertEqual(session.get(Ticket, self.ticket_id).ai_suggested_reply, '核准後通常 5–10 個工作天。')
+
+    def test_default_workflow_skips_analysis_and_completes_without_insights(self):
+        run_id = 'fake-persisted-run'
+        with patch('services.document_workflow_service.document_analysis') as analysis, \
+             patch('services.document_workflow_service.retrieve_document_chunks',
+                   return_value=SimpleNamespace(results=[], corpus_fingerprint='fake', query_input_hash='fake')) as retrieve, \
+             patch('services.document_workflow_service.persist_retrieval', return_value=run_id) as persist, \
+             patch('services.document_workflow_service.generate_and_save_document_draft') as generate, \
+             self.assertLogs('ticket_copilot.operations', level='INFO') as captured:
+            result = run_document_workflow(engine=self.engine, ticket_id=self.ticket_id)
+        analysis.assert_not_called()
+        retrieve.assert_called_once()
+        self.assertEqual(retrieve.call_args.kwargs['ticket'].ai_summary, '')
+        persist.assert_called_once()
+        generate.assert_called_once_with(engine=self.engine, ticket_id=self.ticket_id, run_id=run_id)
+        self.assertEqual(result.analysis.status, 'skipped')
+        self.assertEqual(result.retrieval.status, 'succeeded')
+        self.assertEqual(result.reply.status, 'succeeded')
+        logs = [json.loads(record.getMessage()) for record in captured.records]
+        self.assertEqual(logs[-1]['status'], 'completed')
+        self.assertEqual(logs[-1]['analysis_status'], 'skipped')
+        with Session(self.engine) as session:
+            self.assertEqual(session.get(Ticket, self.ticket_id).ai_summary, '')
+
+    def test_document_api_dispatch_does_not_supply_analysis_provider(self):
+        with patch.dict(os.environ, {'RAG_MODE': 'document'}), \
+             patch.object(main, 'run_document_workflow') as workflow, \
+             patch.object(main, 'analyze_ticket') as analysis:
+            with Session(self.engine) as session:
+                main.execute_ai_workflow(session, self.ticket_id)
+        workflow.assert_called_once_with(engine=self.engine, ticket_id=self.ticket_id)
+        analysis.assert_not_called()
+
     def setUp(self):
         self.engine = create_engine('sqlite://')
         Ticket.__table__.create(self.engine)

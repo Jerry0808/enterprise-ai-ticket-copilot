@@ -7,7 +7,7 @@ from httpx import ConnectError
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session
 
-from services.operation_logging import LOGGER_NAME, safe_error_type
+from services.operation_logging import LOGGER_NAME, safe_error_type, safe_exception_metadata
 from services.email_inbound_service import EmailFetchBatch, sync_inbound_email
 from services.email_outbound_service import EmailOutboundProviderError, NonEmailTicketError, send_email_reply_and_resolve
 from services.pii_redaction_service import PiiRedactionError
@@ -20,6 +20,19 @@ from test_email_outbound import FakeSmtpProvider
 
 
 class OperationLoggingTests(BackendTestCase):
+    def test_exception_diagnostics_keep_only_types_and_numeric_status(self):
+        class SyntheticProviderError(Exception):
+            code = 503
+
+        provider = SyntheticProviderError("FAKE_KEY_SENTINEL private content")
+        wrapper = RuntimeError("PRIVATE_EXCEPTION_SENTINEL")
+        wrapper.__cause__ = provider
+        self.assertEqual(safe_exception_metadata(wrapper), {
+            "exception_class": "RuntimeError", "cause_class": "SyntheticProviderError", "http_status": 503,
+        })
+        provider.code = "FAKE_KEY_SENTINEL"
+        self.assertNotIn("http_status", safe_exception_metadata(provider))
+
     def setUp(self):
         super().setUp()
         self.ticket = self.create_ticket(subject="PRIVATE_SUBJECT_SENTINEL",

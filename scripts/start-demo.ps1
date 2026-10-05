@@ -71,6 +71,7 @@ try {
     if ($Interactive) { $pgOptions = '-c default_transaction_read_only=off' }
     $backend = Start-DemoProcess $python '-m uvicorn main:app --host 127.0.0.1 --port 8000' (Join-Path $DemoRoot 'backend') @{
         DATABASE_URL = $dbUrl; RAG_MODE = 'document'; PGOPTIONS = $pgOptions; PYTHONUTF8 = '1'
+        DEMO_OPERATION_LOG = (Join-Path $DemoState 'operations.jsonl')
     }
     $owned += $backend
     @{ processes = $owned; interactive = [bool]$Interactive; fingerprint = $before.fingerprint } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $DemoStateFile -Encoding UTF8

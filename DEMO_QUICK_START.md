@@ -40,6 +40,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop-demo.ps1
 - 文件、啟用文件、章節、向量必須為 7／7／12／12；不符合即停止，不匯入、不重建。
 - 工單 API 的 JSON 使用明確 UTF-8 解碼，避免 Windows PowerShell 5.1 在回應未標示 charset 時誤讀中文，導致保存案例主旨比對失敗；草稿與來源檢查仍保留。
 - 缺少保存退款草稿與來源：停止，工具不呼叫 AI 補資料。
+- 安全錯誤診斷在 `%LOCALAPPDATA%\TicketCopilotDemo\operations.jsonl`：僅有工單 ID、階段、狀態、延遲、例外類型及可取得的數字 HTTP 狀態；不包含提示詞、客戶內容、憑證或 traceback。舊的未保存錯誤不能由此回溯。此檔不在 repository，不能當作完整 audit trail。
+
+  ```powershell
+  Get-Content "$env:LOCALAPPDATA\TicketCopilotDemo\operations.jsonl" -Tail 20 -Wait
+  ```
+
+  2026-10-04 受控診斷：只對 TK-0027 的既有檢索紀錄送出一次 `POST /tickets/27/ai-reply`，沒有重新分析、查詢向量或檢索。API 503；該工單的 `grounded_reply` 安全紀錄為 `ServerError`、供應商 HTTP 503、`provider_unavailable`。失敗後停止，原檢索紀錄與 5 段來源保留，草稿仍未保存。此證據只確認本次供應商失敗，不追溯證明舊失敗，也不改變 Phase 11 狀態。工單時間回應已修正為明確 UTC（帶 `Z`），不改寫既有資料庫時間。
 - 啟動紀錄存在：先執行停止工具。紀錄在 `%LOCALAPPDATA%\TicketCopilotDemo\processes.json`，保存程序 ID、啟動時間、執行檔路徑、模式與資料指紋，沒有密碼。
 - 必要資料表不存在：停止，不讓後端啟動時自動建立缺漏資料表；請人工確認原展示環境。
 - PowerShell 執行政策阻擋：依學校／個人電腦政策處理，不由工具改系統政策。不要使用系統管理員模式掩蓋問題。
@@ -114,5 +121,6 @@ Interactive 停止後，原啟動紀錄已清除且前後端停止；停止工�
 
 「系統已從正式企業文件找到相關政策，並提供可編輯草稿。客服可以展開來源核對適用條件，最後仍由人員修改並決定。」
 
+Document 模式的「產生 AI 建議」預設略過獨立案件分析呼叫，只執行查詢向量、文件檢索及草稿生成。既有摘要／分類以「案件輔助資訊（選用）」收合顯示；沒有資料直接隱藏，優先級不顯示。獨立分析 API 與 legacy workflow 保留，過往驗收紀錄中的分析呼叫數不是目前 Live Demo 流程。
 沒有 AI 案件摘要的工單仍可展示來源與草稿。不要講工程階段、向量維度或檢索批次，除非被問架構。
 Phase 11 最終驗收仍未通過；EVAL-013 條件跳躍與供應商 503 等限制見 [PRESENTATION_HANDOFF.md](PRESENTATION_HANDOFF.md)。

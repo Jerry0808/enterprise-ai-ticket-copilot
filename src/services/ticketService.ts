@@ -6,6 +6,7 @@ import type {
 } from '../types/ticket'
 import { API_BASE_URL } from '../config/api'
 import type { ResponseOrigin } from '../utils/sessionReply'
+import { normalizeAiReplyNewlines } from '../utils/aiReplyFormatting'
 
 interface ApiTicket {
   document_context?: {
@@ -79,7 +80,7 @@ function normalizeStatus(status: string): Ticket['status'] {
 function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
   return {
     ...(apiTicket.document_context ? {
-      documentInternalReply: apiTicket.document_context.internal_reply ?? '',
+      documentInternalReply: normalizeAiReplyNewlines(apiTicket.document_context.internal_reply ?? ''),
       documentGenerationId: apiTicket.document_context.generation_id ?? '',
       documentRetrievalRunId: apiTicket.document_context.retrieval_run_id ?? '',
       documentRagMode: true,
@@ -102,7 +103,7 @@ function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
 
     aiSummary: apiTicket.ai_summary,
     relevantKnowledge: apiTicket.document_context?.sources ?? [],
-    aiSuggestedReply: apiTicket.ai_suggested_reply,
+    aiSuggestedReply: normalizeAiReplyNewlines(apiTicket.ai_suggested_reply),
 
     finalResponse: apiTicket.final_response,
     wasHumanEdited: apiTicket.was_human_edited,

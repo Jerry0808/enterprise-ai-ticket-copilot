@@ -194,7 +194,7 @@ test('search and filters never replace the active editor; explicit switching rem
     await page.locator('#agent-reply').fill('客服人工修改，尚未寄出')
     await page.getByRole('textbox', { name: '搜尋工單', exact: true }).fill('帳號')
     await expect(page.locator('#agent-reply')).toHaveValue('客服人工修改，尚未寄出')
-    await page.getByRole('button', { name: /^高優先/ }).click()
+    await page.getByRole('button', { name: /^待處理/ }).click()
     await expect(page.locator('#agent-reply')).toHaveValue('客服人工修改，尚未寄出')
     await page.getByRole('textbox', { name: '搜尋工單', exact: true }).fill('no-result')
     await expect(page.getByText('沒有符合的工單', { exact: true })).toBeVisible()

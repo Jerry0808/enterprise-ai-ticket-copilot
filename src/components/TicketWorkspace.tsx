@@ -97,7 +97,7 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
             </div>
             {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
             {(ticket.relevantKnowledge.length > 0 || !onGenerate) && <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />}
-            {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>AI 案件摘要（輔助資訊）</summary><AIAnalysisPanel ticket={ticket} pipeline={pipeline} /></details>}
+            {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>案件輔助資訊（選用）</summary><AIAnalysisPanel ticket={ticket} /></details>}
           </div>
         </div>
       </div>

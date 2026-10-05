@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from functools import wraps
 from time import perf_counter
 from typing import Callable, ParamSpec, TypeVar
@@ -20,9 +21,30 @@ if not logger.handlers:
     logger.addHandler(handler)
 logger.setLevel(logging.INFO)
 logger.propagate = False
+# Demo startup opts in to metadata-only diagnostics; no framework/provider logs.
+if diagnostic_path := os.getenv("DEMO_OPERATION_LOG"):
+    handler = logging.FileHandler(diagnostic_path, encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.addHandler(handler)
 
 P = ParamSpec("P")
 R = TypeVar("R")
+
+
+def safe_exception_metadata(error: Exception) -> dict[str, str | int | None]:
+    """Only class names and numeric status, never exception text or response bodies."""
+    metadata: dict[str, str | int | None] = {"exception_class": type(error).__name__}
+    current: BaseException | None = error
+    seen: set[int] = set()
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        code = getattr(current, "code", None)
+        if type(code) is int and 100 <= code <= 599:
+            metadata["http_status"] = code
+        if current is not error:
+            metadata["cause_class"] = type(current).__name__
+        current = current.__cause__
+    return metadata
 
 
 def safe_error_type(error: Exception, stage: str) -> str:
@@ -90,6 +112,7 @@ def observe_operation(stage: str) -> Callable[[Callable[P, R]], Callable[P, R]]:
             except Exception as error:
                 fields.update(status="failed", elapsed_ms=max(0, round((perf_counter() - start) * 1000)),
                               error_type=safe_error_type(error, stage))
+                fields.update(safe_exception_metadata(error))
                 if type(error).__name__ == "EmailPostSendPersistenceError":
                     fields["smtp_submission"] = "accepted"
                 _write(fields)
@@ -99,7 +122,7 @@ def observe_operation(stage: str) -> Callable[[Callable[P, R]], Callable[P, R]]:
                 fields["result_count"] = len(result)
             elif stage == "ai_workflow":
                 statuses = (result.analysis.status, result.retrieval.status, result.reply.status)
-                if all(value == "succeeded" for value in statuses):
+                if statuses[0] in ("succeeded", "skipped") and all(value == "succeeded" for value in statuses[1:]):
                     fields["status"] = "completed"
                 elif "failed" in statuses:
                     fields["status"] = "partial_failure"

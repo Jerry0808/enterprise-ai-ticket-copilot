@@ -1,3 +1,8 @@
+from datetime import datetime, timedelta, timezone
+
+from sqlmodel import Session
+
+from models import Ticket, TicketPublic
 from support import BackendTestCase
 
 
@@ -18,6 +23,7 @@ class TicketCreateTests(BackendTestCase):
         ticket = response.json()
         self.assertIsInstance(ticket["id"], int)
         self.assertTrue(ticket["created_at"])
+        self.assertTrue(ticket["created_at"].endswith("Z"))
         self.assertEqual(ticket["category"], "Other")
         self.assertEqual(ticket["priority"], "medium")
         self.assertEqual(ticket["status"], "open")
@@ -103,3 +109,26 @@ class TicketCreateTests(BackendTestCase):
         self.assertEqual(tickets[0]["id"], created["id"])
         self.assertEqual(tickets[0]["subject"], created["subject"])
         self.assertTrue(tickets[0]["created_at"])
+        self.assertEqual(tickets[0]["created_at"], created["created_at"])
+
+    def test_existing_naive_utc_timestamp_is_explicit_in_api_without_db_rewrite(self):
+        stored_utc = datetime(2026, 10, 4, 14, 49, 17, 189023)
+        with Session(self.engine) as session:
+            ticket = Ticket(**self.valid_payload(), created_at=stored_utc)
+            session.add(ticket)
+            session.commit()
+            ticket_id = ticket.id
+
+        response = self.client.get("/tickets")
+        self.assertEqual(response.status_code, 200)
+        value = response.json()[0]["created_at"]
+        self.assertEqual(value, "2026-10-04T14:49:17.189023Z")
+        instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        self.assertEqual(instant.astimezone(timezone(timedelta(hours=8))).hour, 22)
+        self.assertEqual(self.get_ticket(ticket_id).created_at, stored_utc)
+
+    def test_response_normalizes_aware_timestamp_without_changing_instant(self):
+        local = datetime(2026, 10, 4, 22, 49, 17, tzinfo=timezone(timedelta(hours=8)))
+        ticket = TicketPublic(**self.valid_payload(), id=1, created_at=local)
+        self.assertEqual(ticket.model_dump(mode="json")["created_at"], "2026-10-04T14:49:17Z")
+        self.assertEqual(ticket.created_at.timestamp(), local.timestamp())

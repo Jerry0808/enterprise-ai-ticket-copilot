@@ -22,7 +22,7 @@ def execute_ai_workflow(session, ticket_id):
     if rag_mode() == "document":
         engine = session.get_bind()
         session.rollback()
-        return run_document_workflow(engine=engine, ticket_id=ticket_id, analyze=analyze_ticket)
+        return run_document_workflow(engine=engine, ticket_id=ticket_id)
     return run_ticket_ai_workflow(session=session, ticket_id=ticket_id, analyze=analyze_ticket,
         retrieval_service=semantic_retrieval_service, generate_reply=generate_suggested_reply)
 from services.llm_service import (

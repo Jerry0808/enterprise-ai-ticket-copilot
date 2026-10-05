@@ -2,8 +2,7 @@ import { AlertTriangle, BookOpen, ChevronDown, MessageSquareText, Sparkles } fro
 import type { Ref } from 'react'
 import type { Ticket } from '../types/ticket'
 import type { AiPipelineState } from '../types/ui'
-import { PriorityBadge } from './TicketBadges'
-import { hasAnalysis } from '../utils/ticketPresentation'
+import { hasAnalysis, hasSummary } from '../utils/ticketPresentation'
 
 // Keyword emphasis only: preserve every character; this is not a risk detector
 // or a claim that this passage is the retrieved match.
@@ -17,10 +16,9 @@ export function CustomerMessage({ ticket }: { ticket: Ticket }) {
   return <section className="customer-message" aria-labelledby="customer-message-title"><div className="section-heading"><h2 id="customer-message-title"><MessageSquareText size={16} />客戶問題</h2><span>原始訊息 · 人工判斷的依據</span></div><p className="customer-body">{ticket.message}</p><div className="message-identity"><strong>{ticket.customerName || '未提供姓名'}</strong>{ticket.customerEmail && <span>{ticket.customerEmail}</span>}</div></section>
 }
 
-export function AIAnalysisPanel({ ticket, pipeline }: { ticket: Ticket; pipeline?: AiPipelineState }) {
-  const available = hasAnalysis(ticket)
-  const failed = pipeline?.status === 'error' && pipeline.stage === 'analysis'
-  return <section className="analysis-panel" aria-labelledby="analysis-title"><div className="section-heading"><h2 id="analysis-title"><Sparkles size={16} />AI 案件摘要</h2></div><dl className="analysis-list"><div><dt>分類</dt><dd>{available ? ticket.category : '尚未取得'}</dd></div><div><dt>優先級</dt><dd>{available ? <PriorityBadge priority={ticket.priority} /> : '尚未取得'}</dd></div><div className="summary-row"><dt>摘要</dt><dd>{available ? ticket.aiSummary : pipeline?.status === 'processing' ? 'AI 工作流程執行中，結果完成後會更新。' : '尚無可用摘要，請依客戶原始訊息處理。'}</dd></div></dl>{failed && <p className="inline-warning"><AlertTriangle size={15} />AI 分析目前無法取得。工單已保存，你仍可人工處理。</p>}</section>
+export function AIAnalysisPanel({ ticket }: { ticket: Ticket }) {
+  if (!hasAnalysis(ticket)) return null
+  return <section className="analysis-panel" aria-labelledby="analysis-title"><div className="section-heading"><h2 id="analysis-title"><Sparkles size={16} />案件輔助資訊</h2></div><dl className="analysis-list">{ticket.category && ticket.category !== 'Other' && <div><dt>分類</dt><dd>{ticket.category}</dd></div>}{hasSummary(ticket) && <div className="summary-row"><dt>摘要</dt><dd>{ticket.aiSummary}</dd></div>}</dl><p className="queue-subtitle">AI 閱讀輔助，請以客戶原始訊息為準。</p></section>
 }
 
 export function KnowledgeMatches({ ticket, pipeline, onRetry, isReloading, sectionRef }: { ticket: Ticket; pipeline?: AiPipelineState; onRetry: () => void; isReloading: boolean; sectionRef?: Ref<HTMLElement> }) {

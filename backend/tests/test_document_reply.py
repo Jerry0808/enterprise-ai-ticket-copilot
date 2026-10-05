@@ -17,6 +17,20 @@ from services.ticket_ai_workflow_service import ResolvedTicketAiConflict
 
 
 class DocumentReplyTests(unittest.TestCase):
+    def test_double_escaped_newlines_normalized_before_citation_separation(self):
+        ticket = Ticket(subject="退款", description="第八個工作天", channel="web form")
+        source = RetrievedChunk(str(uuid4()), str(uuid4()), "Policy", "2", "Refund", 1, 1,
+                                "policy", .8, "S1", "核准後通常 5–10 個工作天。")
+        for separator in (r"\n\n", r"\r\n\r\n", "\n\n"):
+            with self.subTest(separator=separator):
+                client = Mock()
+                client.models.generate_content.return_value.parsed = InternalReply(
+                    internal_reply=f"通常 5–10 個工作天。[S1]{separator}不能保證到帳日。")
+                result = generate_document_reply(ticket, [source], client=client)
+                self.assertEqual(result.internal_reply, "通常 5–10 個工作天。[S1]\n\n不能保證到帳日。")
+                self.assertEqual(result.customer_reply, "通常 5–10 個工作天。\n\n不能保證到帳日。")
+                client.models.generate_content.assert_called_once()
+
     def test_conditional_action_contract_covers_missing_proven_and_unconditional_rules(self):
         # Contract tests are not a semantic verifier of arbitrary model prose.
         for fragment in (
