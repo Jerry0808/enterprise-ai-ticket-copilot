@@ -21,6 +21,9 @@ before(async () => {
   server = await createServer({ server: { host: '127.0.0.1', port: 0 } })
   await server.listen()
   baseURL = `http://127.0.0.1:${server.httpServer.address().port}`
+  // Wait for actual module readiness, not merely a listening port.
+  await server.transformRequest('/src/main.tsx')
+  await server.waitForRequestsIdle()
   browser = await chromium.launch({ channel: 'chrome', headless: true })
 })
 after(async () => { await browser?.close(); await server?.close() })
@@ -108,7 +111,7 @@ test('document citation keyboard activation focuses the bound source without rep
         await page.locator('.work-scroll').evaluate(element => { element.scrollTop = 0 })
         await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeInViewport()
         await expect(page.locator('#agent-reply')).toBeInViewport({ ratio: 1 })
-        await expect(page.getByRole('button', { name: /參考知識：1 段來源/ })).toBeInViewport()
+        await expect(page.getByRole('button', { name: /參考知識：1 筆已引用/ })).toBeInViewport()
       }
       if (process.env.UI_CAPTURE_DIR) {
         await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `review-${width}.png`) })
@@ -135,7 +138,7 @@ test('resolved document reply remains read-only, with sources available and no s
   } finally { await context.close() }
 })
 
-test('five document sources stay secondary; a narrow queue and long evidence remain usable', async () => {
+test('five retrieval candidates display only three cited sources and preserve keyboard review', async () => {
   const { context, page, sends } = await fixture()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -145,13 +148,15 @@ test('five document sources stay secondary; a narrow queue and long evidence rem
     await context.route(`${apiURL}/tickets`, route => route.fulfill({ json: [{ ...tickets[0], channel: 'web form',
       subject: '退款核准後尚未收到款項', description: '先前退款已核准，但我還沒有看到款項。\n請問目前需要確認哪些資訊？',
       ai_suggested_reply: customerReply, document_context: { mode: 'document', generation_id: 'fixture-generation',
-        retrieval_run_id: 'fixture-run', internal_reply: `${customerReply}[S1][S2]`,
+        retrieval_run_id: 'fixture-run', internal_reply: `${customerReply}[S1][S2][S3][S1]`,
         sources: Array.from({ length: 5 }, (_, index) => ({ id: `fixture-chunk-${index}`, source_label: `S${index + 1}`,
           title: `合成來源文件 ${index + 1}`, category: 'Refund', content, document_version: '2.0.0',
           page_start: index + 1, page_end: index + 2, section_title: '退款處理與前置條件', source_type: index ? 'sop' : 'policy' })),
       } }] }))
     await page.reload()
     await expect(page.locator('#agent-reply')).toHaveValue(customerReply)
+    await expect(page.locator('.knowledge-match')).toHaveCount(3)
+    await expect(page.locator('#source-S4, #source-S5')).toHaveCount(0)
     await expect(page.locator('.knowledge-full').first()).not.toBeVisible()
     await expect(page.locator('.pipeline-notice')).toHaveCount(0)
     for (const width of [1366, 1440, 800, 375]) {
@@ -160,10 +165,10 @@ test('five document sources stay secondary; a narrow queue and long evidence rem
       await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeInViewport()
       await expect(page.locator('#agent-reply')).toBeInViewport()
       if (process.env.UI_CAPTURE_DIR) await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `refund-${width}.png`) })
-      const shortcut = page.getByRole('button', { name: /參考知識：5 段來源/ })
+      const shortcut = page.getByRole('button', { name: /參考知識：3 筆已引用/ })
       await shortcut.click()
       await expect(page.locator('#knowledge-sources')).toBeFocused()
-      await expect(page.locator('.knowledge-match')).toHaveCount(5)
+      await expect(page.locator('.knowledge-match')).toHaveCount(3)
       await page.locator('#source-S2 summary').click()
       await expect(page.locator('#source-S2 .knowledge-full')).toBeVisible()
       if (process.env.UI_CAPTURE_DIR) await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `sources-${width}.png`) })
@@ -391,7 +396,7 @@ test('create form matches optional identity, validates whitespace, traps focus a
   } finally { await context.close() }
 })
 
-test('create submits once, opens the saved case, and never implicitly calls AI or send endpoints', async () => {
+test('create submits once and only starts AI after the saved case response, never send or resolve', async () => {
   const { context, page } = await fixture()
   const posts = []
   let finish
@@ -399,6 +404,9 @@ test('create submits once, opens the saved case, and never implicitly calls AI o
     await context.route(`${apiURL}/**`, async route => {
       if (route.request().method() !== 'POST') return route.fallback()
       posts.push({ path: new URL(route.request().url()).pathname, input: route.request().postDataJSON() })
+      if (route.request().url().endsWith('/tickets/3/ai-workflow')) {
+        return route.fulfill({ status: 503, json: { detail: 'Synthetic unavailable' } })
+      }
       if (!route.request().url().endsWith('/tickets')) return route.abort()
       await new Promise(resolve => { finish = resolve })
       return route.fulfill({ status: 201, json: { ...tickets[0], id: 3, customer_name: '', customer_email: '',
@@ -415,9 +423,8 @@ test('create submits once, opens the saved case, and never implicitly calls AI o
     await expect(page).toHaveURL(/\/tickets\/3$/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(page.locator('#agent-reply')).toHaveValue('')
-    await expect(page.getByText('尚未產生 AI 建議草稿；也可直接人工撰寫回覆。', { exact: true })).toBeVisible()
-    await expect(page.locator('.pipeline-notice')).toHaveCount(0)
-    assert.deepEqual(posts.map(post => post.path), ['/tickets'])
+    await expect(page.locator('.pipeline-notice')).toContainText('案件已保存')
+    assert.deepEqual(posts.map(post => post.path), ['/tickets', '/tickets/3/ai-workflow'])
     assert.equal(posts[0].input.customer_email, '')
     await expect(page.getByRole('heading', { name: '新客服案件', exact: true })).toBeVisible()
   } finally { finish?.(); await context.close() }
@@ -491,7 +498,7 @@ test('historical accepted refund replay keeps exact saved text and sources, with
       }
       if (name === 'ticket') {
         await page.setViewportSize({ width: 1366, height: 768 })
-        await page.getByRole('button', { name: /參考知識：5 段來源/ }).click()
+        await page.getByRole('button', { name: /參考知識：\d+ 筆已引用/ }).click()
         await page.locator('#source-S2 summary').click()
         await expect(page.locator('#source-S2')).toContainText('NovaShop 退款政策')
         await page.getByRole('button', { name: '檢視回覆', exact: true }).click()

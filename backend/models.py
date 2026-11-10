@@ -126,6 +126,8 @@ class TicketPublic(TicketBase):
     email_delivery_submitted: bool = False
     email_delivery_submitted_at: datetime | None = None
     document_context: DocumentContextPublic | None = None
+    demo_submission: bool = False
+    ai_draft_status: Literal["pending", "running", "ready", "failed", "unknown"] | None = None
 
     @field_validator("created_at")
     @classmethod

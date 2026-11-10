@@ -1,8 +1,9 @@
 from contextlib import asynccontextmanager
+import json
 import os
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import Session, select
 from database import create_db_and_tables, get_session
@@ -34,6 +35,7 @@ from services.semantic_retrieval_service import (
     semantic_retrieval_service,
 )
 from services.pii_redaction_service import PiiRedactionError
+from services.operation_logging import logger
 from services.email_inbound_service import (
     EmailPersistenceError,
     EmailProviderError,
@@ -80,6 +82,8 @@ from models import (
     SemanticKnowledgeResult,
     Ticket,
     TicketAiWorkflowResponse,
+    TicketAiWorkflowStageResult,
+    TicketAiWorkflowRetrievalResult,
     TicketCreate,
     TicketKnowledgeRetrievalResponse,
     TicketPublic,
@@ -114,6 +118,8 @@ def get_cors_origins(configured_origins: str | None = None) -> list[str]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from services.demo_access_service import validate_cloud_settings, demo_email
+    validate_cloud_settings()
     mode = rag_mode()
     if mode == "document":
         from database import engine
@@ -122,6 +128,12 @@ async def lifespan(app: FastAPI):
     create_db_and_tables()
     if mode == "legacy":
         seed_knowledge()
+    if demo_email():
+        from sqlalchemy import inspect
+        from database import engine
+        from quality_models import QUALITY_TABLES
+        if not {t.name for t in QUALITY_TABLES}.issubset(inspect(engine).get_table_names()):
+            raise RuntimeError("Run the explicit additive quality migration before enabling quality/demo mode")
     yield
 
 
@@ -132,6 +144,18 @@ app = FastAPI(
 )
 
 
+SessionDep = Annotated[Session, Depends(get_session)]
+
+from draft_tools_api import router as quality_router
+from services.demo_access_service import require_demo_access
+app.include_router(quality_router)
+from support_api import router as support_router
+app.include_router(support_router)
+from demo_session_api import router as demo_session_router
+app.include_router(demo_session_router)
+app.middleware("http")(require_demo_access)
+# Outermost CORS must also cover rejected authentication responses, otherwise
+# the allowed frontend sees a network error instead of an ordinary 401.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
@@ -141,15 +165,23 @@ app.add_middleware(
 )
 
 
-SessionDep = Annotated[Session, Depends(get_session)]
-
-
 @app.get("/health")
-def health_check():
+def health_check(session: SessionDep):
+    from sqlalchemy.exc import SQLAlchemyError
+    from services.demo_access_service import demo_email, access_required, local_no_auth
+    try:
+        session.exec(select(1)).one()
+    except SQLAlchemyError:
+        raise HTTPException(503, "Database unavailable") from None
     return {
         "status": "ok",
         "service": "AI Customer Support Ticket Copilot API",
         "rag_mode": rag_mode(),
+        "database_ready": True,
+        "email_mode": "demo" if demo_email() else "live",
+        "quality_enabled": False,
+        "access_required": access_required(),
+        "local_no_auth": local_no_auth(),
     }
 
 
@@ -165,6 +197,9 @@ def sync_email_inbox(
     session: SessionDep,
     limit: int = Query(default=10, ge=1, le=20),
 ):
+    from services.demo_access_service import demo_email
+    if demo_email():
+        raise HTTPException(409, "Email ingestion disabled in demo mode")
     try:
         provider = create_email_provider_from_environment()
         result = sync_inbound_email(
@@ -183,10 +218,24 @@ def sync_email_inbox(
             detail="Inbound Email could not be persisted",
         ) from error
 
-    workflow_results = [
-        execute_ai_workflow(session, ticket_id)
-        for ticket_id in result.ticket_ids
-    ]
+    workflow_results = []
+    for ticket_id in result.ticket_ids:
+        try:
+            workflow_results.append(execute_ai_workflow(session, ticket_id))
+        except Exception as error:
+            # Ingestion already committed each Ticket. Discard only pending AI
+            # work, and do not misreport a saved case as an ingestion failure.
+            session.rollback()
+            logger.warning(json.dumps({
+                "stage": "post_ingestion_ai", "ticket_id": ticket_id,
+                "status": "failed", "exception_class": type(error).__name__,
+            }))
+            workflow_results.append(TicketAiWorkflowResponse(
+                ticket_id=ticket_id,
+                analysis=TicketAiWorkflowStageResult(status="skipped", detail="AI workflow interrupted; case remains saved"),
+                retrieval=TicketAiWorkflowRetrievalResult(status="failed", detail="Workflow completion could not be confirmed"),
+                reply=TicketAiWorkflowStageResult(status="failed", detail="AI draft unavailable; manual handling remains possible"),
+            ))
 
     return EmailInboundSyncResponse(
         fetched=result.fetched,
@@ -199,14 +248,12 @@ def sync_email_inbox(
 
 
 @app.post("/tickets", response_model=TicketPublic, status_code=201)
-def create_ticket(ticket: TicketCreate, session: SessionDep):
-    db_ticket = Ticket.model_validate(ticket)
-
-    session.add(db_ticket)
-    session.commit()
-    session.refresh(db_ticket)
-
-    return db_ticket
+def create_ticket(ticket: TicketCreate, session: SessionDep, background_tasks: BackgroundTasks):
+    from services.ticket_creation_service import persist_ticket
+    from services.draft_task_service import enqueue, status
+    saved = persist_ticket(session, ticket)
+    enqueue(background_tasks, session.get_bind(), saved.id)
+    return TicketPublic.model_validate(saved, update={"ai_draft_status": status(session.get_bind(), saved)})
 
 
 @app.post("/tickets/{ticket_id}/knowledge")
@@ -283,13 +330,21 @@ def get_tickets(session: SessionDep):
     deliveries_by_ticket = {
         delivery.ticket_id: delivery for delivery in deliveries
     }
+    from services.demo_access_service import demo_email
+    from quality_models import DemoSubmission
+    simulated = {s.ticket_id for s in session.exec(select(DemoSubmission)).all()} if demo_email() else set()
+    from services.draft_task_service import status
+    from services.document_workflow_service import document_contexts
+    contexts = document_contexts(session, [t.id for t in tickets]) if rag_mode() == "document" else {}
 
     return [
         TicketPublic.model_validate(
             ticket,
             update={
                 "email_delivery_submitted": ticket.id in deliveries_by_ticket,
-                "document_context": document_context(session, ticket.id) if rag_mode() == "document" else None,
+                "demo_submission": ticket.id in simulated,
+                "document_context": contexts.get(ticket.id),
+                "ai_draft_status": status(session.get_bind(), ticket),
                 "email_delivery_submitted_at": (
                     deliveries_by_ticket[ticket.id].submitted_at
                     if ticket.id in deliveries_by_ticket
@@ -299,6 +354,25 @@ def get_tickets(session: SessionDep):
         )
         for ticket in tickets
     ]
+
+
+@app.get("/tickets/{ticket_id}", response_model=TicketPublic)
+def get_ticket(ticket_id: int, session: SessionDep):
+    ticket = session.get(Ticket, ticket_id)
+    if not ticket:
+        raise HTTPException(404, "Ticket not found")
+    from services.draft_task_service import status
+    from services.demo_access_service import demo_email
+    from quality_models import DemoSubmission
+    delivery = session.exec(select(EmailOutboundDelivery).where(EmailOutboundDelivery.ticket_id == ticket_id)).first()
+    simulated = demo_email() and session.exec(select(DemoSubmission).where(DemoSubmission.ticket_id == ticket_id)).first() is not None
+    return TicketPublic.model_validate(ticket, update={
+        "document_context": document_context(session, ticket_id) if rag_mode() == "document" else None,
+        "ai_draft_status": status(session.get_bind(), ticket),
+        "demo_submission": simulated,
+        "email_delivery_submitted": delivery is not None,
+        "email_delivery_submitted_at": delivery.submitted_at if delivery else None,
+    })
 
 @app.get("/knowledge", response_model=list[KnowledgeEntry])
 def get_knowledge(
@@ -396,6 +470,28 @@ def run_ai_workflow(
     ticket_id: int,
     session: SessionDep,
 ):
+    from services.draft_task_service import enabled, retry
+    if enabled():
+        ticket = session.get(Ticket, ticket_id)
+        if not ticket:
+            raise HTTPException(404, "Ticket not found")
+        if ticket.status.lower() == "resolved" or ticket.ai_suggested_reply.strip():
+            raise HTTPException(409, "Draft already saved or ticket resolved")
+        engine = session.get_bind()
+        session.rollback()
+        result = retry(engine, ticket_id)
+        if result is None:
+            raise HTTPException(503, "Draft outcome unconfirmed; reload before retrying")
+        return result
+    from services.demo_access_service import cloud_demo
+    if cloud_demo():
+        if os.getenv("DEMO_ALLOW_AI", "false").lower() != "true":
+            raise HTTPException(409, "Live AI disabled until the owner authorizes controlled calls")
+        from services.quality_task_service import reserve_budget
+        if not reserve_budget(session, "generation", int(os.getenv("AI_GENERATION_DAILY_LIMIT", "10"))):
+            session.rollback()
+            raise HTTPException(429, "Demo daily AI request limit reached")
+        session.commit()
     try:
         return execute_ai_workflow(session, ticket_id)
     except ResolvedTicketAiConflict as error:
@@ -473,6 +569,9 @@ def send_email_and_resolve_ticket(
     request: TicketResolveRequest,
     session: SessionDep,
 ):
+    from services.demo_access_service import demo_email
+    if demo_email():
+        raise HTTPException(409, "Live SMTP disabled; use explicit demo-send action")
     ticket = session.get(Ticket, ticket_id)
     if not ticket:
         raise HTTPException(status_code=404, detail="Ticket not found")

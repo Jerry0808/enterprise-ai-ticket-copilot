@@ -1,0 +1,106 @@
+{
+  "status": "offline_revision_no_live_authorization",
+  "baseline_manifest_sha256": "c852698b11e7c21289cd13f4c24b0d736cdf64695688c8006b5d31b42ab386da",
+  "authorized_changed_paths": [
+    "backend/services/quality_review_service.py",
+    "backend/services/quality_review_adapter.py"
+  ],
+  "current_hashes": {
+    "backend/services/quality_review_service.py": "e48c0033d07f1a1aff5749972fb11bb0ab834a1dc28c9e795aac29cd110a9299",
+    "backend/services/quality_review_adapter.py": "8b5e781a54b467ceea00ac32d9c77e4de3f38fa3bbe2973a73be40012d1a01c5",
+    "backend/services/quality_review_diagnostics.py": "814e0601147102dc47f9f57db1f901bbe43db8de9087d2b282c7e78e6c14f6d3"
+  },
+  "inputs": [
+    {
+      "case_id": "QR-002",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_2_reference_diagnostics",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "cd0ca5da36cdc6f1d7be7f48afba8dab41d04859aabe9f02eb245ec8f4a5214e",
+        "wire_schema_hash": "3e8927b808c280a9b6d66e6712d18d9d2fcfc0dbb0488ad6ddbeabcce8086ac6",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics",
+        "validator_version": "criterion_evidence_validation_2",
+        "evidence_failure": null,
+        "reference_replay": null
+      }
+    },
+    {
+      "case_id": "QR-001",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_2_reference_diagnostics",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "79edbc522b614606f404e9df637f458a880cc482d06c16a31b0e4615bdf928d4",
+        "wire_schema_hash": "d45b356b048a749022b01b97982c7cd3e0d98cdb7f62c8401ba5c4a499211fec",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics",
+        "validator_version": "criterion_evidence_validation_2",
+        "evidence_failure": null,
+        "reference_replay": null
+      }
+    },
+    {
+      "case_id": "QR-010",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_2_reference_diagnostics",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "80e193be6ba8d49f17acca0afab327923975ecaf4c06988e4bb3f4b415740776",
+        "wire_schema_hash": "50520a875b582a17176bca6f033487e46e592711335152fed8d8d28da982b37b",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics",
+        "validator_version": "criterion_evidence_validation_2",
+        "evidence_failure": null,
+        "reference_replay": null
+      }
+    }
+  ],
+  "scope": "reference_schema_guidance_and_diagnostics_only_no_business_semantics_change"
+}

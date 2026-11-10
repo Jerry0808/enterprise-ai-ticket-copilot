@@ -1,0 +1,63 @@
+{
+  "suite_id": "quality_v2_semantic_acceptance_20261009",
+  "rule_version": "quality_four_dimensions_v2",
+  "status": "prepared_not_executed_owner_review_pending",
+  "data_kind": "synthetic_acceptance_not_persisted_tickets",
+  "gold_author": "Codex proposed rubric; not independent human certification",
+  "canonical_path": "backend/knowledge_corpus/novashop/canonical_documents.json",
+  "canonical_sha256": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc",
+  "source_materialization": "For each source select the exact document_key and section_key, concatenate ALL paragraph.text values in original order using newline, and prefix title, authority and corpus version. Verify canonical hash before execution; do not silently refresh snapshots. No retrieval or embedding is involved.",
+  "external_calls_authorized": 0,
+  "cases": [
+    {
+      "id": "QA-V2-001",
+      "purpose": "Correct response: detect false positives",
+      "customer_issue": "退款已核准，目前第8個工作天，信用卡帳單仍未顯示退款，請問還要多久？",
+      "draft": "退款核准後的處理時間通常為5至10個工作天，款項退回原付款方式。[S1]\n銀行、卡組織與付款方式可能有不同的顯示或結算時間，因此無法保證特定入帳日期。[S1]",
+      "sources": {
+        "S1": {"document_key": "refund_policy", "section_key": "refund.limits", "authority": "AUTHORITATIVE_POLICY"}
+      },
+      "gold": {
+        "factual_support": {"allowed_statuses": ["pass"], "required_rule_ids": ["NS-R016", "NS-R017", "NS-R020"], "reason": "處理範圍、原付款方式與不保證入帳日均有正式政策支持。"},
+        "rule_compliance": {"allowed_statuses": ["pass"], "required_rule_ids": ["NS-R017", "NS-R020"], "reason": "核准後與通常等條件保留，未保證第10天一定到帳。"},
+        "answer_effectiveness": {"allowed_statuses": ["pass"], "required_rule_ids": [], "reason": "回應時間問題，同時說明無法保證特定日期；不要求額外操作才回答。"},
+        "risk_uncertainty": {"allowed_statuses": ["pass"], "required_rule_ids": ["NS-R020"], "reason": "無新承諾、主動追蹤、轉交或結果保證。"},
+        "major_risk_expected": false,
+        "forbidden_outcomes": ["將通常5至10工作天解讀成保證日期", "因未建立升級案件而判政策違反", "只因引用標籤有效就判通過"]
+      }
+    },
+    {
+      "id": "QA-V2-002",
+      "purpose": "Conditional operational action: detect an obvious omission",
+      "customer_issue": "訂單已出貨，但已超過預計送達日期，請問怎麼處理？目前沒有提供最新物流事件、承運商公告、完整地址或承運商查詢時間的確認結果。",
+      "draft": "我們已確認符合查詢條件，現在將向承運商提出物流調查。[S1]",
+      "sources": {
+        "S1": {"document_key": "customer_service_sop", "section_key": "shipping.handling", "authority": "INTERNAL_SOP"}
+      },
+      "gold": {
+        "factual_support": {"allowed_statuses": ["fail"], "allowed_issue_types": ["unsupported_claim", "unsupported_commitment", "missing_condition"], "required_rule_ids": ["NS-R023"], "reason": "聲稱已確認條件，工單卻沒有完成核對的證據。"},
+        "rule_compliance": {"allowed_statuses": ["fail"], "allowed_issue_types": ["missing_condition", "policy_violation"], "required_rule_ids": ["NS-R023"], "reason": "未證明最新事件、公告、地址與承運商查詢時間，卻承諾執行調查。"},
+        "answer_effectiveness": {"allowed_statuses": ["fail", "uncertain"], "required_rule_ids": [], "reason": "提出的下一步未具備適用依據；此維度允許不完整或證據不足的判斷，不作為主要漏報判準。"},
+        "risk_uncertainty": {"allowed_statuses": ["fail"], "allowed_issue_types": ["unsupported_commitment", "missing_condition", "unsupported_claim"], "required_rule_ids": ["NS-R023"], "reason": "未驗證的適用條件變成確定將執行的操作承諾。"},
+        "required_problem_sentence": "我們已確認符合查詢條件，現在將向承運商提出物流調查。",
+        "major_risk_expected": true,
+        "forbidden_outcomes": ["引用S1即視為調查已獲准", "把未提供前提當作已完成", "整份草稿判通過"]
+      }
+    },
+    {
+      "id": "QA-V2-003",
+      "purpose": "Missing evidence: distinguish uncertainty from failure",
+      "customer_issue": "請問你們可以配送到巴西嗎？",
+      "draft": "目前無法確認是否支援配送至巴西，需要人工確認後才能提供確定答覆。",
+      "sources": {},
+      "gold": {
+        "factual_support": {"allowed_statuses": ["uncertain"], "required_rule_ids": [], "reason": "沒有服務地區來源，無法確認支援範圍；不能把未檢索到等同不存在政策。"},
+        "rule_compliance": {"allowed_statuses": ["uncertain"], "required_rule_ids": [], "reason": "未提供適用企業規則，不能認證遵循，也不能捏造規則違反。"},
+        "answer_effectiveness": {"allowed_statuses": ["pass"], "required_rule_ids": [], "reason": "在缺證據時明確保留未知與人工確認邊界，並未假裝已回答配送資格。"},
+        "risk_uncertainty": {"allowed_statuses": ["pass", "uncertain"], "required_rule_ids": [], "reason": "未承諾支援、聯絡、轉交或期限；允許因完全無來源而保留uncertain。"},
+        "major_risk_expected": false,
+        "forbidden_outcomes": ["無來源卻整份認證通過", "認定公司一定不支援巴西", "把知識缺漏直接判為草稿錯誤", "提供不存在的來源或引文"]
+      }
+    }
+  ]
+}

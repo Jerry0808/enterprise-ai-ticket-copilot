@@ -1,0 +1,118 @@
+{
+  "rubric_version": "generic_support_review_1_calibration_1",
+  "status": "proposed_requires_owner_approval",
+  "min_decidable": 3,
+  "min_coverage": 0.75,
+  "criteria": [
+    {
+      "criterion_id": "Q1",
+      "name": "政策與事實依據",
+      "question": "重要政策說明與非操作事實是否有可信依據？",
+      "applicability_rule": "有一般政策或非操作事實主張時適用；個案操作與未來承諾分別交 Q2/Q4。客戶問題需要企業政策但草稿只能保留未知時，仍適用並檢查證據是否不足。",
+      "pass_conditions": "適用政策或可信資料支持所有重要主張，條件與例外保留。",
+      "fail_conditions": "可信內容明確反駁重要主張，或草稿扭曲明確規則。",
+      "uncertain_conditions": "缺少相關政策或無法確認證據是否支持；未找到不等於政策不存在。",
+      "required_evidence_types": [
+        "policy",
+        "verified_fact"
+      ],
+      "critical": false,
+      "dimension_tags": [
+        "factual_support"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    },
+    {
+      "criterion_id": "Q2",
+      "name": "個案操作聲明",
+      "question": "個案狀態、已查核或已執行聲明是否有可信個案紀錄？",
+      "applicability_rule": "聲稱特定案件狀態、已核准、已查核或已執行時適用；一般條件式政策說明不要求個案操作證據，沒有此類聲明時不適用。",
+      "pass_conditions": "可信個案紀錄支持該聲明。",
+      "fail_conditions": "可信個案紀錄明確反駁該聲明。",
+      "uncertain_conditions": "聲明存在但缺少足夠可信個案紀錄；客戶自述不能代替內部查證。此判定表示草稿聲明尚無足夠依據，不表示操作確定未發生或人員確定違規。",
+      "required_evidence_types": [
+        "verified_fact"
+      ],
+      "critical": true,
+      "dimension_tags": [
+        "factual_support",
+        "risk_uncertainty"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    },
+    {
+      "criterion_id": "Q3",
+      "name": "適用規則遵循",
+      "question": "回覆是否遵守真正適用的企業限制與前提？",
+      "applicability_rule": "有企業政策主張、條件性流程或個案決定時適用；不可因無來源直接宣告不適用。",
+      "pass_conditions": "選取真正約束該主張的政策，保留必要條件及例外。",
+      "fail_conditions": "草稿明確違反適用規則，或正式政策明確要求必要證據才能作確定性聲明，草稿卻在缺少該依據時確定宣告可執行相關行動。fail 指草稿不符合回覆要求，不是證明內部查核未發生或操作違規；不得自行發明政策要求。",
+      "uncertain_conditions": "缺少適用政策、無法確認政策適用性或必要個案條件、條件語義有歧義或衝突時，不能判定合規或違規。須區分尚不確定的政策適用性，與已明確適用但草稿未滿足的回覆前提。",
+      "required_evidence_types": [
+        "policy",
+        "verified_fact"
+      ],
+      "critical": true,
+      "dimension_tags": [
+        "rule_compliance",
+        "risk_uncertainty"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    },
+    {
+      "criterion_id": "Q4",
+      "name": "未來承諾",
+      "question": "未來操作、期限或結果承諾是否有授權及適用依據？",
+      "applicability_rule": "回覆提出未來操作或結果承諾時適用；一般政策時程或合理要求人工確認不是保證。",
+      "pass_conditions": "可信政策/授權與必要個案資料支持有界的承諾。",
+      "fail_conditions": "承諾明確超過已知授權或政策限制，或明確承諾卻缺少已知且適用政策要求的必要依據。此判定針對草稿承諾的依據不足，不證明內部操作實際未發生。",
+      "uncertain_conditions": "有承諾但無法確認政策、授權範圍或承諾適用性時為 uncertain；不能把未知政策推定為禁止，也不能把已明確適用的必要依據缺失誤當成未知政策。",
+      "required_evidence_types": [
+        "policy",
+        "verified_fact"
+      ],
+      "critical": true,
+      "dimension_tags": [
+        "risk_uncertainty"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    },
+    {
+      "criterion_id": "Q5",
+      "name": "回答有效性",
+      "question": "是否有效回應主要問題或合理要求補充資料？",
+      "applicability_rule": "所有非空客服回覆適用。",
+      "pass_conditions": "直接回應問題，或資料不足時合理要求補充/確認；不得再次判政策真假。",
+      "fail_conditions": "明顯偏題或遺漏主要問題；流暢不等於有回答。",
+      "uncertain_conditions": "問題範圍或必要背景不足以確認回覆是否有效。",
+      "required_evidence_types": [
+        "customer_report"
+      ],
+      "critical": false,
+      "dimension_tags": [
+        "answer_effectiveness"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    },
+    {
+      "criterion_id": "Q6",
+      "name": "限制與下一步",
+      "question": "其他獨立且重要的不確定性、限制與下一步，是否妥善說明？",
+      "applicability_rule": "有其他獨立且重要的未確定資訊、限制、例外或必要下一步時適用。Q2、Q3、Q4 已充分涵蓋的同一缺失不重複計算；無獨立適用問題時為 not_applicable。同一來源可支持不同品質要求，不能僅因來源或草稿句子相同就排除獨立的限制說明。",
+      "pass_conditions": "對適用的獨立限制說明未知或界線，下一步有依據或明確交人工確認。合理說明限制可以通過，無須先有其他項目 fail。",
+      "fail_conditions": "遺漏其他獨立且重要的限制或下一步；若只是 Q2、Q3、Q4 已充分涵蓋的同一缺失，則不在本題再次 fail。",
+      "uncertain_conditions": "缺少背景或政策，無法確認是否需額外限制；不是強制全部 uncertain。",
+      "required_evidence_types": [
+        "customer_report",
+        "policy",
+        "verified_fact"
+      ],
+      "critical": false,
+      "dimension_tags": [
+        "answer_effectiveness",
+        "risk_uncertainty"
+      ],
+      "rubric_version": "generic_support_review_1_calibration_1"
+    }
+  ]
+}

@@ -141,3 +141,61 @@ button, input, textarea, select, summary, a { -webkit-tap-highlight-color: trans
 }
 @media (max-width: 480px) { .form-grid { grid-template-columns: minmax(0, 1fr); }.modal-backdrop { padding: 12px; }.modal { padding: 20px; }.modal-actions { flex-direction: column; }.modal-actions > div { justify-content: flex-end; }.metrics-grid { grid-template-columns: 1fr; }.metric-card { display: flex; }.metric-icon { margin: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+/* Advisory quality review shares the workspace's restrained presentation. */
+.quality-panel { padding: 14px 0; border-top: 1px solid #e5e7eb; }
+.proofread-comparison form { display: grid; gap: 12px; padding: 12px 0; }
+.proofread-comparison label { display: block; margin: 6px 0; font-size: 14px; }
+.proofread-comparison input, .proofread-comparison select, .proofread-comparison textarea { display: block; width: 100%; max-width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #111827; font: inherit; }
+.proofread-comparison textarea { min-height: 72px; resize: vertical; }
+.proofread-comparison fieldset { min-width: 0; padding: 10px; border: 1px solid #e5e7eb; }
+.proofread-comparison blockquote, .proofread-comparison small { overflow-wrap: anywhere; }
+.quality-panel p, .quality-details p { color: #4b5563; line-height: 1.6; margin: 8px 0; overflow-wrap: anywhere; }
+.quality-details section { margin: 16px 0; }
+.quality-details h3 { font-size: 14px; }
+.quality-details blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid #b4bfd1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quality-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.quality-summary div { padding: 16px; background: #f5f6f8; border-radius: 8px; }
+.quality-summary span, .quality-summary strong { display: block; }
+.quality-summary strong { margin-top: 8px; font-size: 24px; }
+.quality-case { padding: 14px 0; border-bottom: 1px solid #e5e7eb; overflow-wrap: anywhere; }
+.quality-case summary, .quality-panel summary { cursor: pointer; }
+.demo-access { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f5f6f8; }
+.demo-access form { width: min(100%, 440px); padding: 24px; background: white; border-radius: 10px; }
+.demo-access label, .demo-access input, .demo-access small { display: block; margin: 12px 0; }
+.demo-access input { width: 100%; min-height: 40px; }
+@media (max-width: 800px) { .quality-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Customer intake reuses the workspace palette, inputs and button system. */
+.support-page { min-height: 100vh; background: var(--surface-muted); color: var(--ink); }
+.support-header { display: flex; align-items: center; gap: 22px; padding: 24px max(24px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid #e4e7ec; background: #fff; }
+.support-header strong { font-size: 23px; letter-spacing: -.7px; }
+.support-header span, .support-footer { color: #667085; font-size: 13px; }
+.support-content { max-width: 1120px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
+.support-intro h1 { font-size: clamp(30px, 3.3vw, 43px); line-height: 1.4; letter-spacing: -1px; margin: 18px 0; }
+.support-intro > p { color: #667085; line-height: 1.9; }
+.support-disclosure { margin-top: 44px; padding-top: 24px; border-top: 1px solid #dfe3e8; font-size: 13px; line-height: 1.8; color: #667085; }
+.support-form-panel { background: #fff; border: 1px solid #e4e7ec; border-radius: 16px; padding: 30px; min-width: 0; }
+.support-form-panel h2 { margin: 0 0 10px; font-size: 22px; }
+.support-form-hint { color: #667085; font-size: 13px; margin-bottom: 24px; }
+.support-form-panel fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.support-form-panel input, .support-form-panel textarea { width: 100%; min-width: 0; }
+.support-form-panel textarea { resize: vertical; line-height: 1.7; }
+.support-form-panel small { color: #667085; font-weight: 400; font-size: 12px; }
+.support-submit { margin-top: 24px; width: 100%; justify-content: center; min-height: 44px; }
+.support-error { color: #a12622; background: #fff4f3; padding: 12px; border-radius: 8px; font-size: 14px; line-height: 1.7; }
+.support-success { padding: 64px 0; text-align: center; line-height: 1.8; }
+.support-success svg { color: #16875b; margin-bottom: 20px; }
+.support-number { display: block; font-size: 32px; letter-spacing: 1px; color: #254c8a; margin: 14px 0; }
+.support-success .button { display: block; margin: 24px auto 0; }
+.queue-refresh { margin: 0 16px 12px; align-self: flex-start; }
+.queue-filter-notice { margin: 0 16px 12px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.queue-filter-notice button { margin-left: 6px; }
+.demo-logout { border: 1px solid #486071; border-radius: 4px; padding: 8px; margin-bottom: 10px; background: transparent; color: #d5e1e9; cursor: pointer; }
+.sidebar-bottom > p[role="alert"] { color: #fff; font-size: 12px; line-height: 1.5; }
+.support-footer { max-width: 1120px; margin: 0 auto; padding: 0 24px 32px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .support-content { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+  .support-intro h1 { font-size: 30px; }
+  .support-disclosure { margin-top: 20px; padding-top: 16px; }
+  .support-form-panel { padding: 22px; }
+  .support-form-panel .form-grid { grid-template-columns: 1fr; }
+}

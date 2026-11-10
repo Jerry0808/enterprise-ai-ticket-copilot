@@ -35,7 +35,7 @@ class DatabaseConfigurationTests(unittest.TestCase):
             get_engine_options(
                 "postgresql+psycopg://user:secret@localhost/example"
             ),
-            {},
+            {"pool_pre_ping": True, "pool_timeout": 5, "connect_args": {"connect_timeout": 5}},
         )
 
 

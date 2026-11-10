@@ -1,0 +1,10 @@
+{
+  "backend/services/quality_review_service.py": "fe84dc668e9fe3ada5113bb7f0fe6baa53a0ffa4f9df30f7e0a0d2b75a651c28",
+  "backend/services/quality_review_adapter.py": "30d109349a6b457404a70d12db51f18b5065cb3ee142284d7bcd72e602c29c58",
+  "backend/services/quality_review_contracts.py": "95587f4888999eac7c56da0104f80a87af3805c16322d97ccdc0afd1f9542ea1",
+  "backend/quality_review/rubric_v1.json": "2d4ef7ba1edde5f9dd234a7f72806f8b36546ca6886e1a167547c68564cb6ab7",
+  "backend/quality_review/cases_v1.json": "9cf8492c7e8973c4f47addd52fd42c83a01524e1aa9f98b2dc9acae469af3ee8",
+  "artifacts/quality-review-qr002-owner-once-20261009/result.json": "84aa368b88287e7b973c716b6fa665ca0626e8de939477a9627d89eaadc68d1c",
+  "artifacts/quality-review-qr002-owner-once-20261009/authorization-claim.json": "3efa6ddfd1df94191d6d0cc7832831e4c21858d39c2a1770aa13d932b13ec6f4",
+  "docs/quality-review/gold-freeze-1/CORE_MANIFEST.json": "c852698b11e7c21289cd13f4c24b0d736cdf64695688c8006b5d31b42ab386da"
+}

@@ -1,0 +1,92 @@
+{
+  "status": "candidate_snapshot_not_approved_gold",
+  "rubric_version": "generic_support_review_1_calibration_1",
+  "external_calls": 0,
+  "hashes": {
+    "backend/quality_review/rubric_v1.json": "2d4ef7ba1edde5f9dd234a7f72806f8b36546ca6886e1a167547c68564cb6ab7",
+    "backend/quality_review/cases_v1.json": "dee1792eebe5ef87f8c27b6bc8d5dc9282cc32ccb5d49b566de5982e915e3914",
+    "docs/quality-review/PRE_MODEL_MANIFEST.json": "ec1b8c8bca4a25cafd2c050fc0e735df04cc890c5d4597bcd0f0b954b246a30d"
+  },
+  "inputs": [
+    {
+      "case_id": "QR-002",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1_calibration_1",
+      "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+      "input_hash": "cd0ca5da36cdc6f1d7be7f48afba8dab41d04859aabe9f02eb245ec8f4a5214e",
+      "wire_schema_hash": "a51cb2c89962add2930e2552d6d73134c9896e99b0538a8b973b8c20f844a917",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    },
+    {
+      "case_id": "QR-001",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1_calibration_1",
+      "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+      "input_hash": "79edbc522b614606f404e9df637f458a880cc482d06c16a31b0e4615bdf928d4",
+      "wire_schema_hash": "0840688962736da9229eed52b55ff02f02a3b07690a735944ad694b79bf389df",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    },
+    {
+      "case_id": "QR-010",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1_calibration_1",
+      "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+      "input_hash": "80e193be6ba8d49f17acca0afab327923975ecaf4c06988e4bb3f4b415740776",
+      "wire_schema_hash": "190e2ae8a6e3a8b91083bdf0e21db3e2f9c62386c0db4e6d3b5cdb85ed1c1922",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    }
+  ],
+  "pending_approval": [
+    "QR-005 Q6 fail to not_applicable",
+    "QR-009 Q6 fail to not_applicable",
+    "QR-013/QR-014 account versus subscription scope and Q3 rationale"
+  ]
+}

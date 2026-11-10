@@ -18,3 +18,4 @@ export async function fetchKnowledge(
 
   return data
 }
+import { authenticatedFetch as fetch } from './apiClient'

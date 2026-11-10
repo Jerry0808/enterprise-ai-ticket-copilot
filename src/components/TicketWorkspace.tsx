@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { AlertTriangle, Inbox, LoaderCircle } from 'lucide-react'
 import type { Ticket } from '../types/ticket'
 import type { AiPipelineState } from '../types/ui'
@@ -8,7 +8,10 @@ import { TicketHeader } from './TicketHeader'
 import { hasAnalysis } from '../utils/ticketPresentation'
 import { AIAnalysisPanel, CustomerMessage, KnowledgeMatches } from './TicketContext'
 import { DraftEditor, HumanReviewAction } from './DraftEditor'
+import { DraftQualityPanel } from './QualityPanel'
 import { hasUnsavedReply, replyText, replyOrigin, type SessionReplies } from '../utils/sessionReply'
+
+const QualityEvalDemoPanel = lazy(() => import('./QualityEvalDemoPanel'))
 
 interface Props {
   tickets: Ticket[]
@@ -40,7 +43,17 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
   const editorArea = useRef<HTMLDivElement>(null)
   const knowledgeArea = useRef<HTMLElement>(null)
   const draft = ticket ? replyText(ticket, sessionReplies) : ''
-  const pipeline = ticket ? aiPipelineStates[ticket.id] : undefined
+  const serverPipeline: AiPipelineState | undefined = !ticket || ticket.aiSuggestedReply.trim() ? undefined
+    : ticket.aiDraftStatus === 'pending' || ticket.aiDraftStatus === 'running'
+      ? { stage: 'reply', status: 'processing', message: '工單已保存，AI 正在自動檢索企業知識並產生建議草稿…' }
+      : ticket.aiDraftStatus === 'failed'
+        ? { stage: 'reply', status: 'error', retryAllowed: true, message: 'AI 草稿產生失敗，案件已保存，可人工處理或按一次重新嘗試。' }
+        : ticket.aiDraftStatus === 'unknown'
+          ? { stage: 'reply', status: 'error', retryAllowed: false, message: '無法確認先前生成狀態；請重新載入確認，勿重複產生。案件仍可人工處理。' }
+          : undefined
+  const localPipeline = ticket ? aiPipelineStates[ticket.id] : undefined
+  const pipeline = serverPipeline?.status === 'processing' && localPipeline?.status !== 'processing'
+    ? serverPipeline : localPipeline ?? serverPipeline
   const generatingDraft = pipeline?.status === 'processing' && pipeline.stage === 'reply'
   const setDraft = (value: string) => {
     if (!ticket) return
@@ -55,7 +68,11 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
     setErrors((current) => ({ ...current, [id]: '' }))
     try { await onResolve(id, draft.trim()) }
     catch (error) {
-      const needsVerification = ticket.channel === 'Email' && (!(error instanceof EmailSendError) || error.outcome === 'uncertain')
+      if (import.meta.env.VITE_EMAIL_MODE === 'demo') {
+        setErrors((current) => ({ ...current, [id]: '無法確認模擬發送是否已保存。請先重新載入工單核對狀態，勿立即重送；人工編輯內容仍保留。未寄送真實 Email。' }))
+        return
+      }
+      const needsVerification = import.meta.env.VITE_EMAIL_MODE !== 'demo' && ticket.channel === 'Email' && (!(error instanceof EmailSendError) || error.outcome === 'uncertain')
       if (needsVerification) setUncertain((current) => ({ ...current, [id]: true }))
       setErrors((current) => ({ ...current, [id]: needsVerification ? '無法確認傳送或儲存是否完成。請先核對寄件匣或請管理員確認寄送紀錄，勿直接重寄。人工內容仍保留；此重寄保護只保留於本次工作階段，重新整理不代表可以安全重寄。' : ticket.channel === 'Email' ? '本次操作未提交郵件或被明確拒絕。請確認後端工單／寄件狀態、設定及輸入後再操作；內容仍保留。' : '最終回覆未能儲存，請稍後再試；編輯內容仍保留。' }))
     } finally {
@@ -95,8 +112,10 @@ export function TicketWorkspace({ tickets, selectedTicket: ticket, search, statu
               {onGenerate && ticket.status === 'Open' && !ticket.aiSuggestedReply.trim() && <div className="generation-action"><p>可根據此案件與企業知識庫產生建議回覆，寄送前仍需人工確認。</p>{pipeline?.status === 'error' && pipeline.retryAllowed === false ? <button className="button secondary" onClick={onRetry}>重新載入工單</button> : <button className="button primary" disabled={pipeline?.status === 'processing' || Boolean(busy[ticket.id])} onClick={() => onGenerate(ticket)}>{pipeline?.status === 'processing' ? '正在產生 AI 建議…' : pipeline?.status === 'error' ? '重新嘗試' : '產生 AI 建議'}</button>}</div>}
               <DraftEditor ticket={ticket} draft={draft} responseOrigin={replyOrigin(ticket, sessionReplies)} onChange={setDraft} isBusy={Boolean(busy[ticket.id]) || generatingDraft} unsaved={hasUnsavedReply(ticket, sessionReplies)} knowledgeLoading={isLoading} onViewKnowledge={ticket.relevantKnowledge.length || !onGenerate ? viewKnowledge : undefined} />
             </div>
+            {ticket.documentRagMode && ticket.documentGenerationId && <DraftQualityPanel key={`check:${ticket.backendId}:${ticket.documentGenerationId}`} ticketId={ticket.backendId} draftId={ticket.documentGenerationId} edited={draft.trim() !== ticket.aiSuggestedReply.trim()} />}
+            {import.meta.env.VITE_ENABLE_QUALITY_EVAL_DEMO === 'true' && <Suspense fallback={<p>正在載入品質實驗面板…</p>}><QualityEvalDemoPanel key={`eval:${ticket.backendId}:${ticket.documentGenerationId ?? 'none'}`} ticket={ticket} draft={draft} onAdopt={setDraft} /></Suspense>}
             {ticket.status === 'Open' && onMarkManualReply && replyOrigin(ticket, sessionReplies) !== 'manual' && <button className="text-button" disabled={Boolean(busy[ticket.id])} onClick={() => onMarkManualReply(ticket)}>此回覆為純人工撰寫（保留文字）</button>}
-            {(ticket.relevantKnowledge.length > 0 || !onGenerate) && <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />}
+            {(ticket.relevantKnowledge.length > 0 || (ticket.documentRagMode && ticket.aiSuggestedReply.trim()) || !onGenerate) && <KnowledgeMatches ticket={ticket} pipeline={pipeline} onRetry={onRetry} isReloading={isLoading} sectionRef={knowledgeArea} />}
             {hasAnalysis(ticket) && <details className="analysis-disclosure"><summary>案件輔助資訊（選用）</summary><AIAnalysisPanel ticket={ticket} /></details>}
           </div>
         </div>

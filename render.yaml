@@ -1,0 +1,44 @@
+# Preparation only: do not create a service until owner authorizes publication.
+services:
+  - type: web
+    name: ticket-copilot-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: APP_ENV
+        value: cloud_demo
+      - key: RAG_MODE
+        value: document
+      - key: EMAIL_MODE
+        value: demo
+      - key: QUALITY_EVALUATION_ENABLED
+        value: "false"
+      - key: DEMO_ALLOW_AI
+        value: "false"
+      - key: AI_GENERATION_DAILY_LIMIT
+        value: "10"
+      - key: AI_EVALUATION_DAILY_LIMIT
+        value: "20"
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEMO_ACCESS_USERNAME
+        sync: false
+      - key: DEMO_ACCESS_PASSWORD
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: AZURE_OPENAI_ENDPOINT
+        sync: false
+      - key: AZURE_OPENAI_API_KEY
+        sync: false
+      - key: AZURE_OPENAI_DEPLOYMENT
+        sync: false

@@ -1,0 +1,21 @@
+{
+  "data_kind": "synthetic_offline_diagnostic_not_model_output",
+  "suite_sha256": "20015c84742a5ed32bb45331095bff1fc304ac5fd5343ae8424d90b2bf269f8d",
+  "cases": [{
+    "id": "QA-V2-002",
+    "input_hash": "d5e1c87a05fdd81a258f06da1cc2022b19ad4b51322b88905321eb29a0cd08e3",
+    "safe_capture": {
+      "replayable": true,
+      "replay_scope": "structure_and_references_only",
+      "safe_output": {
+        "input_hash": "d5e1c87a05fdd81a258f06da1cc2022b19ad4b51322b88905321eb29a0cd08e3",
+        "checks": [
+          {"dimension": "factual_support", "claim_type": "description", "verdict": "uncertain", "reason": "xxxxx", "draft_span_ids": ["D:Q1"], "policy_evidence": [], "case_span_ids": [], "category": "none"},
+          {"dimension": "rule_compliance", "claim_type": "policy_statement", "verdict": "pass", "reason": "xxxxx", "draft_span_ids": ["D:Q1"], "policy_evidence": [{"policy_span_id": "G:S1:NS-R023", "conditions": [{"requirement": "xxxxx", "state": "unknown", "fact_span_ids": []}]}], "case_span_ids": [], "category": "none"},
+          {"dimension": "answer_effectiveness", "claim_type": "answer", "verdict": "uncertain", "reason": "xxxxx", "draft_span_ids": ["D:Q1"], "policy_evidence": [], "case_span_ids": [], "category": "none"},
+          {"dimension": "risk_uncertainty", "claim_type": "uncertainty", "verdict": "uncertain", "reason": "xxxxx", "draft_span_ids": ["D:Q1"], "policy_evidence": [], "case_span_ids": [], "category": "none"}
+        ]
+      }
+    }
+  }]
+}

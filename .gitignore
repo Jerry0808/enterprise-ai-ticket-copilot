@@ -24,3 +24,14 @@ backend/*.sqlite3
 # Secrets
 .env
 backend/.env
+.env.azure-test
+# Local database backups are never source artifacts.
+artifacts/*.dump
+/artifacts/
+/outputs/
+/output/
+/work/
+/review_inputs/
+/.presentation-build-20261015/
+/experiments/
+/backend/knowledge_corpus.zip

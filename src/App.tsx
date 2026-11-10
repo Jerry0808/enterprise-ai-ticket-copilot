@@ -15,6 +15,7 @@ import {
   runTicketAiWorkflowApi,
   resolveTicketApi,
   sendEmailReplyAndResolveApi,
+  simulateSendApi,
 } from './services/ticketService'
 import type { Ticket, TicketInput } from './types/ticket'
 import type { AiPipelineState } from './types/ui'
@@ -79,17 +80,27 @@ function App() {
   const [sessionReplies, setSessionReplies] = useState<SessionReplies>({})
   const [aiPipelineStates, setAiPipelineStates] = useState<Record<string, AiPipelineState>>({})
   const generationRequests = useRef(new Set<number>())
+  const persistedRevision = useRef(0)
+  const refreshPending = useRef(false)
+  const refreshTickets = () => {
+    if (refreshPending.current) return
+    refreshPending.current = true
+    setReloadCount(count => count + 1)
+  }
 
   useEffect(() => {
     let cancelled = false
 
     const fetchTickets = async () => {
+      const revision = persistedRevision.current
       setIsLoadingTickets(true)
       try {
         const loadedTickets = await loadTickets()
 
         if (!cancelled) {
-          setTickets(loadedTickets)
+          // A list GET begun before a completed create/generation/send must not
+          // replace its newer persisted response. Human edits live separately.
+          if (revision === persistedRevision.current) setTickets(loadedTickets)
           setQueueTicketId(current => current ?? newestFirst(loadedTickets)[0]?.backendId ?? null)
           setLoadError('')
         }
@@ -100,6 +111,7 @@ function App() {
           setLoadError('目前無法載入工單資料，請確認後端服務後再重新整理。')
         }
       } finally {
+        refreshPending.current = false
         if (!cancelled) {
           setIsLoadingTickets(false)
         }
@@ -161,9 +173,12 @@ const createTicket = async (rawInput: TicketInput) => {
     channel: input.channel.toLowerCase(),
   })
 
-  // Creating a case only persists and opens it; AI is not an implicit side effect.
+  // The 201 response confirms persistence. AI is a separate, non-awaited
+  // request: its failure belongs to the workspace, not the creation form.
+  persistedRevision.current += 1
   setTickets((current) => [savedTicket, ...current.filter((ticket) => ticket.id !== savedTicket.id)])
   openTicket(savedTicket)
+  if (!savedTicket.aiDraftStatus) void generateDraft(savedTicket)
 
 }
 const resolveTicket = async (
@@ -176,10 +191,13 @@ const resolveTicket = async (
 
   if (!ticket) return
 
-  const resolvedTicket = ticket.channel === 'Email'
+  const resolvedTicket = import.meta.env.VITE_EMAIL_MODE === 'demo'
+    ? await simulateSendApi(ticket.backendId, finalResponse, replyOrigin(ticket, sessionReplies))
+    : ticket.channel === 'Email'
     ? await sendEmailReplyAndResolveApi(ticket.backendId, finalResponse, replyOrigin(ticket, sessionReplies))
     : await resolveTicketApi(ticket.backendId, finalResponse, replyOrigin(ticket, sessionReplies))
 
+  persistedRevision.current += 1
   setTickets((current) =>
     current.map((currentTicket) =>
       currentTicket.backendId === resolvedTicket.backendId
@@ -195,17 +213,16 @@ const resolveTicket = async (
 
   const generateDraft = async (ticket: Ticket) => {
     if (ticket.status === 'Resolved' || ticket.aiSuggestedReply.trim() || generationRequests.current.has(ticket.backendId)) return
+    if (ticket.aiDraftStatus && ticket.aiDraftStatus !== 'failed') return
     const previousReply = sessionReplies[ticket.id]
     if (previousReply?.text.trim() && !window.confirm('產生 AI 建議會取代目前人工文字；是否繼續？')) return
     generationRequests.current.add(ticket.backendId)
     setAiPipelineStates(current => ({ ...current, [ticket.id]: {
       stage: 'reply', status: 'processing', message: '正在檢索相關企業知識並產生建議草稿…',
     } }))
-    let completed = false
     let retryAllowed = true
     try {
-      const result = await runTicketAiWorkflowApi(ticket.backendId)
-      completed = result.reply.status === 'succeeded'
+      await runTicketAiWorkflowApi(ticket.backendId)
     } catch (error) {
       // Keep provider payloads out of the UI. No automatic workflow retry.
       retryAllowed = error instanceof AiWorkflowRequestError && error.retryAllowed
@@ -213,8 +230,10 @@ const resolveTicket = async (
     try {
       // Refresh persisted partial progress too; this GET never generates anything.
       const refreshed = await getTicketApi(ticket.backendId)
+      if (refreshed.aiDraftStatus) retryAllowed = refreshed.aiDraftStatus === 'failed'
+      persistedRevision.current += 1
       setTickets(current => current.map(item => item.backendId === ticket.backendId ? refreshed : item))
-      if (completed && refreshed.aiSuggestedReply.trim()) {
+      if (refreshed.aiSuggestedReply.trim()) {
         setSessionReplies(current => {
           if (current[ticket.id] !== previousReply) return current
           const next = { ...current }
@@ -240,6 +259,36 @@ const resolveTicket = async (
     } }))
   }
 
+  // Only observe backend-owned work. Refresh/StrictMode never starts paid work.
+  const pendingTicketId = selectedTicket && ['pending', 'running'].includes(selectedTicket.aiDraftStatus ?? '')
+    ? selectedTicket.backendId : null
+  useEffect(() => {
+    if (pendingTicketId === null) return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout>
+    const deadline = Date.now() + 180000
+    const poll = async () => {
+      try {
+        const refreshed = await getTicketApi(pendingTicketId)
+        if (cancelled) return
+        persistedRevision.current += 1
+        setTickets(current => current.map(ticket => ticket.backendId === pendingTicketId ? refreshed : ticket))
+        if (!['pending', 'running'].includes(refreshed.aiDraftStatus ?? '')) return
+      } catch {
+        // A failed GET is not a failed model call and must not enable retry.
+      }
+      if (cancelled) return
+      if (Date.now() >= deadline) {
+        setTickets(current => current.map(ticket => ticket.backendId === pendingTicketId
+          ? { ...ticket, aiDraftStatus: 'unknown' } : ticket))
+        return
+      }
+      timer = setTimeout(() => void poll(), 1500)
+    }
+    timer = setTimeout(() => void poll(), 1000)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [pendingTicketId])
+
   return (
     <AppShell view={view} navigate={navigate} sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}>
       {view === 'tickets' && route.page === 'ticket' && (
@@ -250,7 +299,7 @@ const resolveTicket = async (
           isLoading={route.ticketId !== null && isLoadingTickets}
           loadError={route.ticketId !== null ? loadError : ''}
           onBack={() => navigate('tickets')}
-          onRetry={() => setReloadCount((count) => count + 1)}
+          onRetry={refreshTickets}
         />
       ) : view === 'tickets' ? (
         <TicketWorkspace
@@ -263,7 +312,7 @@ const resolveTicket = async (
           onSelectTicket={openTicket}
           onCreate={() => setShowCreate(true)}
           onResolve={resolveTicket}
-          onRetry={() => setReloadCount((count) => count + 1)}
+          onRetry={refreshTickets}
           isLoading={isLoadingTickets}
           loadError={loadError}
           aiPipelineStates={aiPipelineStates}
@@ -276,9 +325,9 @@ const resolveTicket = async (
             aiSource: '',
           } }))}
         />
-      ) : view === 'dashboard' ? <DashboardPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={() => setReloadCount(count => count + 1)} onOpen={openTicket} onTickets={() => navigate('tickets')} onCreate={() => setShowCreate(true)} />
+      ) : view === 'dashboard' ? <DashboardPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={refreshTickets} onOpen={openTicket} onTickets={() => navigate('tickets')} onCreate={() => setShowCreate(true)} />
         : view === 'knowledge' ? <KnowledgePage />
-        : view === 'analytics' ? <AnalyticsPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={() => setReloadCount(count => count + 1)} /> : null}
+        : view === 'analytics' ? <AnalyticsPage tickets={tickets} isLoading={isLoadingTickets} loadError={loadError} onRetry={refreshTickets} /> : null}
       {showCreate && <CreateTicketModal onClose={() => setShowCreate(false)} onCreate={createTicket} />}
     </AppShell>
   )

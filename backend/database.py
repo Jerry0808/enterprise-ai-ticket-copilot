@@ -26,6 +26,9 @@ def get_engine_options(database_url: str) -> dict[str, Any]:
     if make_url(database_url).get_backend_name() == "sqlite":
         return {"connect_args": {"check_same_thread": False}}
 
+    if make_url(database_url).get_backend_name() == "postgresql":
+        return {"pool_pre_ping": True, "pool_timeout": 5, "connect_args": {"connect_timeout": 5}}
+
     return {}
 
 

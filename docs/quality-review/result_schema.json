@@ -1,0 +1,494 @@
+{
+  "$defs": {
+    "CriterionSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "pattern": "^Q[1-6]$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "uncertain",
+            "not_applicable"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "applicability_reason": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Applicability Reason",
+          "type": "string"
+        },
+        "draft_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Draft Span Ids",
+          "type": "array"
+        },
+        "policy_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Policy Span Ids",
+          "type": "array"
+        },
+        "fact_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Fact Span Ids",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "missing_information": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Missing Information",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "verdict",
+        "applicability_reason",
+        "draft_span_ids",
+        "policy_span_ids",
+        "fact_span_ids",
+        "reason",
+        "missing_information"
+      ],
+      "title": "CriterionSelection",
+      "type": "object"
+    },
+    "DraftSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "title": "Span Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 12000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "DraftSpan",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "criterion_id": {
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "fail",
+            "uncertain"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "critical": {
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "dimension_tags": {
+          "items": {
+            "enum": [
+              "factual_support",
+              "rule_compliance",
+              "answer_effectiveness",
+              "risk_uncertainty"
+            ],
+            "type": "string"
+          },
+          "title": "Dimension Tags",
+          "type": "array"
+        },
+        "draft_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Draft Span Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_id",
+        "criterion_id",
+        "verdict",
+        "critical",
+        "dimension_tags",
+        "draft_span_ids"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "completed_checks": {
+          "title": "Completed Checks",
+          "type": "integer"
+        },
+        "applicable_checks": {
+          "title": "Applicable Checks",
+          "type": "integer"
+        },
+        "decidable_checks": {
+          "title": "Decidable Checks",
+          "type": "integer"
+        },
+        "passed_checks": {
+          "title": "Passed Checks",
+          "type": "integer"
+        },
+        "failed_checks": {
+          "title": "Failed Checks",
+          "type": "integer"
+        },
+        "uncertain_checks": {
+          "title": "Uncertain Checks",
+          "type": "integer"
+        },
+        "critical_failed_checks": {
+          "title": "Critical Failed Checks",
+          "type": "integer"
+        },
+        "critical_uncertain_checks": {
+          "title": "Critical Uncertain Checks",
+          "type": "integer"
+        },
+        "evaluation_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluation Coverage"
+        },
+        "quality_pass_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quality Pass Ratio"
+        }
+      },
+      "required": [
+        "completed_checks",
+        "applicable_checks",
+        "decidable_checks",
+        "passed_checks",
+        "failed_checks",
+        "uncertain_checks",
+        "critical_failed_checks",
+        "critical_uncertain_checks",
+        "evaluation_coverage",
+        "quality_pass_ratio"
+      ],
+      "title": "Metrics",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "deployment": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deployment"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Tokens"
+        },
+        "total_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Tokens"
+        },
+        "llm_latency_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Llm Latency Ms"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "deployment",
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+        "llm_latency_ms"
+      ],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evaluation_id": {
+      "format": "uuid",
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "quality_review_v1",
+      "default": "quality_review_v1",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "evaluator_version": {
+      "title": "Evaluator Version",
+      "type": "string"
+    },
+    "rubric_version": {
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "rubric_hash": {
+      "title": "Rubric Hash",
+      "type": "string"
+    },
+    "prompt_version": {
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "prompt_hash": {
+      "title": "Prompt Hash",
+      "type": "string"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "integer"
+    },
+    "draft_id": {
+      "format": "uuid",
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "retrieval_run_id": {
+      "format": "uuid",
+      "title": "Retrieval Run Id",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "title": "Evaluated At",
+      "type": "string"
+    },
+    "execution_status": {
+      "enum": [
+        "completed",
+        "failed"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "overall_status": {
+      "enum": [
+        "no_obvious_issue",
+        "suspected_critical",
+        "needs_human_review",
+        "insufficient_evidence",
+        "evaluation_failed"
+      ],
+      "title": "Overall Status",
+      "type": "string"
+    },
+    "criterion_results": {
+      "items": {
+        "$ref": "#/$defs/CriterionSelection"
+      },
+      "title": "Criterion Results",
+      "type": "array"
+    },
+    "draft_spans": {
+      "items": {
+        "$ref": "#/$defs/DraftSpan"
+      },
+      "title": "Draft Spans",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "dimension_summary": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dimension Summary",
+      "type": "object"
+    },
+    "metrics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Metrics"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "usage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Usage"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Error Code"
+    },
+    "requires_human_review": {
+      "const": true,
+      "default": true,
+      "title": "Requires Human Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "evaluator_version",
+    "rubric_version",
+    "rubric_hash",
+    "prompt_version",
+    "prompt_hash",
+    "input_hash",
+    "ticket_id",
+    "draft_id",
+    "retrieval_run_id",
+    "evaluated_at",
+    "execution_status",
+    "overall_status",
+    "criterion_results",
+    "draft_spans",
+    "findings",
+    "dimension_summary",
+    "metrics",
+    "usage",
+    "error_code"
+  ],
+  "title": "ReviewResult",
+  "type": "object"
+}

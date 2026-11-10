@@ -74,12 +74,61 @@ def document_context(session, ticket_id):
     run = session.get(DocumentRetrievalRun, draft.retrieval_run_id) if draft else session.exec(
         select(DocumentRetrievalRun).where(DocumentRetrievalRun.ticket_id == ticket_id)
         .order_by(DocumentRetrievalRun.retrieved_at.desc(), DocumentRetrievalRun.id.desc())).first()
+    if draft and (not run or run.ticket_id != ticket_id):
+        raise ValueError("Draft retrieval provenance mismatch")
     sources = sources_for_run(session, run.id) if run else []
     return {"mode": "document", "generation_id": str(draft.id) if draft else None,
             "retrieval_run_id": str(run.id) if run else None, "internal_reply": draft.internal_reply if draft else None,
             "sources": [{"id": r.chunk_id, "title": r.document_title, "category": "Other", "content": r.content,
                 "source_label": r.source_label, "document_version": r.version, "section_title": r.section,
                 "page_start": r.page_start, "page_end": r.page_end, "source_type": r.source_type} for r in sources]}
+
+
+def document_contexts(session, ticket_ids):
+    """Bulk display hydration only; retrieval/ranking/generation stay unchanged.
+
+    Three SELECTs regardless of queue length. Never hydrate 3072-D vectors
+    merely to display source text. Preserve the single-ticket latest-draft rule.
+    """
+    from document_rag_models import KnowledgeChunk, KnowledgeDocument, TicketKnowledgeChunk
+    if not ticket_ids:
+        return {}
+    drafts = session.exec(select(DocumentRagDraft).where(DocumentRagDraft.ticket_id.in_(ticket_ids))
+        .order_by(DocumentRagDraft.generated_at.desc(), DocumentRagDraft.id.desc())).all()
+    runs = session.exec(select(DocumentRetrievalRun).where(DocumentRetrievalRun.ticket_id.in_(ticket_ids))
+        .order_by(DocumentRetrievalRun.retrieved_at.desc(), DocumentRetrievalRun.id.desc())).all()
+    latest_draft, latest_run = {}, {}
+    for draft in drafts:
+        latest_draft.setdefault(draft.ticket_id, draft)
+    for run in runs:
+        latest_run.setdefault(run.ticket_id, run)
+    by_id = {run.id: run for run in runs}
+    contexts, owners = {}, {}
+    for ticket_id in ticket_ids:
+        draft = latest_draft.get(ticket_id)
+        run = by_id.get(draft.retrieval_run_id) if draft else latest_run.get(ticket_id)
+        if draft and (not run or run.ticket_id != ticket_id):
+            raise ValueError("Draft retrieval provenance mismatch")
+        contexts[ticket_id] = {"mode": "document", "generation_id": str(draft.id) if draft else None,
+            "retrieval_run_id": str(run.id) if run else None,
+            "internal_reply": draft.internal_reply if draft else None, "sources": []}
+        if run and run.ticket_id == ticket_id:
+            owners[run.id] = ticket_id
+    if owners:
+        rows = session.exec(select(TicketKnowledgeChunk.retrieval_run_id, KnowledgeChunk.id,
+            KnowledgeDocument.title, KnowledgeDocument.version, KnowledgeDocument.document_type,
+            KnowledgeChunk.section_title, KnowledgeChunk.page_start, KnowledgeChunk.page_end,
+            KnowledgeChunk.content, TicketKnowledgeChunk.source_label)
+            .join(KnowledgeChunk, KnowledgeChunk.id == TicketKnowledgeChunk.chunk_id)
+            .join(KnowledgeDocument, KnowledgeDocument.id == KnowledgeChunk.document_id)
+            .where(TicketKnowledgeChunk.retrieval_run_id.in_(owners))
+            .order_by(TicketKnowledgeChunk.rank)).all()
+        for run_id, chunk_id, title, version, source_type, section, start, end, content, label in rows:
+            contexts[owners[run_id]]["sources"].append({"id": str(chunk_id), "title": title,
+                "category": "Other", "content": content, "source_label": label,
+                "document_version": version, "section_title": section,
+                "page_start": start, "page_end": end, "source_type": source_type})
+    return contexts
 
 
 def reply_from_latest_run(engine, ticket_id):

@@ -68,13 +68,17 @@ class DocumentReplyTests(unittest.TestCase):
                 self.assertIn(rule, sent["contents"])
                 self.assertNotIn("[S1]", result.customer_reply)
 
-    def test_unknown_and_malformed_labels_rejected_and_citation_groups_cleaned(self):
-        for value in ("規則。[S8]", "規則。[Sx]"):
+    def test_unknown_labels_removed_but_malformed_labels_rejected(self):
+        for value in ("規則。[Sx]", "規則。[S1, S2]"):
             with self.assertRaises(CitationValidationError):
                 validate_citations(value, ["S1"])
         representations = validate_citations("通常五天 [S1], [S2]。\n\n若確認異常 [S2]，可查核。", ["S1", "S2"])
         self.assertEqual(representations.customer_reply, "通常五天。\n\n若確認異常，可查核。")
         self.assertEqual(validate_citations("資訊不足，需要確認。", ["S1"]).customer_reply, "資訊不足，需要確認。")
+        result = validate_citations("核准後通常五天。[S1][S7]", ["S1", "S2", "S3", "S4", "S5"])
+        self.assertEqual(result.internal_reply, "核准後通常五天。[S1]")
+        self.assertEqual(result.customer_reply, "核准後通常五天。")
+        self.assertEqual(validate_citations("需人工確認。[S7]", ["S1"]).internal_reply, "需人工確認。")
 
     def test_generation_boundary_redacts_ticket_and_document_and_separates_output(self):
         ticket = Ticket(subject="合成 test@example.com", description="電話 0912-345-678", channel="web form")
@@ -89,7 +93,7 @@ class DocumentReplyTests(unittest.TestCase):
         self.assertNotIn("0912-345-678", outbound)
         self.assertEqual(result.customer_reply, "需確認。")
 
-    def test_draft_binds_old_run_and_unknown_label_cannot_persist(self):
+    def test_draft_binds_old_run_and_unknown_label_is_not_persisted(self):
         engine = create_engine("sqlite://")
         Ticket.__table__.create(engine)
         DocumentRagModel.metadata.create_all(engine)
@@ -113,11 +117,18 @@ class DocumentReplyTests(unittest.TestCase):
             self.assertNotEqual(context["retrieval_run_id"], str(second))
         with self.assertRaises(CitationValidationError):
             generate_and_save_document_draft(engine, ticket_id, second,
-                generate=lambda ticket, sources: DraftRepresentations("退款。[S8]", "退款。"))
+                generate=lambda ticket, sources: DraftRepresentations("退款。[Sx]", "退款。"))
         with Session(engine) as session:
             self.assertEqual(len(session.exec(select(DocumentRagDraft)).all()), 1)
             self.assertEqual(session.get(Ticket, ticket_id).status, "open")
             self.assertEqual(session.get(Ticket, ticket_id).final_response, "")
+        generate_and_save_document_draft(engine, ticket_id, second,
+            generate=lambda ticket, sources: DraftRepresentations("退款。[S1][S7]", "退款。"))
+        with Session(engine) as session:
+            self.assertEqual(len(session.exec(select(DocumentRagDraft)).all()), 2)
+            context = document_context(session, ticket_id)
+            self.assertEqual(context['internal_reply'], '退款。[S1]')
+            self.assertEqual(context['retrieval_run_id'], str(second))
         def resolve_during_generation(ticket, sources):
             with Session(engine) as session:
                 current = session.get(Ticket, ticket_id)

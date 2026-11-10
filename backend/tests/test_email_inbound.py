@@ -330,6 +330,47 @@ class EmailInboundTests(BackendTestCase):
         self.assertEqual(second.json()["ai_workflows"], [])
         workflow.assert_called_once()
 
+    def test_unexpected_ai_exception_does_not_fail_committed_ingestion(self):
+        provider = FakeEmailProvider(EmailFetchBatch(fetched=1, messages=(sample_email(),)))
+        with (
+            patch.object(main, "create_email_provider_from_environment", return_value=provider),
+            patch.object(main, "execute_ai_workflow", side_effect=RuntimeError("secret-provider-body")) as workflow,
+            patch.object(main, "send_email_reply_and_resolve") as send,
+            self.assertLogs("ticket_copilot.operations", level="WARNING") as logs,
+        ):
+            response = self.client.post("/email/inbound/sync?limit=5")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["created"], 1)
+        self.assertEqual(response.json()["ai_workflows"][0]["reply"]["status"], "failed")
+        workflow.assert_called_once()
+        send.assert_not_called()
+        self.assertNotIn("secret-provider-body", response.text)
+        self.assertNotIn("secret-provider-body", " ".join(logs.output))
+        self.assertIn("RuntimeError", " ".join(logs.output))
+        with Session(self.engine) as session:
+            ticket = session.get(Ticket, 1)
+            self.assertEqual(ticket.status, "open")
+            self.assertEqual(ticket.ai_suggested_reply, "")
+            self.assertEqual(len(session.exec(select(EmailMessage)).all()), 1)
+        reopened = self.client.get("/tickets")
+        self.assertEqual(reopened.status_code, 200)
+        self.assertEqual(reopened.json()[0]["id"], 1)
+
+    def test_unexpected_ai_failure_does_not_skip_other_new_email_tickets(self):
+        provider = FakeEmailProvider(EmailFetchBatch(fetched=2, messages=(
+            sample_email(), sample_email(provider_message_id="gmail:1002", rfc_message_id="<second@example.com>"),
+        )))
+        with (
+            patch.object(main, "create_email_provider_from_environment", return_value=provider),
+            patch.object(main, "execute_ai_workflow", side_effect=[RuntimeError(), workflow_result(2)]) as workflow,
+        ):
+            response = self.client.post("/email/inbound/sync?limit=5")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["created"], 2)
+        self.assertEqual(workflow.call_count, 2)
+        self.assertEqual([result["reply"]["status"] for result in response.json()["ai_workflows"]], ["failed", "succeeded"])
+        self.assertEqual(self.count_tickets(), 2)
+
     def test_ai_failure_after_ingestion_preserves_ticket_and_mapping(self):
         provider = FakeEmailProvider(
             EmailFetchBatch(fetched=1, messages=(sample_email(),))

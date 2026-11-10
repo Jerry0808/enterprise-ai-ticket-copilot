@@ -78,10 +78,10 @@ function Assert-DemoOwnedPort($Entry, [int]$Port) {
     }
 }
 
-function Invoke-DemoJson([string]$Url, [int]$TimeoutSec = 15) {
+function Invoke-DemoJson([string]$Url, [int]$TimeoutSec = 15, [hashtable]$Headers = @{}) {
     # JSON is UTF-8 even without a charset header. Windows PowerShell 5.1
     # Invoke-RestMethod can decode such responses as a legacy code page.
-    $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec $TimeoutSec
+    $response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec $TimeoutSec -Headers $Headers
     $response.RawContentStream.Position = 0
     $utf8 = [System.Text.UTF8Encoding]::new($false, $true)
     $reader = [System.IO.StreamReader]::new($response.RawContentStream, $utf8, $false)

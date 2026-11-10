@@ -120,6 +120,25 @@ class DocumentWorkflowTests(unittest.TestCase):
             run_document_workflow(engine=self.engine, ticket_id=self.ticket_id, analyze=provider)
         provider.assert_not_called()
 
+    def test_draft_exception_after_retrieval_preserves_open_ticket(self):
+        with patch('services.document_workflow_service.retrieve_document_chunks',
+                   return_value=SimpleNamespace(results=[], corpus_fingerprint='fake', query_input_hash='fake')), \
+             patch('services.document_workflow_service.persist_retrieval', return_value='saved-run'), \
+             patch('services.document_workflow_service.generate_and_save_document_draft',
+                   side_effect=RuntimeError('fake generation failure')) as generate, \
+             patch.object(main, 'send_email_reply_and_resolve') as send:
+            result = run_document_workflow(engine=self.engine, ticket_id=self.ticket_id)
+        self.assertEqual(result.analysis.status, 'skipped')
+        self.assertEqual(result.retrieval.status, 'succeeded')
+        self.assertEqual(result.reply.status, 'failed')
+        generate.assert_called_once_with(engine=self.engine, ticket_id=self.ticket_id, run_id='saved-run')
+        send.assert_not_called()
+        with Session(self.engine) as session:
+            ticket = session.get(Ticket, self.ticket_id)
+            self.assertEqual(ticket.status, 'open')
+            self.assertEqual(ticket.ai_suggested_reply, '')
+            self.assertEqual(ticket.final_response, '')
+
     def test_document_startup_refuses_sqlite_before_schema_creation(self):
         async def start():
             async with main.lifespan(main.app):

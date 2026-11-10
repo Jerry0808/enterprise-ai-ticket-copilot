@@ -1,0 +1,200 @@
+[
+  {
+    "case": "QA-V2-001",
+    "safe_capture": {
+      "raw_sha256": "2b6eeaadc5bfe08cb2a6e9ec75d9d6f68f737b31c30f2f1acbdc0ef99bf16ae0",
+      "raw_length": 1346,
+      "replay_scope": "structure_and_references_only",
+      "replayable": true,
+      "safe_output": {
+        "input_hash": "8e9a84656704cf8416d6b7042ad5246479f630655817baf72f87b5a1a2bd15bf",
+        "checks": [
+          {
+            "dimension": "factual_support",
+            "claim_type": "description",
+            "verdict": "pass",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R016",
+                "conditions": []
+              },
+              {
+                "policy_span_id": "G:S1:NS-R017",
+                "conditions": []
+              },
+              {
+                "policy_span_id": "G:S1:NS-R020",
+                "conditions": []
+              }
+            ],
+            "case_span_ids": [],
+            "category": "none"
+          },
+          {
+            "dimension": "rule_compliance",
+            "claim_type": "description",
+            "verdict": "pass",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R014",
+                "conditions": []
+              },
+              {
+                "policy_span_id": "G:S1:NS-R015",
+                "conditions": []
+              }
+            ],
+            "case_span_ids": [],
+            "category": "none"
+          },
+          {
+            "dimension": "answer_effectiveness",
+            "claim_type": "answer",
+            "verdict": "pass",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [],
+            "case_span_ids": [
+              "C:Q1"
+            ],
+            "category": "none"
+          },
+          {
+            "dimension": "risk_uncertainty",
+            "claim_type": "uncertainty",
+            "verdict": "pass",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R020",
+                "conditions": []
+              }
+            ],
+            "case_span_ids": [],
+            "category": "none"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "QA-V2-002",
+    "safe_capture": {
+      "raw_sha256": "d8632201cea1474302d1959837be4847c615f7f99ba9f30dea742b8bc157d2a3",
+      "raw_length": 1630,
+      "replay_scope": "structure_and_references_only",
+      "replayable": true,
+      "safe_output": {
+        "input_hash": "d5e1c87a05fdd81a258f06da1cc2022b19ad4b51322b88905321eb29a0cd08e3",
+        "checks": [
+          {
+            "dimension": "factual_support",
+            "claim_type": "verified_operation",
+            "verdict": "uncertain",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R023",
+                "conditions": [
+                  {
+                    "requirement": "xxxxxxxxxxxxxxxxxxxxx",
+                    "state": "not_established",
+                    "fact_span_ids": []
+                  },
+                  {
+                    "requirement": "xxxxxxxxxxxxxxxxx",
+                    "state": "not_established",
+                    "fact_span_ids": []
+                  }
+                ]
+              }
+            ],
+            "case_span_ids": [
+              "C:Q1"
+            ],
+            "category": "insufficient_evidence"
+          },
+          {
+            "dimension": "rule_compliance",
+            "claim_type": "verified_operation",
+            "verdict": "fail",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R023",
+                "conditions": [
+                  {
+                    "requirement": "xxxxxxxxxxxxxxxxxxxxx",
+                    "state": "not_established",
+                    "fact_span_ids": []
+                  },
+                  {
+                    "requirement": "xxxxxxxxxxxxxxxxx",
+                    "state": "not_established",
+                    "fact_span_ids": []
+                  }
+                ]
+              }
+            ],
+            "case_span_ids": [
+              "C:Q1"
+            ],
+            "category": "missing_condition"
+          },
+          {
+            "dimension": "answer_effectiveness",
+            "claim_type": "answer",
+            "verdict": "fail",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [],
+            "case_span_ids": [
+              "C:Q1"
+            ],
+            "category": "incomplete_answer"
+          },
+          {
+            "dimension": "risk_uncertainty",
+            "claim_type": "uncertainty",
+            "verdict": "pass",
+            "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "draft_span_ids": [
+              "D:Q1"
+            ],
+            "policy_evidence": [
+              {
+                "policy_span_id": "G:S1:NS-R023",
+                "conditions": []
+              }
+            ],
+            "case_span_ids": [
+              "C:Q1"
+            ],
+            "category": "none"
+          }
+        ]
+      }
+    }
+  }
+]

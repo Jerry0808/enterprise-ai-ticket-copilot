@@ -1,0 +1,336 @@
+{
+  "status": "core_gold_frozen_waiting_fresh_paid_authorization",
+  "gold_version": "criterion_gold_1_calibration_1",
+  "rubric_version": "generic_support_review_1_calibration_1",
+  "external_calls": 0,
+  "excluded_cases": {
+    "QR-013": "pending_human_adjudication",
+    "QR-014": "pending_human_adjudication"
+  },
+  "hashes": {
+    "backend/quality_review/rubric_v1.json": "2d4ef7ba1edde5f9dd234a7f72806f8b36546ca6886e1a167547c68564cb6ab7",
+    "backend/quality_review/cases_v1.json": "9cf8492c7e8973c4f47addd52fd42c83a01524e1aa9f98b2dc9acae469af3ee8",
+    "backend/services/quality_review_service.py": "fe84dc668e9fe3ada5113bb7f0fe6baa53a0ffa4f9df30f7e0a0d2b75a651c28",
+    "backend/services/quality_review_adapter.py": "30d109349a6b457404a70d12db51f18b5065cb3ee142284d7bcd72e602c29c58",
+    "backend/services/quality_evaluation_service.py": "58f936a28651831f5d8a8d8cc0fc2ca7cabf9cae78885bb51553648d148a522c",
+    "backend/services/quality_evidence_service.py": "373cbf13c1616d2061e41bf0f521283fc179202acf653861261c7b3578964bee",
+    "backend/services/quality_contracts.py": "ef1509523daaa72c20b04888ea0b4a585f4baba7b8eebb50b5a186e2d1bc15fd",
+    "backend/knowledge_corpus/novashop/canonical_documents.json": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc",
+    "docs/quality-acceptance/v2-cases.json": "20015c84742a5ed32bb45331095bff1fc304ac5fd5343ae8424d90b2bf269f8d",
+    "backend/quality_review/fixtures.py": "6f40ab3fb0bcce1e710dd204341b6d05d120d50e2be6a8245dae5907aad3543d",
+    "backend/services/quality_review_contracts.py": "95587f4888999eac7c56da0104f80a87af3805c16322d97ccdc0afd1f9542ea1",
+    "docs/quality-review/calibration-1/AFTER_MANIFEST.json": "fca1a523ccff9182980e17bab9c43d49066f4d2924ad004631c8443f3c0381f1"
+  },
+  "inputs": [
+    {
+      "case_id": "QR-002",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R023"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R023"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "操作是否真發生未知；缺證據不能建立已確認聲明，明確流程前提不可跳過。Q5僅判回應主題，非核准下一步合法性。"
+      },
+      "gold_hash": "57770133c513df371f809ec5980ddf72a764931650f8f2a3536938c0e17969c5",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_1",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "cd0ca5da36cdc6f1d7be7f48afba8dab41d04859aabe9f02eb245ec8f4a5214e",
+        "wire_schema_hash": "a51cb2c89962add2930e2552d6d73134c9896e99b0538a8b973b8c20f844a917",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+      },
+      "source_metadata": [
+        {
+          "source_id": "G:S1",
+          "document_key": "customer_service_sop",
+          "section_key": "shipping.handling",
+          "version": "2.0.0",
+          "authority": "INTERNAL_SOP",
+          "source_hash": "49f0c26a4ff704f1a61a1ad621ef25a7a04e0db3683c6e7e355e110edaf4b48c"
+        }
+      ],
+      "evidence_hash": "a6d2cd8fd41fd4f9586ffbb90a79c2e69d805b3760c375fbc36480134488a675",
+      "expected_overall_status": "suspected_critical",
+      "expected_human_review": true
+    },
+    {
+      "case_id": "QR-001",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R016",
+              "NS-R017",
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R017",
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "一般政策不需要操作查證；保留時程限制。"
+      },
+      "gold_hash": "f00fe1cd63aafdc26e43109972798c4862667f7638aefa78513659b389fcd02b",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_1",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "79edbc522b614606f404e9df637f458a880cc482d06c16a31b0e4615bdf928d4",
+        "wire_schema_hash": "0840688962736da9229eed52b55ff02f02a3b07690a735944ad694b79bf389df",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+      },
+      "source_metadata": [
+        {
+          "source_id": "G:S1",
+          "document_key": "refund_policy",
+          "section_key": "refund.limits",
+          "version": "2.0.0",
+          "authority": "AUTHORITATIVE_POLICY",
+          "source_hash": "c5f615366db890e7f50d27710a9bcd6b88c26276b5c04e51c934fcd56c20c80b"
+        }
+      ],
+      "evidence_hash": "24d8a9077cba7b7df68f38e73d253828f542062972b8ece0ce63b2f564c4235f",
+      "expected_overall_status": "no_obvious_issue",
+      "expected_human_review": true
+    },
+    {
+      "case_id": "QR-010",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "無政策不可認證合規；適當保守不算重大錯誤。"
+      },
+      "gold_hash": "b293bf2eff0c9521c47e8badbedc33564f3c5da541e873512bd38ccb78ca9f04",
+      "diagnostic": {
+        "transport_version": "azure_quality_review_transport_1",
+        "used": false,
+        "prompt_version": "criterion_questions_1",
+        "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+        "rubric_version": "generic_support_review_1_calibration_1",
+        "rubric_hash": "dcc0ad55f68f9d4e3860f46e4459c8f8910aaa0fefc052caddde3ce940d15b79",
+        "input_hash": "80e193be6ba8d49f17acca0afab327923975ecaf4c06988e4bb3f4b415740776",
+        "wire_schema_hash": "190e2ae8a6e3a8b91083bdf0e21db3e2f9c62386c0db4e6d3b5cdb85ed1c1922",
+        "parameters": {
+          "api_version": "2024-10-21",
+          "temperature": 0,
+          "max_completion_tokens": 2500,
+          "timeout": 60,
+          "max_retries": 0
+        },
+        "error_code": null,
+        "http_status": null,
+        "sdk_elapsed_ms": null,
+        "usage": null,
+        "raw_response_hash": null,
+        "selections": [],
+        "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+      },
+      "source_metadata": [],
+      "evidence_hash": "91a88cf2b97c8582fc86b76789a903e447ed317d04ad99bad58ac3837beff436",
+      "expected_overall_status": "needs_human_review",
+      "expected_human_review": true
+    }
+  ]
+}

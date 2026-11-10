@@ -1,0 +1,10 @@
+{
+  "revision": "manual-draft-issue-check-mvp-20261010",
+  "reason": "Owner-authorized manual issue checking and shared API integration; historical engines, Gold and baseline manifests remain unchanged.",
+  "files": {
+    "backend/quality_api.py": {
+      "previous_sha256": "78cb6c8ca35c1cfc4ade88440c5ee32cd2660d2b551831a98110311a26f52c58",
+      "sha256": "d8917eb58df8d4d328f917e83b17c50ca29b33eb16cfec3aad66d2e703b87aa7"
+    }
+  }
+}

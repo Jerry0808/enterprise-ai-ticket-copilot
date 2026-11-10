@@ -19,6 +19,15 @@ class BackendTestCase(unittest.TestCase):
     """Isolated FastAPI tests backed only by a temporary SQLite database."""
 
     def setUp(self):
+        # Explicit research harness only. Formal main.app never mounts these APIs.
+        self.formal_routes = None
+        if getattr(self, 'archived_quality_api', False):
+            from quality_api import router
+            self.formal_routes = list(main.app.router.routes)
+            main.app.include_router(router)
+            # FastAPI also supports deferred included routers, not just flat routes.
+            added = main.app.router.routes[len(self.formal_routes):]
+            main.app.router.routes[:] = added + self.formal_routes
         self.temp_directory = tempfile.TemporaryDirectory()
         database_path = Path(self.temp_directory.name) / "backend-test.db"
         self.engine = create_engine(
@@ -45,6 +54,8 @@ class BackendTestCase(unittest.TestCase):
 
     def tearDown(self):
         self.client_context.__exit__(None, None, None)
+        if self.formal_routes is not None:
+            main.app.router.routes[:] = self.formal_routes
         main.app.dependency_overrides.clear()
         self.seed_knowledge_patch.stop()
         self.create_tables_patch.stop()

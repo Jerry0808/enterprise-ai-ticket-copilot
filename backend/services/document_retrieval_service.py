@@ -127,9 +127,15 @@ def persist_retrieval(engine, ticket_id, results, fingerprint, query_hash):
 
 
 def sources_for_run(session, run_id):
-    rows = session.exec(select(TicketKnowledgeChunk, KnowledgeChunk, KnowledgeDocument)
+    # Display/prompt evidence never needs the expensive 3072-D embedding column.
+    rows = session.exec(select(KnowledgeChunk.id, KnowledgeDocument.id,
+        KnowledgeDocument.title, KnowledgeDocument.version, KnowledgeChunk.section_title,
+        KnowledgeChunk.page_start, KnowledgeChunk.page_end, KnowledgeDocument.document_type,
+        TicketKnowledgeChunk.similarity, TicketKnowledgeChunk.source_label, KnowledgeChunk.content)
+        .select_from(TicketKnowledgeChunk)
         .join(KnowledgeChunk, KnowledgeChunk.id == TicketKnowledgeChunk.chunk_id)
         .join(KnowledgeDocument, KnowledgeDocument.id == KnowledgeChunk.document_id)
         .where(TicketKnowledgeChunk.retrieval_run_id == run_id).order_by(TicketKnowledgeChunk.rank)).all()
-    return [RetrievedChunk(str(c.id), str(d.id), d.title, d.version, c.section_title,
-        c.page_start, c.page_end, d.document_type, e.similarity, e.source_label, c.content) for e, c, d in rows]
+    return [RetrievedChunk(str(chunk_id), str(document_id), title, version, section,
+        start, end, source_type, similarity, label, content)
+        for chunk_id, document_id, title, version, section, start, end, source_type, similarity, label, content in rows]

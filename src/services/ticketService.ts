@@ -7,8 +7,11 @@ import type {
 import { API_BASE_URL } from '../config/api'
 import type { ResponseOrigin } from '../utils/sessionReply'
 import { normalizeAiReplyNewlines } from '../utils/aiReplyFormatting'
+import { authenticatedFetch as fetch } from './apiClient'
 
 interface ApiTicket {
+  ai_draft_status?: Ticket['aiDraftStatus'] | null
+  demo_submission?: boolean
   document_context?: {
     mode: 'document'
     internal_reply: string | null
@@ -79,6 +82,8 @@ function normalizeStatus(status: string): Ticket['status'] {
 
 function apiTicketToTicket(apiTicket: ApiTicket): Ticket {
   return {
+    aiDraftStatus: apiTicket.ai_draft_status ?? undefined,
+    demoSubmission: apiTicket.demo_submission ?? false,
     ...(apiTicket.document_context ? {
       documentInternalReply: normalizeAiReplyNewlines(apiTicket.document_context.internal_reply ?? ''),
       documentGenerationId: apiTicket.document_context.generation_id ?? '',
@@ -152,20 +157,14 @@ export async function loadTickets(): Promise<Ticket[]> {
 }
 
 export async function getTicketApi(backendId: number): Promise<Ticket> {
-  const response = await fetch(`${API_BASE_URL}/tickets`, { signal: AbortSignal.timeout(15000) })
+  const response = await fetch(`${API_BASE_URL}/tickets/${backendId}`, { signal: AbortSignal.timeout(15000) })
 
   if (!response.ok) {
     throw new Error(`Failed to load ticket: ${response.status}`)
   }
 
-  const data: ApiTicket[] = await response.json()
-  const apiTicket = data.find((ticket) => ticket.id === backendId)
-
-  if (!apiTicket) {
-    throw new Error(`Ticket not found: ${backendId}`)
-  }
-
-  return apiTicketToTicket(apiTicket)
+  const data: ApiTicket = await response.json()
+  return apiTicketToTicket(data)
 }
 export async function createTicketApi(input: {
   customer_name: string
@@ -225,6 +224,15 @@ export class EmailSendError extends Error {
   constructor(public readonly outcome: 'rejected' | 'uncertain') {
     super(outcome === 'uncertain' ? 'Email submission requires manual verification' : 'Email was not submitted')
   }
+}
+
+export async function simulateSendApi(backendId: number, finalResponse: string, responseOrigin: ResponseOrigin) {
+  const response = await fetch(`${API_BASE_URL}/tickets/${backendId}/demo-send`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ final_response: finalResponse, response_origin: responseOrigin }),
+  })
+  if (!response.ok) throw new Error('Simulated submission failed')
+  return apiTicketToTicket(await response.json())
 }
 
 export async function sendEmailReplyAndResolveApi(

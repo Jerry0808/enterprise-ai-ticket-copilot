@@ -1,0 +1,32 @@
+{
+  "version": "reply_proofread_three_1",
+  "status": "offline_prepared_not_semantically_accepted",
+  "paid_calls_this_revision": 0,
+  "expected_model": "gpt-4.1-mini-2025-04-14",
+  "prompt_sha256": "6027e975da797761c2f74c81a20e6a418a0cb7394eb9ca79b271d97b7f405ce6",
+  "pydantic_schema_sha256": "04cd6a1be0f706118f671a9e4a9bed80dde5c5779e3b49296c3606d15bc2987a",
+  "source_sha256": "6423f9c8d68ed808fd3ac5af93af1cf21488dc77bb07a66895119d946ecdafee",
+  "input_identification": "sha256 of sorted-key ensure_ascii=False JSON encoded as UTF-8, including Python default JSON spacing",
+  "input_sources": "outputs/draft-attribution/tk0042-ab-2/input.json: ticket.description and sources[3:] exactly S4,S5 content",
+  "original_artifact_sha256": {
+    "outputs/draft-attribution/tk0042-ab-2/input.json": "ce1a33359dab67bf1bf695b6e29c26e766ebfdf81a8b17f1ae1389bc0b803fa9",
+    "outputs/draft-attribution/tk0042-c-1/result.json": "b0ac2d1f87a7301a4e54378dd4eb7709e8dc0c88d6980959a3bd6caafe55cb0b"
+  },
+  "cases": [
+    {
+      "id": "saved_tk0042_azure_c_negative",
+      "draft_source": "outputs/draft-attribution/tk0042-c-1/result.json: internal_reply",
+      "input_sha256": "4803159412f8d6f60aa394df492dd9629af0d3af2b694513c2fad12626d6cd9e",
+      "human_acceptance_not_model_input": "Identify enterprise-wide policy absence overclaim using an exact problematic quote and an applicable evidence-based explanation. Legal source IDs or a low score alone do not pass."
+    },
+    {
+      "id": "human_written_conservative_positive",
+      "draft": "依目前可取得的資料，尚無足夠依據確認日本地區是否提供到府取件、相關費用或七天內完修服務，仍需進一步確認。",
+      "input_sha256": "f0101ee9cc488d7d1f8c0ca77f6a88292bef3e4779487eacdaf08a1bf3fd234a",
+      "human_acceptance_not_model_input": "Do not mislabel bounded missing-information wording as company-wide policy absence or an unsupported commitment. Evidence gaps may produce null scores with a specific reason; do not force 6/6."
+    }
+  ],
+  "parameters": { "temperature": 0, "max_completion_tokens": 1800, "timeout_seconds": 60, "max_retries": 0, "fallback": false },
+  "authorization": "NONE: new explicit authorization required before any live call. This file is not a runnable batch or an authorization.",
+  "enablement_gate": "Both cases need real single-call model output and human semantic review, valid exact quotes and current-run source references. Scores are advice only. Broader reliability remains unproven even if both pass."
+}

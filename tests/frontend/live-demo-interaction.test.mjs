@@ -26,6 +26,9 @@ before(async () => {
   server = await createServer({ server: { host: '127.0.0.1', port: 0, hmr: false } })
   await server.listen()
   baseURL = `http://127.0.0.1:${server.httpServer.address().port}`
+  // Wait for actual module readiness, not merely a listening port.
+  await server.transformRequest('/src/main.tsx')
+  await server.waitForRequestsIdle()
   browser = await chromium.launch({ channel: 'chrome', headless: true })
 })
 after(async () => { await browser?.close(); await server?.close() })
@@ -39,12 +42,18 @@ async function fixture(onWorkflow, initial = [emptyTicket(100)]) {
     if (url.origin !== apiURL) return route.abort()
     if (url.pathname === '/tickets' && request.method() === 'POST') {
       state.creates.push(request.postDataJSON())
-      const saved = { ...emptyTicket(100), ...request.postDataJSON() }
+      const saved = { ...emptyTicket(100), ...request.postDataJSON(), ...(state.auto ? { ai_draft_status: 'pending' } : {}) }
       state.tickets.unshift(saved)
       return route.fulfill({ json: saved })
     }
     if (url.pathname === '/tickets') return route.fulfill({ json: state.tickets })
+    if (/^\/tickets\/\d+$/.test(url.pathname)) {
+      state.detailRequests = (state.detailRequests ?? 0) + 1
+      return route.fulfill({ json: state.tickets.find(ticket => ticket.id === Number(url.pathname.split('/')[2])) })
+    }
     if (url.pathname.endsWith('/ai-workflow')) { state.workflows++; return onWorkflow(route, state) }
+    if (url.pathname.endsWith('/quality-check')) return route.fulfill({ json: { semantic_enabled: false, evaluation: null } })
+    if (url.pathname.endsWith('/proofread')) return route.fulfill({ json: { ai_enabled: false, original_content: reply, original_hash: 'synthetic', evidence_context_hash: 'synthetic-context', rubric_version: 'reply_proofread_three_1', reviews: [], history_truncated: false } })
     throw new Error(`Unexpected API action: ${request.method()} ${url.pathname}`)
   })
   const page = await context.newPage()
@@ -57,7 +66,7 @@ async function capture(page, name) {
   await page.screenshot({ path: path.join(process.env.UI_CAPTURE_DIR, `${name}-1366.png`) })
 }
 
-test('preset only fills; create once; explicit generation loads immediately then renders editable draft and sources', async () => {
+test('preset only fills; persisted create auto-generates once, closes the form before AI completes, and renders draft and cited sources', async () => {
   const { context, page, state } = await fixture(async (route, state) => {
     await new Promise(resolve => { state.release = resolve })
     state.tickets[0] = readyTicket(state.tickets[0])
@@ -69,17 +78,15 @@ test('preset only fills; create once; explicit generation loads immediately then
     await expect(page.locator('#create-name')).toHaveValue('林先生')
     await expect(page.locator('#create-email')).toHaveValue('demo.customer@example.com')
     assert.equal(state.creates.length, 0)
+    assert.equal(state.workflows, 0)
     await expect(page.getByRole('button', { name: '建立並開啟', exact: true })).toBeInViewport()
     await capture(page, 'create-preset')
     await page.getByRole('button', { name: '建立並開啟', exact: true }).click()
     await expect(page).toHaveURL(`${baseURL}/tickets/100`)
     assert.equal(state.creates.length, 1)
-    assert.equal(state.workflows, 0)
-    await expect(page.getByText('尚未產生 AI 建議草稿；也可直接人工撰寫回覆。', { exact: true })).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(page.locator('.sources-disclosure')).toHaveCount(0)
     await expect(page.getByRole('button', { name: '確認回覆並結案', exact: true })).toBeDisabled()
-    await capture(page, 'new-ticket')
-    await page.getByRole('button', { name: '產生 AI 建議', exact: true }).click()
     await expect(page.getByText('AI 正在準備回覆', { exact: true })).toBeVisible()
     await expect(page.getByText('正在檢索相關企業知識並產生建議草稿…', { exact: true })).toBeVisible()
     const pending = page.getByRole('button', { name: '正在產生 AI 建議…', exact: true })
@@ -113,6 +120,35 @@ test('preset only fills; create once; explicit generation loads immediately then
   } finally { state.release?.(); await context.close() }
 })
 
+for (const failure of ['provider', 'retrieval', 'unexpected']) {
+  test(`auto AI ${failure} failure never becomes create failure; saved ticket stays open and manually editable`, async () => {
+    const { context, page, state } = await fixture(async route => {
+      if (failure === 'retrieval') return route.fulfill({ json: {
+        ticket_id: 100, analysis: { status: 'skipped' },
+        retrieval: { status: 'failed', knowledge_ids: [] }, reply: { status: 'skipped' },
+      } })
+      return route.fulfill({ status: failure === 'provider' ? 503 : 500, json: { detail: 'synthetic failure' } })
+    }, [])
+    try {
+      await page.locator('.queue-create').click()
+      await page.getByRole('button', { name: '載入示範資料', exact: true }).click()
+      await page.getByRole('button', { name: '建立並開啟', exact: true }).click()
+      await expect(page).toHaveURL(`${baseURL}/tickets/100`)
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await expect(page.getByRole('alert')).toContainText('案件已保存')
+      await expect(page.getByText('建立工單失敗，請稍後再試。', { exact: true })).toHaveCount(0)
+      await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeVisible()
+      await expect(page.locator('#agent-reply')).toBeEditable()
+      await page.locator('#agent-reply').fill('人工確認中的回覆')
+      assert.equal(state.creates.length, 1)
+      assert.equal(state.workflows, 1)
+      assert.equal(state.tickets[0].status, 'open')
+      assert.equal(state.tickets[0].ai_suggested_reply, '')
+      await expect(page.locator('.sources-disclosure')).toHaveCount(0)
+    } finally { await context.close() }
+  })
+}
+
 test('503 retains issue, has deliberate retry only, and one subsequent success is allowed', async () => {
   const { context, page, state } = await fixture(async (route, state) => {
     if (state.workflows === 1) return route.fulfill({ status: 503, json: { detail: 'synthetic raw provider error' } })
@@ -145,6 +181,63 @@ test('lost response never offers immediate regeneration; refresh is read-only', 
     await page.getByRole('button', { name: '重新載入工單', exact: true }).click()
     await expect(page.getByRole('heading', { name: '客戶問題', exact: true })).toBeVisible()
     assert.equal(state.workflows, 1)
+  } finally { await context.close() }
+})
+
+test('backend-owned auto draft is observed without any browser workflow POST, including reload', async () => {
+  const initial = { ...emptyTicket(100), ai_draft_status: 'running' }
+  const { context, page, state } = await fixture(() => { throw new Error('Unexpected paid trigger') }, [initial])
+  try {
+    await expect(page.getByRole('button', { name: '正在產生 AI 建議…', exact: true })).toBeDisabled()
+    await page.reload()
+    await expect(page.getByRole('button', { name: '正在產生 AI 建議…', exact: true })).toBeDisabled()
+    state.tickets[0] = { ...readyTicket(initial), ai_draft_status: 'ready' }
+    await expect(page.locator('#agent-reply')).toHaveValue(reply, { timeout: 10000 })
+    assert.equal(state.workflows, 0)
+    assert.ok(state.detailRequests > 0)
+  } finally { await context.close() }
+})
+
+test('agent create with pending receipt does not duplicate server auto dispatch', async () => {
+  const { context, page, state } = await fixture(() => { throw new Error('Unexpected duplicate AI') }, [])
+  state.auto = true
+  try {
+    await page.locator('.queue-create').click()
+    await page.getByRole('button', { name: '載入示範資料', exact: true }).click()
+    await page.getByRole('button', { name: '建立並開啟', exact: true }).click()
+    await expect(page).toHaveURL(`${baseURL}/tickets/100`)
+    await expect(page.getByRole('button', { name: '正在產生 AI 建議…', exact: true })).toBeDisabled()
+    assert.equal(state.creates.length, 1)
+    assert.equal(state.workflows, 0)
+  } finally { await context.close() }
+})
+
+test('confirmed auto failure allows exactly one explicit retry in flight', async () => {
+  const initial = { ...emptyTicket(100), ai_draft_status: 'failed' }
+  const { context, page, state } = await fixture(async route => {
+    await new Promise(resolve => { state.release = resolve })
+    state.tickets[0] = { ...readyTicket(initial), ai_draft_status: 'ready' }
+    return route.fulfill({ json: result })
+  }, [initial])
+  try {
+    await expect(page.getByRole('alert')).toContainText('案件已保存')
+    await page.getByRole('button', { name: '重新嘗試', exact: true }).click()
+    await expect(page.getByRole('button', { name: '正在產生 AI 建議…', exact: true })).toBeDisabled()
+    assert.equal(state.workflows, 1)
+    state.release()
+    await expect(page.locator('#agent-reply')).toHaveValue(reply)
+    assert.equal(state.workflows, 1)
+  } finally { state.release?.(); await context.close() }
+})
+
+test('unknown backend outcome permits read-only reload, never a new generation', async () => {
+  const { context, page, state } = await fixture(() => { throw new Error('Unsafe retry') },
+    [{ ...emptyTicket(100), ai_draft_status: 'unknown' }])
+  try {
+    await expect(page.getByRole('button', { name: '重新嘗試', exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: '重新載入工單', exact: true }).click()
+    await expect(page.locator('#agent-reply')).toBeEditable()
+    assert.equal(state.workflows, 0)
   } finally { await context.close() }
 })
 

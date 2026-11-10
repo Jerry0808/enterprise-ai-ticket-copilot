@@ -1,5 +1,18 @@
 # Current State（目前實作狀態）
 
+## 2026-10-08：10/15 品質管理增量（最新）
+
+依新的 Master Implementation 授權新增通用品質評估、DB任務與保存結構、客服風險提示、主管品質頁、明確模擬發送及雲端準備；既有未提交成果保留。這是新一輪增量，不代表下方歷史freeze紀錄或Phase11驗收自動改成通過。
+
+- Backend 270/270離線PASS；原frontend53/53＋新品質Chrome4/4分別PASS；lint/build/pip check/diff check PASS。
+- 本機Docker與既有7文件／7active／12chunks／12個3072維向量、pgvector0.8.7 exact cosine已唯讀確認。
+- 新三表DDL先在PostgreSQL隔離schema交易內驗證並ROLLBACK；本機備份後已正式新增三表。唯一性／狀態／預留計數實際SQL測試資料全部回滾，新表仍空，品質功能預設關閉。
+- 後續已授權TK-0031受控實測：Gemini embedding1＋draft1成功；Azure evaluation1回RateLimitError，failed／rate_limited，未重試。草稿與5段本次來源保存，工單仍open，SMTP／IMAP／模擬發送各0。未公開部署、未搬到雲端、未commit/push。
+- Chrome實際確認TK-0031評估失敗仍可編輯；主管頁13草稿、完成0、失敗1、無可判定通過率。不把provider失敗算作回答品質FAIL或PASS，授權三次已用完。
+- 使用者實際執行PostgreSQL＋Fake evaluator整合7/7PASS；Agent確認測試schema已清理、正式品質表仍空。真實評估品質、背景thread／多worker併發及雲端E2E仍未驗證，不能稱全部P0交付完成。
+
+以 [交付驗收](DELIVERY_1015_ACCEPTANCE.md)、[系統設計](DELIVERY_1015_DESIGN.md)、[評估規格](QUALITY_EVALUATION_SPEC.md)、[部署手冊](DEPLOYMENT_1015.md)、[Demo腳本](DEMO_1015_QUALITY.md) 為本輪交接。
+
 2026-10-04，依本機 working tree；不是 main branch 已提交功能清單。
 程式碼仍是事實來源。歷史測試通過數不能當作本輪最新執行結果。
 

@@ -1,0 +1,19 @@
+{
+  "baseline": "v5_pre_shared_evidence_prompt",
+  "prompt_sha256": "22d8982629bf36f45bb36c7b8d0245772b04195781a343bef848a7f2426fa854",
+  "files": {
+    "scripts/verify-quality-evidence-once.py": "358e4cbad7f03d828ad2aab629b67369ae8e5631a69aa37fa1b39ade6398257b",
+    "backend/services/quality_contracts.py": "ef1509523daaa72c20b04888ea0b4a585f4baba7b8eebb50b5a186e2d1bc15fd",
+    "backend/services/quality_context_service.py": "d6820e7a05b99051b49cd8b892db2657616273f253f64703b4333d79b4d790be",
+    "backend/services/quality_evidence_service.py": "373cbf13c1616d2061e41bf0f521283fc179202acf653861261c7b3578964bee",
+    "backend/services/quality_evidence_diagnostics.py": "f42b58f3f1ad202afcb3bc13463ee3ef6b925a1c1078b888f9fd060a2eb1d420",
+    "backend/services/quality_evaluation_service.py": "58f936a28651831f5d8a8d8cc0fc2ca7cabf9cae78885bb51553648d148a522c",
+    "backend/services/quality_task_service.py": "70274add86955716b5bdc0d55d213614948d8c2b92710fff4e81b061b9a0e2f4",
+    "docs/quality-acceptance/v2-cases.json": "20015c84742a5ed32bb45331095bff1fc304ac5fd5343ae8424d90b2bf269f8d",
+    "backend/knowledge_corpus/novashop/canonical_documents.json": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc",
+    "artifacts/controlled-quality-evidence-v5-20261009.json": "d63df08058bdabee800d5ec72ab7b6fe4bc9c394e876673d9ee907c5d6662b46",
+    "artifacts/controlled-quality-evidence-v5-mini-case1-once-20261009.json": "789b5dc7e733b9cfed8b73a22f0d0aada55fcc75454d708bf9668fafddf1c66b",
+    "artifacts/controlled-quality-evidence-v5-mini-case2-network-approved-once-20261009.json": "50828fdeb8c5a413b125b14d4e88a8124089e34c0fe5c5a1c265f7666cadb7b7",
+    "artifacts/controlled-quality-evidence-v5-mini-case2-once-20261009.json": "190e6ffc1555fa4a05087775bd8a396e3d7fef968fc82defe799ebd639763664"
+  }
+}

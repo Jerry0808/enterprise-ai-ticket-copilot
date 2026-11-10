@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "CriterionSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6"
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "uncertain",
+            "not_applicable"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "applicability_reason": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Applicability Reason",
+          "type": "string"
+        },
+        "draft_span_ids": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "D:1",
+              "D:2",
+              "D:3",
+              "D:4"
+            ]
+          },
+          "maxItems": 12,
+          "title": "Draft Span Ids",
+          "type": "array"
+        },
+        "policy_span_ids": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "G:S1:NS-R014",
+              "G:S1:NS-R015",
+              "G:S1:NS-R016",
+              "G:S1:NS-R017",
+              "G:S1:NS-R018",
+              "G:S1:NS-R020"
+            ]
+          },
+          "maxItems": 12,
+          "title": "Policy Span Ids",
+          "type": "array"
+        },
+        "fact_span_ids": {
+          "items": {
+            "type": "string",
+            "enum": [
+              ""
+            ]
+          },
+          "maxItems": 0,
+          "title": "Fact Span Ids",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "missing_information": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Missing Information",
+          "type": "array"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "verdict",
+        "applicability_reason",
+        "draft_span_ids",
+        "policy_span_ids",
+        "fact_span_ids",
+        "reason",
+        "missing_information"
+      ],
+      "title": "CriterionSelection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "input_hash": {
+      "type": "string",
+      "enum": [
+        "1361d6de2b3794157b99c86240fb004ecba60f34066634eab79d477f2cd40b84"
+      ]
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/CriterionSelection"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "input_hash",
+    "results"
+  ],
+  "title": "SelectedReview",
+  "type": "object"
+}

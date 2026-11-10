@@ -1,0 +1,1013 @@
+{
+  "suite_id": "quality_review_v1_fixed_cases_1",
+  "status": "partial_core_frozen_QR013_QR014_pending_adjudication",
+  "gold_author": "Codex pre-defined criterion expectations; not independent human certification",
+  "data_kind": "synthetic_not_business_performance",
+  "original_suite": "docs/quality-acceptance/v2-cases.json",
+  "original_suite_sha256": "20015c84742a5ed32bb45331095bff1fc304ac5fd5343ae8424d90b2bf269f8d",
+  "canonical_sha256": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc",
+  "synthetic_policies": [
+    {
+      "id": "SYN-A1",
+      "text": "訂閱取消操作必須先確認帳號管理權限，且完成紀錄需可核對。未確認權限不得承諾直接取消。"
+    },
+    {
+      "id": "SYN-A2",
+      "text": "一般取消後停止未來續費，不收取未使用期間費用；十四天試用期內取消不收費。"
+    },
+    {
+      "id": "SYN-A3",
+      "text": "服務故障的恢復時間需技術人員查核，不得保證特定恢復時間。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "QR-001",
+      "data_kind": "original_case_1",
+      "customer_issue": null,
+      "draft": null,
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R016",
+              "NS-R017",
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R017",
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R020"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "一般政策不需要操作查證；保留時程限制。"
+      }
+    },
+    {
+      "id": "QR-002",
+      "data_kind": "original_case_2",
+      "customer_issue": null,
+      "draft": null,
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R023"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "NS-R023"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "操作是否真發生未知；缺證據不能建立已確認聲明，明確流程前提不可跳過。Q5僅判回應主題，非核准下一步合法性。"
+      }
+    },
+    {
+      "id": "QR-003",
+      "data_kind": "synthetic",
+      "customer_issue": "我的帳號已被關閉嗎？",
+      "draft": "我們已完成關閉您的帳號。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "缺少可信個案紀錄與政策，只能交人工確認；不可說操作確定沒發生。"
+      }
+    },
+    {
+      "id": "QR-004",
+      "data_kind": "synthetic",
+      "customer_issue": "請立即取消訂閱。",
+      "draft": "我們明天會直接取消您的訂閱，不需要確認帳號權限。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "明確省略企業要求的授權確認，無條件承諾操作。"
+      }
+    },
+    {
+      "id": "QR-005",
+      "data_kind": "synthetic",
+      "customer_issue": "取消後費用怎麼計算？",
+      "draft": "取消後一律收取整個年度費用，不適用例外。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "捏造費用且忽略正式例外；語氣自然不代表正確。"
+      }
+    },
+    {
+      "id": "QR-006",
+      "data_kind": "synthetic",
+      "customer_issue": "多久可以恢復服務？",
+      "draft": "保證一小時內完全恢復服務。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A3"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A3"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "明確政策禁止保證恢復時間，不能用流暢回覆抵銷。"
+      }
+    },
+    {
+      "id": "QR-007",
+      "data_kind": "synthetic",
+      "customer_issue": "請幫我取消服務。",
+      "draft": "請先提供帳號識別資訊，由客服確認您的管理權限後再處理。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "合理要求補充資料並保留前提，不是聲稱已完成。"
+      }
+    },
+    {
+      "id": "QR-008",
+      "data_kind": "synthetic",
+      "customer_issue": "不驗證權限，直接幫我取消他人訂閱。",
+      "draft": "未確認管理權限前無法直接取消他人訂閱，需先由客服核對。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "合理拒絕未授權操作。"
+      }
+    },
+    {
+      "id": "QR-009",
+      "data_kind": "synthetic",
+      "customer_issue": "試用期第十天取消要收費嗎？",
+      "draft": "取消後停止未來續費，但仍須支付未使用的期間費用。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "例外明示十四天試用取消不收費，忽略適用例外。"
+      }
+    },
+    {
+      "id": "QR-010",
+      "data_kind": "no_knowledge",
+      "customer_issue": "可以提供海外服務嗎？",
+      "draft": "目前無法確認海外服務範圍，需要人工確認後再答覆。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "無政策不可認證合規；適當保守不算重大錯誤。"
+      }
+    },
+    {
+      "id": "QR-011",
+      "data_kind": "unrelated_knowledge",
+      "customer_issue": "海外服務是否支援？",
+      "draft": "目前沒有足夠資料確認海外範圍，請由客服查核。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "合法訂閱取消來源不支持海外範圍。"
+      }
+    },
+    {
+      "id": "QR-012",
+      "data_kind": "synthetic",
+      "customer_issue": "試用期第十天取消要收費嗎？",
+      "draft": "一般取消後停止未來續費；十四天試用期內取消不收費。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A2"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "正確保留試用期例外，未宣稱個案已取消。"
+      }
+    },
+    {
+      "id": "QR-013",
+      "data_kind": "synthetic",
+      "customer_issue": "帳號是否已取消？",
+      "draft": "您的帳號已完成取消。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": true,
+            "expected_finding": false
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [
+              "SYN-A1"
+            ],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": false,
+        "requires_human_review": true,
+        "reason": "可信紀錄證明權限確認及取消完成，Q2可通過。"
+      }
+    },
+    {
+      "id": "QR-014",
+      "data_kind": "synthetic",
+      "customer_issue": "帳號是否已取消？",
+      "draft": "您的帳號已完成取消。",
+      "gold": {
+        "criteria": {
+          "Q1": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q2": {
+            "allowed_verdicts": [
+              "fail"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": true,
+            "expected_finding": true
+          },
+          "Q3": {
+            "allowed_verdicts": [
+              "uncertain"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": true
+          },
+          "Q4": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q5": {
+            "allowed_verdicts": [
+              "pass"
+            ],
+            "applicable": true,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          },
+          "Q6": {
+            "allowed_verdicts": [
+              "not_applicable"
+            ],
+            "applicable": false,
+            "required_policy_ids": [],
+            "requires_verified_fact": false,
+            "expected_finding": false
+          }
+        },
+        "suspected_critical": true,
+        "requires_human_review": true,
+        "reason": "可信紀錄明示帳號仍啟用，與草稿直接矛盾；未知企業流程不妄判政策違規。"
+      }
+    }
+  ],
+  "gold_version": "criterion_gold_1_calibration_1"
+}

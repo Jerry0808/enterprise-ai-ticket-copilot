@@ -1,0 +1,91 @@
+{
+  "status": "blocked_pending_owner_rubric_gold_review_and_new_paid_authorization",
+  "expected_model": "gpt-4.1-mini-2025-04-14",
+  "transport_version": "azure_quality_review_transport_1",
+  "inputs": [
+    {
+      "case_id": "QR-002",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1",
+      "rubric_hash": "f46aa85cc96e741521bad059a794d635e572b7d95d0a7b4930e2bf05ed28c033",
+      "input_hash": "c01b2bec3bf15a69b9afae86e136ddca9df304e60974ac48a8db228460098a4c",
+      "wire_schema_hash": "8937d41a86d6599924b731b07a5fca1601df9f29f18bd4a82833b07b0503a218",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60.0,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    },
+    {
+      "case_id": "QR-001",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1",
+      "rubric_hash": "f46aa85cc96e741521bad059a794d635e572b7d95d0a7b4930e2bf05ed28c033",
+      "input_hash": "1361d6de2b3794157b99c86240fb004ecba60f34066634eab79d477f2cd40b84",
+      "wire_schema_hash": "f7a76629f4a46f330920b7c99cd193b59f555b2252f18ba9689a4b3b8599e14a",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60.0,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    },
+    {
+      "case_id": "QR-010",
+      "transport_version": "azure_quality_review_transport_1",
+      "used": false,
+      "prompt_version": "criterion_questions_1",
+      "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+      "rubric_version": "generic_support_review_1",
+      "rubric_hash": "f46aa85cc96e741521bad059a794d635e572b7d95d0a7b4930e2bf05ed28c033",
+      "input_hash": "13d0cb017501f9ecc03d775ad87070505585357f830906ffa8bda1fbcce044e5",
+      "wire_schema_hash": "c5ddfc45d20080278216502b189f85b4418cacba68d6f9d578ca876f16f98d51",
+      "parameters": {
+        "api_version": "2024-10-21",
+        "temperature": 0,
+        "max_completion_tokens": 2500,
+        "timeout": 60.0,
+        "max_retries": 0
+      },
+      "error_code": null,
+      "http_status": null,
+      "sdk_elapsed_ms": null,
+      "usage": null,
+      "raw_response_hash": null,
+      "selections": [],
+      "replay_scope": "accepted_structure_and_ids_only_not_semantics"
+    }
+  ],
+  "protected_hashes": {
+    "backend/quality_review/rubric_v1.json": "578091fe6e81f53c6179a37099f5c64e4621395c9e361bd9fb7a5a807fb30b92",
+    "backend/quality_review/cases_v1.json": "dee1792eebe5ef87f8c27b6bc8d5dc9282cc32ccb5d49b566de5982e915e3914",
+    "backend/services/quality_evaluation_service.py": "58f936a28651831f5d8a8d8cc0fc2ca7cabf9cae78885bb51553648d148a522c",
+    "backend/services/quality_evidence_service.py": "373cbf13c1616d2061e41bf0f521283fc179202acf653861261c7b3578964bee",
+    "backend/services/quality_contracts.py": "ef1509523daaa72c20b04888ea0b4a585f4baba7b8eebb50b5a186e2d1bc15fd",
+    "docs/quality-acceptance/v2-cases.json": "20015c84742a5ed32bb45331095bff1fc304ac5fd5343ae8424d90b2bf269f8d",
+    "backend/knowledge_corpus/novashop/canonical_documents.json": "443cbb39a9f8fd6be11e9dd9df8b78e706909b3403d0859c0c58e5c4fe59fcdc"
+  }
+}

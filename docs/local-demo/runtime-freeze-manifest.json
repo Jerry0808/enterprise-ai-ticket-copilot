@@ -1,0 +1,9 @@
+{
+  "reason": "Owner-authorized runtime cleanup. Historical quality services, Gold and manifests preserved; formal mounting and auto-enqueue retired.",
+  "files": {
+    "backend/main.py": {
+      "previous_sha256": "96bed27fa0a26bd00b0440c94c7c02b45e5462735e4529cd92dafb4a26e9ef92",
+      "sha256": "c132c1cf4f66dce8fc8e6fe1cf49dcf2de86ce0b4215d0490cd333d89fb87e7e"
+    }
+  }
+}

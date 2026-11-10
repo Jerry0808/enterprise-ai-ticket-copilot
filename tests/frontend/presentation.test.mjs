@@ -16,6 +16,7 @@ before(async () => {
     ...await server.ssrLoadModule('/src/components/TicketContext.tsx'),
     ...await server.ssrLoadModule('/src/utils/sessionReply.ts'),
     ...await server.ssrLoadModule('/src/utils/aiReplyFormatting.ts'),
+    ...await server.ssrLoadModule('/src/utils/citedSources.ts'),
   }
 })
 after(async () => { await server?.close() })
@@ -25,6 +26,30 @@ const ticket = {
 }
 const render = (name, props) => renderToStaticMarkup(createElement(components[name], props))
 const workspaceProps = (value = ticket) => ({ tickets: [value], selectedTicket: value, search: '', statusFilter: 'All', onSearchChange() {}, onFilterChange() {}, onSelectTicket() {}, onCreate() {}, onResolve() {}, onRetry() {}, isLoading: false, loadError: '', aiPipelineStates: {}, sessionReplies: {}, onEditReply() {} })
+
+test('Retrieved is not Cited: refund references deduplicate, exclude unknowns and show honest empty state', () => {
+  const candidates = ['退款 SOP', '退款政策', '付款政策', '配送政策', '知識不足指引'].map((title, i) => ({
+    id: `chunk-${i}`, title, category: 'Refund', content: '合成政策', source_label: `S${i + 1}`,
+  }))
+  const base = { ...ticket, documentRagMode: true, aiSuggestedReply: '核准後通常五至十個工作天。', relevantKnowledge: candidates }
+  for (const [internal, expected] of [
+    ['核准後通常五至十個工作天。[S1][S2][S3][S1]', ['S1', 'S2', 'S3']],
+    ['核准後通常五至十個工作天。[S1][S7]', ['S1']],
+    ['目前需要人工確認。', []],
+    ['目前需要人工確認。[S7]', []],
+  ]) {
+    const value = { ...base, documentInternalReply: internal }
+    assert.deepEqual(components.citedSources(value).map(source => source.source_label), expected)
+    const html = render('TicketWorkspace', workspaceProps(value))
+    if (expected.length) assert.ok(html.includes(`${expected.length} 筆已引用`))
+    else assert.match(html, /此草稿尚無可驗證引用來源/)
+    for (let i = 1; i <= 7; i++) {
+      assert.equal(html.includes(`id="source-S${i}"`), expected.includes(`S${i}`))
+    }
+    assert.match(html, /<textarea[^>]*>核准後通常五至十個工作天。<\/textarea>/)
+    assert.equal(value.relevantKnowledge.length, 5)
+  }
+})
 
 test('saved AI paragraph escapes become newlines without decoding HTML or other escapes', () => {
   const normalize = components.normalizeAiReplyNewlines

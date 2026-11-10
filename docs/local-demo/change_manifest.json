@@ -1,0 +1,15 @@
+{
+  "revision": "auto-draft-local-intake-20261010",
+  "reason": "Owner-requested persist-first auto draft dispatch, failed-only retry guard, single-ticket read and batched queue display hydration. Quality engines and Gold unchanged.",
+  "history": [
+    {"revision": "support-intake-20261009", "main_sha256": "084413b5bbb16581f136e5a882541804f18d46de0d778f9f718dfa02616b81fa"},
+    {"revision": "dual-role-session-20261009", "main_sha256": "308b6d94a4bcb66a9bfe561d1115eb2b5ef285079903b14274611d8dad6d29a0"},
+    {"revision": "dual-role-session-cors-20261009", "main_sha256": "87586cde45305551ee8ab8933b72fae647dc55f506773f5d1e78c1b66295e590"}
+  ],
+  "files": {
+    "backend/main.py": {
+      "previous_sha256": "4ced069c8c61e25cfa98a8d7658e1444323131019a3a3e69e04f26e7f4280c58",
+      "sha256": "96bed27fa0a26bd00b0440c94c7c02b45e5462735e4529cd92dafb4a26e9ef92"
+    }
+  }
+}

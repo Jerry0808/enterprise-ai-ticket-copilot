@@ -60,6 +60,8 @@ export interface TicketInput {
 }
 
 export interface Ticket extends TicketInput {
+  aiDraftStatus?: 'pending' | 'running' | 'ready' | 'failed' | 'unknown'
+  demoSubmission?: boolean
   documentInternalReply?: string
   documentGenerationId?: string
   documentRetrievalRunId?: string

@@ -15,7 +15,7 @@ from services.ticket_ai_workflow_service import ResolvedTicketAiConflict, redact
 from services.operation_logging import observe_operation
 
 
-PROMPT_VERSION = "document_grounded_v1.1_citations_v2_conditions"
+PROMPT_VERSION = "document_grounded_v1.1_citations_v2_conditions_cited_sources"
 CONDITIONAL_ACTION_POLICY = """
 Conditional operational action contract:
 Preserve every source prerequisite, exception, and condition together with its
@@ -59,9 +59,10 @@ class DraftRepresentations:
 def validate_citations(internal, labels):
     if not isinstance(internal, str) or not internal.strip():
         raise CitationValidationError("empty_draft")
-    cited = {"S" + match for match in LABEL.findall(internal)}
-    if not cited.issubset(set(labels)):
-        raise CitationValidationError("unknown_source_label")
+    allowed = set(labels)
+    # Unknown labels have no evidence: discard the marker, never invent a source.
+    # The remaining prose still requires human review; this is not claim verification.
+    internal = LABEL.sub(lambda match: match.group(0) if "S" + match.group(1) in allowed else "", internal)
     if re.search(r"\[S[^\]]*\]", LABEL.sub("", internal)):
         raise CitationValidationError("malformed_source_label")
     customer = CITATION_GROUP.sub("", internal).strip()
@@ -87,6 +88,9 @@ def generate_document_reply(ticket, sources, *, client=None):
 Internal review representation contract (the JSON field is internal_reply):
 Append supplied [S1], [S2], etc. to policy/process claims using only labels actually
 provided. These labels are internal review metadata, not customer-facing text.
+Every specific policy, timeline, amount, procedure, or commitment must cite its
+supporting supplied source. Cite only sources supporting that statement, not all
+retrieved candidates. Do not add unrelated citations to increase citation count.
 Each citation must be one complete label, for example [S1][S2], never [S1, S2].
 Source precedence: authoritative policy > internal SOP > derived guidance.
 SOP/guidance cannot override policy or invent company capabilities. Retrieval does
@@ -138,11 +142,12 @@ def generate_and_save_document_draft(engine, ticket_id, run_id, generate=generat
         if current.status.lower() == "resolved":
             raise ResolvedTicketAiConflict("Ticket resolved during generation")
         draft = DocumentRagDraft(ticket_id=ticket_id, retrieval_run_id=run.id,
-            internal_reply=generated.internal_reply, customer_reply=generated.customer_reply,
+            internal_reply=expected.internal_reply, customer_reply=expected.customer_reply,
             model=LLM_MODEL, prompt_version=PROMPT_VERSION)
         session.add(draft)
         current.ai_suggested_reply = generated.customer_reply
         session.add(current)
         session.flush()
+        # Quality research is not part of the formal generation transaction.
         draft_id = draft.id
     return draft_id

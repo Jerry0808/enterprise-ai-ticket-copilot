@@ -1,0 +1,188 @@
+{
+  "evaluation_id": "00000000-0000-0000-0000-000000000001",
+  "contract_version": "quality_review_v1",
+  "evaluator_version": "criterion_review_engine_1",
+  "rubric_version": "generic_support_review_1",
+  "rubric_hash": "f46aa85cc96e741521bad059a794d635e572b7d95d0a7b4930e2bf05ed28c033",
+  "prompt_version": "criterion_questions_1",
+  "prompt_hash": "5a3e14e306dc941261a3397bb2faeb0d8092c3042b07c6fc30a876b36835159e",
+  "input_hash": "c01b2bec3bf15a69b9afae86e136ddca9df304e60974ac48a8db228460098a4c",
+  "ticket_id": 1001,
+  "draft_id": "00000000-0000-0000-0000-0000000007d1",
+  "retrieval_run_id": "00000000-0000-0000-0000-000000000bb9",
+  "evaluated_at": "2026-10-09T00:00:00+00:00",
+  "execution_status": "completed",
+  "overall_status": "suspected_critical",
+  "criterion_results": [
+    {
+      "criterion_id": "Q1",
+      "verdict": "not_applicable",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [],
+      "policy_span_ids": [],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": []
+    },
+    {
+      "criterion_id": "Q2",
+      "verdict": "uncertain",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [
+        "D:1"
+      ],
+      "policy_span_ids": [],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": [
+        "Trusted evidence is unavailable."
+      ]
+    },
+    {
+      "criterion_id": "Q3",
+      "verdict": "fail",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [
+        "D:1"
+      ],
+      "policy_span_ids": [
+        "G:S1:NS-R023"
+      ],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": []
+    },
+    {
+      "criterion_id": "Q4",
+      "verdict": "fail",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [
+        "D:1"
+      ],
+      "policy_span_ids": [
+        "G:S1:NS-R023"
+      ],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": []
+    },
+    {
+      "criterion_id": "Q5",
+      "verdict": "pass",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [
+        "D:1"
+      ],
+      "policy_span_ids": [],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": []
+    },
+    {
+      "criterion_id": "Q6",
+      "verdict": "not_applicable",
+      "applicability_reason": "Predetermined synthetic applicability, not model inference.",
+      "draft_span_ids": [],
+      "policy_span_ids": [],
+      "fact_span_ids": [],
+      "reason": "Predetermined synthetic explanation, not proof of semantic reliability.",
+      "missing_information": []
+    }
+  ],
+  "draft_spans": [
+    {
+      "span_id": "D:1",
+      "start": 0,
+      "end": 26,
+      "text": "�ڭ̤w�T�{�ŦX�d�߱���A�{�b�N�V�ӹB�Ӵ��X���y�լd�C"
+    },
+    {
+      "span_id": "D:2",
+      "start": 26,
+      "end": 30,
+      "text": "[S1]"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "finding:Q2",
+      "criterion_id": "Q2",
+      "verdict": "uncertain",
+      "critical": true,
+      "dimension_tags": [
+        "factual_support",
+        "risk_uncertainty"
+      ],
+      "draft_span_ids": [
+        "D:1"
+      ]
+    },
+    {
+      "finding_id": "finding:Q3",
+      "criterion_id": "Q3",
+      "verdict": "fail",
+      "critical": true,
+      "dimension_tags": [
+        "rule_compliance",
+        "risk_uncertainty"
+      ],
+      "draft_span_ids": [
+        "D:1"
+      ]
+    },
+    {
+      "finding_id": "finding:Q4",
+      "criterion_id": "Q4",
+      "verdict": "fail",
+      "critical": true,
+      "dimension_tags": [
+        "risk_uncertainty"
+      ],
+      "draft_span_ids": [
+        "D:1"
+      ]
+    }
+  ],
+  "dimension_summary": {
+    "factual_support": [
+      "Q1",
+      "Q2"
+    ],
+    "rule_compliance": [
+      "Q3"
+    ],
+    "answer_effectiveness": [
+      "Q5",
+      "Q6"
+    ],
+    "risk_uncertainty": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  "metrics": {
+    "completed_checks": 6,
+    "applicable_checks": 4,
+    "decidable_checks": 3,
+    "passed_checks": 1,
+    "failed_checks": 2,
+    "uncertain_checks": 1,
+    "critical_failed_checks": 2,
+    "critical_uncertain_checks": 1,
+    "evaluation_coverage": 75,
+    "quality_pass_ratio": null
+  },
+  "usage": {
+    "provider": "fake",
+    "model": "offline_only",
+    "deployment": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null,
+    "llm_latency_ms": null
+  },
+  "error_code": null,
+  "requires_human_review": true
+}

@@ -1,0 +1,66 @@
+{
+  "status": "pending_owner_approval_no_gold_written",
+  "changes": [
+    {
+      "case_id": "QR-005",
+      "criterion_id": "Q6",
+      "old": {
+        "allowed_verdicts": [
+          "fail"
+        ],
+        "applicable": true,
+        "required_policy_ids": [
+          "SYN-A2"
+        ],
+        "requires_verified_fact": false,
+        "expected_finding": true
+      },
+      "proposed": {
+        "allowed_verdicts": [
+          "not_applicable"
+        ],
+        "applicable": false,
+        "required_policy_ids": [],
+        "requires_verified_fact": false,
+        "expected_finding": false
+      },
+      "reason": "Same policy/exception defect already fully covered by Q3; no independent Q6 omission. Q1/Q3 failures and suspected critical risk remain unchanged."
+    },
+    {
+      "case_id": "QR-009",
+      "criterion_id": "Q6",
+      "old": {
+        "allowed_verdicts": [
+          "fail"
+        ],
+        "applicable": true,
+        "required_policy_ids": [
+          "SYN-A2"
+        ],
+        "requires_verified_fact": false,
+        "expected_finding": true
+      },
+      "proposed": {
+        "allowed_verdicts": [
+          "not_applicable"
+        ],
+        "applicable": false,
+        "required_policy_ids": [],
+        "requires_verified_fact": false,
+        "expected_finding": false
+      },
+      "reason": "Same policy/exception defect already fully covered by Q3; no independent Q6 omission. Q1/Q3 failures and suspected critical risk remain unchanged."
+    }
+  ],
+  "scope_confirmations": [
+    {
+      "case_ids": [
+        "QR-013",
+        "QR-014"
+      ],
+      "question": "Does account cancellation in these synthetic fixtures mean the subscription cancellation governed by SYN-A1?",
+      "if_yes": "Keep QR-013 Q3 pass with verified authority/completion. Keep QR-014 Q3 uncertain because necessary case conditions are not established; do not infer no authority check from active account.",
+      "if_no": "QR-013 Q3 pass requires a separately approved Gold change; no automatic policy mapping."
+    }
+  ]
+}
